@@ -273,9 +273,9 @@ const PAPER={
 <p><b>C.</b> The last term is \(\frac1{\sqrt{4n}}\), so the limit \(=\lim\frac1n\sum_{r=1}^{4n}\frac1{\sqrt{r/n}}=\int_0^4\frac{dx}{\sqrt x}=4\to\)(II).</p>
 <p><b>D.</b> \(f'(x)=2\left[(2x)^3-4x+4\right]-\left[(x-1)^3-2(x-1)+4\right]\), so \(f'(1)=16-4=12\to\)(III).</p>`},
   {n:2,topic:'Quadratic equations: location of roots',
-   q:r`If \(0<a<b<c<d\), then the quadratic equation \(ax^2+\left[1-a(b+c)\right]x+abc-d=0\) has`,
+   q:r`If \(0\lt a\lt b\lt c\lt d\), then the quadratic equation \(ax^2+\left[1-a(b+c)\right]x+abc-d=0\) has`,
    opts:[r`\text{real, distinct roots, one of which lies between }a\text{ and }b`,r`\text{real, distinct roots, with one of them between }b\text{ and }c`,r`\text{real, distinct roots, with one of them between }c\text{ and }d`,r`\text{roots which are not real}`],ans:'3',
-   sol:r`<p>Let \(f(x)=ax^2+[1-a(b+c)]x+abc-d\). \(f(c)=c-d<0\) and \(f(d)=a(d-b)(d-c)>0\). Since \(a>0\) and \(f(c)<0\), the roots are real and distinct, and one root lies between \(c\) and \(d\).</p>`},
+   sol:r`<p>Let \(f(x)=ax^2+[1-a(b+c)]x+abc-d\). \(f(c)=c-d\lt 0\) and \(f(d)=a(d-b)(d-c)>0\). Since \(a>0\) and \(f(c)\lt 0\), the roots are real and distinct, and one root lies between \(c\) and \(d\).</p>`},
   {n:3,topic:'Binomial expansion: number of terms & last two digits',
    q:r`If \(n\) is the number of terms in the expansion of \((1+x)^{101}\left(1+x^2-x\right)^{100}\), and if the unit's place and ten's place digits of \(9^n\) are \(\lambda\) and \(\mu\) respectively, then which of the following is correct?`,
    opts:[r`\lambda+\mu=9`,r`\lambda-\mu=2`,r`\mu-\lambda=1`,r`\mu-\lambda=3`],ans:'1',
@@ -299,14 +299,14 @@ const PAPER={
    sol:r`<p>For \(n=3\) the term is \(\frac{\alpha^3+1}{\alpha^2(\alpha^3-\alpha^2-\alpha+1)}=\frac{\alpha^3+1}{\alpha^2(\alpha-1)^2(\alpha+1)}\). Using \(\alpha^2=\alpha+3\): \(\alpha^3+1=4\alpha+4\) and \((\alpha-1)^2=4-\alpha\), so \(\alpha^2(\alpha-1)^2=(\alpha+3)(4-\alpha)=9\).</p>
 <p>Each term \(=\frac{4(\alpha+1)}{9(\alpha+1)}=\frac49\); similarly for \(\beta\). So \(S_3=\frac89\).</p>`},
   {n:7,topic:'Telescoping trigonometric sum & continuity',
-   q:r`For \(0<x<\dfrac\pi2\), let \(f_1(x)=\displaystyle\sum_{r=1}^n\sec\!\left(x+\frac{r\pi}6\right)\sec\!\left(x+\frac{(r-1)\pi}6\right)\). There exist \(f_2(x),f_3(x)\) such that \(f_1(x)-2f_2(x)=2\tan\!\left(x+\dfrac{n\pi}6\right)\) and \(f_2(x)+f_3(x)=0\) in \(\left(0,\dfrac\pi2\right)\). Then \(f_3(x)\) is`,
+   q:r`For \(0\lt x\lt \dfrac\pi2\), let \(f_1(x)=\displaystyle\sum_{r=1}^n\sec\!\left(x+\frac{r\pi}6\right)\sec\!\left(x+\frac{(r-1)\pi}6\right)\). There exist \(f_2(x),f_3(x)\) such that \(f_1(x)-2f_2(x)=2\tan\!\left(x+\dfrac{n\pi}6\right)\) and \(f_2(x)+f_3(x)=0\) in \(\left(0,\dfrac\pi2\right)\). Then \(f_3(x)\) is`,
    opts:[r`\text{discontinuous and non-differentiable at }x=\dfrac\pi4\text{ and }x=\dfrac\pi3`,r`\text{neither continuous nor differentiable at }x=\dfrac{2\pi}5`,r`\text{continuous and differentiable in }\left(0,\dfrac\pi2\right)`,r`\text{continuous but not differentiable at }x=\dfrac{2\pi}5`],ans:'3',
    sol:r`<p>\(\sec A\sec B=\frac{\tan A-\tan B}{\sin(A-B)}\) with \(A-B=\frac\pi6\), so each term \(=2\left[\tan\left(x+\frac{r\pi}6\right)-\tan\left(x+\frac{(r-1)\pi}6\right)\right]\).</p>
 <p>Telescoping: \(f_1=2\tan\left(x+\frac{n\pi}6\right)-2\tan x\). Hence \(f_2=-\tan x\) and \(f_3=\tan x\), which is continuous and differentiable in \(\left(0,\frac\pi2\right)\).</p>`},
   {n:8,topic:'Circles: intersection at two points',
    q:r`A circle \(C\) of radius 2 lies in the second quadrant and touches both the coordinate axes. Let \(r\) be the radius of a circle that has centre at the point \((2,5)\) and intersects the circle \(C\) at exactly two points. If the set of all possible values of \(r\) is the interval \((\alpha,\beta)\), then \(3\beta-2\alpha\) is equal to`,
    opts:[r`15`,r`14`,r`12`,r`10`],ans:'1',
-   sol:r`<p>\(C:(x+2)^2+(y-2)^2=4\). Distance between centres \(=\sqrt{16+9}=5\). Two intersection points: \(|r-2|<5<r+2\Rightarrow3<r<7\). So \(3\beta-2\alpha=21-6=15\).</p>`},
+   sol:r`<p>\(C:(x+2)^2+(y-2)^2=4\). Distance between centres \(=\sqrt{16+9}=5\). Two intersection points: \(|r-2|\lt 5\lt r+2\Rightarrow3\lt r\lt 7\). So \(3\beta-2\alpha=21-6=15\).</p>`},
   {n:9,topic:'Exponential series: sum of digits',
    q:r`If the value of \((2020)^2+\dfrac{(2021)^2}{1!}+\dfrac{(2022)^2}{2!}+\dfrac{(2023)^2}{3!}+\cdots\) is \(T\times e\), then the sum of the digits of \(T\) is`,
    opts:[r`12`,r`55`,r`26`,r`101`],ans:'3',
@@ -327,7 +327,7 @@ const PAPER={
    sol:r`<p>The relation is \(\frac d{dx}\left(\frac{f'(x)}{e^x}\right)=1\), so \(\frac{f'(x)}{e^x}=x+1\) (using \(f'(0)=1\)). Then \(f(x)=xe^x\) (using \(f(0)=0\)).</p>
 <p>\(\int_0^1\frac{f(x)}x\,dx=\int_0^1e^x\,dx=e-1\).</p>`},
   {n:13,topic:'Matrices: trace of a power',
-   q:r`Let \(A=\begin{bmatrix}2&0\\0&-3\end{bmatrix},\ B=\begin{bmatrix}0&1\\3&0\end{bmatrix}\) and \(X=\begin{bmatrix}\cos x&-\sin x\\\sin x&\cos x\end{bmatrix}\). If \(P,Q\) are \(2\times2\) matrices such that \(P=AXB,\ Q=B^TX^TA\), and \(\operatorname{Tr}\left((PQ)^{10}\right)=a^{10}+b^{10}\), where \(a<b\), then \(b-2a=\) (\(\operatorname{Tr}(M)\) denotes the trace of matrix \(M\) and \(M^T\) the transpose of \(M\))`,
+   q:r`Let \(A=\begin{bmatrix}2&0\\0&-3\end{bmatrix},\ B=\begin{bmatrix}0&1\\3&0\end{bmatrix}\) and \(X=\begin{bmatrix}\cos x&-\sin x\\\sin x&\cos x\end{bmatrix}\). If \(P,Q\) are \(2\times2\) matrices such that \(P=AXB,\ Q=B^TX^TA\), and \(\operatorname{Tr}\left((PQ)^{10}\right)=a^{10}+b^{10}\), where \(a\lt b\), then \(b-2a=\) (\(\operatorname{Tr}(M)\) denotes the trace of matrix \(M\) and \(M^T\) the transpose of \(M\))`,
    opts:[r`1`,r`2`,r`3`,r`4`],ans:'3',
    sol:r`<p>\(PQ=AXB\,B^TX^TA=AXB^2X^TA\). \(B^2=3I\) and \(XX^T=I\), so \(PQ=3A^2=\begin{bmatrix}12&0\\0&27\end{bmatrix}\).</p>
 <p>\(\operatorname{Tr}(PQ)^{10}=12^{10}+27^{10}\), so \(a=12,b=27\) and \(b-2a=3\).</p>`},
@@ -382,11 +382,11 @@ const PAPER={
    q:r`If the number of solutions of \(\sin x=-x^2+2x\) is \(\lambda\) when \(x\in[0,2\pi]\) and \(\mu\) when \(x\in\left[\dfrac\pi2,\dfrac{3\pi}2\right]\), then \(\dfrac{\lambda-\mu}2=\)`,
    ans:1,
    sol:r`<p>\(-x^2+2x=1-(x-1)^2\). On \([0,2\pi]\) the graphs meet at \(x=0\) and at one point in \(\left(1,\frac\pi2\right)\) (\(x\approx1.24\)), so \(\lambda=2\).</p>
-<p>On \(\left[\frac\pi2,\frac{3\pi}2\right]\), \(1-(x-1)^2<\sin x\) throughout, so \(\mu=0\). Hence \(\frac{\lambda-\mu}2=1\).</p>`},
+<p>On \(\left[\frac\pi2,\frac{3\pi}2\right]\), \(1-(x-1)^2\lt \sin x\) throughout, so \(\mu=0\). Hence \(\frac{\lambda-\mu}2=1\).</p>`},
   {n:24,topic:'Numerical: continuity & cubic polynomial extrema',
    q:r`Let \(f(x)=\displaystyle\lim_{n\to\infty}\frac{x^{2n-1}+ax^3+bx^2}{x^{2n}+1},\ n\in\mathbb N\), be continuous for all \(x\in\mathbb R\). If the points \(A(-a,3)\) and \(B(b+1,-1)\) are points of local maximum and local minimum of a cubic polynomial \(y=g(x)\), then the value of \(g(2)\) is`,
    ans:3,
-   sol:r`<p>\(f(x)=ax^3+bx^2\) for \(|x|<1\) and \(f(x)=\frac1x\) for \(|x|>1\). Continuity at \(x=1\): \(a+b=1\); at \(x=-1\): \(-a+b=-1\). So \(a=1,b=0\): \(A(-1,3)\), \(B(1,-1)\).</p>
+   sol:r`<p>\(f(x)=ax^3+bx^2\) for \(|x|\lt 1\) and \(f(x)=\frac1x\) for \(|x|>1\). Continuity at \(x=1\): \(a+b=1\); at \(x=-1\): \(-a+b=-1\). So \(a=1,b=0\): \(A(-1,3)\), \(B(1,-1)\).</p>
 <p>\(g'(x)=k(x^2-1)\Rightarrow g(x)=k\left(\frac{x^3}3-x\right)+c\). \(g(-1)=\frac{2k}3+c=3\), \(g(1)=-\frac{2k}3+c=-1\Rightarrow c=1,k=3\). \(g(x)=x^3-3x+1\), so \(g(2)=3\).</p>`},
   {n:25,topic:'Numerical: minimum number of zeros (Rolle\u2019s theorem)',
    q:r`Let \(f:\mathbb R\to\mathbb R\) be a thrice differentiable function such that \(f(0)=0,\ f(1)=2,\ f(2)=-3,\ f(3)=4,\ f(4)=-5,\ f(5)=6\). Then the minimum number of zeros of \(\left(3f'f''+ff'''\right)(x)\) is`,

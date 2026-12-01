@@ -285,8 +285,8 @@ const PAPER={
   {n:4,topic:'Dot product & strictly obtuse angle condition',
    q:r`The complete set of real values of \(c\) for which the angle between the vectors \(\vec u=(c+1)\hat i-2\hat j+2\hat k\) and \(\vec v=(c-3)\hat i+2c\hat j-2\hat k\) is strictly obtuse is:`,
    opts:[r`(-1,7)`,r`[-1,7]\setminus\{1\}`,r`(-1,7)\setminus\{3\}`,r`(-1,7)\setminus\{1\}`],ans:'D',
-   sol:r`<p class="idea">The angle is strictly obtuse iff \(\vec u\cdot\vec v<0\) and \(\vec u,\vec v\) are not anti-parallel.</p>
-<p>\(\vec u\cdot\vec v=(c+1)(c-3)-4c-4=c^2-6c-7=(c-7)(c+1)<0\Rightarrow c\in(-1,7)\).</p>
+   sol:r`<p class="idea">The angle is strictly obtuse iff \(\vec u\cdot\vec v\lt 0\) and \(\vec u,\vec v\) are not anti-parallel.</p>
+<p>\(\vec u\cdot\vec v=(c+1)(c-3)-4c-4=c^2-6c-7=(c-7)(c+1)\lt 0\Rightarrow c\in(-1,7)\).</p>
 <p>Anti-parallel check: \(\frac{c+1}{c-3}=\frac{-2}{2c}=\frac{2}{-2}=-1\) gives \(c=1\), and \(\frac{1+1}{1-3}=-1\) holds. At \(c=1\): \(\vec v=-\vec u\), angle \(=\pi\), not strictly obtuse. Exclude \(c=1\).</p>
 <div class="trap"><b>Trap:</b> Forgetting to exclude \(\theta=\pi\) (anti-parallel vectors) is a classic mistake.</div>`},
   {n:5,topic:'Scalar/vector projection & orthogonal decomposition',
@@ -305,10 +305,10 @@ const PAPER={
 <p>Max \(8\): take \(\hat a+\hat b+\hat c=-\hat a\). Min \(2\): take \(\hat a+\hat b+\hat c=\hat a\). Both are attainable, so \((M,m)=(8,2)\).</p>
 <div class="trap"><b>Trap:</b> Never declare a triangle-inequality bound as the extremum without checking equality is achievable.</div>`},
   {n:7,topic:"Lagrange's identity",
-   q:r`Let \(\vec a\) and \(\vec b\) be two non-zero vectors such that \(|\vec a|=5,\ |\vec b|=12,\ |\vec a\times\vec b|=36\). If \(\vec a\cdot\vec b<0\), then \(|3\vec a+2\vec b|\) equals:`,
+   q:r`Let \(\vec a\) and \(\vec b\) be two non-zero vectors such that \(|\vec a|=5,\ |\vec b|=12,\ |\vec a\times\vec b|=36\). If \(\vec a\cdot\vec b\lt 0\), then \(|3\vec a+2\vec b|\) equals:`,
    opts:[r`3\sqrt{153}`,r`39`,r`15`,r`21`],ans:'C',
    sol:r`<p class="idea">Lagrange's identity \(|\vec a\times\vec b|^2+(\vec a\cdot\vec b)^2=|\vec a|^2|\vec b|^2\) recovers \(\vec a\cdot\vec b\) up to sign.</p>
-<p>\((\vec a\cdot\vec b)^2=3600-1296=2304=48^2\); since \(\vec a\cdot\vec b<0\), \(\vec a\cdot\vec b=-48\).</p>
+<p>\((\vec a\cdot\vec b)^2=3600-1296=2304=48^2\); since \(\vec a\cdot\vec b\lt 0\), \(\vec a\cdot\vec b=-48\).</p>
 <p>\(|3\vec a+2\vec b|^2=9(25)+4(144)+12(-48)=225+576-576=225\Rightarrow|3\vec a+2\vec b|=15\).</p>
 <div class="trap"><b>Trap:</b> Taking \(+48\) gives \(\sqrt{1377}=3\sqrt{153}\), deliberately placed as option (A).</div>`},
   {n:8,topic:'Parallelogram area via diagonals & altitude',
@@ -408,7 +408,7 @@ const PAPER={
    q:r`Let \(\vec a,\vec b,\vec c\) be three vectors in \(\mathbb{R}^3\) with \(|\vec a|=1,\ |\vec b|=2,\ |\vec c|=5\). Find the maximum possible value of \(|\vec a-\vec b|^2+|\vec b-\vec c|^2+|\vec c-\vec a|^2\).`,
    ans:86,
    sol:r`<p class="idea">The sum equals \(3(|\vec a|^2+|\vec b|^2+|\vec c|^2)-|\vec a+\vec b+\vec c|^2=90-|\vec a+\vec b+\vec c|^2\); maximise by minimising \(|\vec a+\vec b+\vec c|\).</p>
-<p>Lengths \(1,2,5\) cannot form a triangle (\(1+2<5\)), so the sum cannot vanish. \(|\vec a+\vec b+\vec c|\ge|\vec c|-|\vec a|-|\vec b|=2\), attained when \(\vec a,\vec b\) point one way and \(\vec c\) the opposite way.</p>
+<p>Lengths \(1,2,5\) cannot form a triangle (\(1+2\lt 5\)), so the sum cannot vanish. \(|\vec a+\vec b+\vec c|\ge|\vec c|-|\vec a|-|\vec b|=2\), attained when \(\vec a,\vec b\) point one way and \(\vec c\) the opposite way.</p>
 <p>Maximum \(=90-4=86\).</p>
 <div class="trap"><b>Trap:</b> Blindly setting \(|\vec a+\vec b+\vec c|=0\) gives 90, which is wrong.</div>`},
   {n:23,topic:'Numerical: parallelepiped volume',
