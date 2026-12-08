@@ -45,6 +45,10 @@ header.top p{margin:0;opacity:.9;font-size:14px}
 .go{margin-top:auto;display:inline-block;text-align:center;text-decoration:none;font-weight:600;font-size:14px;border-radius:6px;padding:10px 16px;background:var(--brand);color:var(--brand-fg);border:1px solid var(--brand)}
 .go:hover{filter:brightness(1.08)}
 .go:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.folder{border-width:2px;border-color:var(--brand);background:var(--brand-soft)}
+.folder h2{display:flex;align-items:center;gap:8px}
+.back{display:inline-block;margin-bottom:14px;font-weight:600;font-size:14px;color:var(--brand);text-decoration:none}
+.back:hover{text-decoration:underline}
 .msg{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;color:var(--muted)}
 .credit{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
 </style>
@@ -52,9 +56,10 @@ header.top p{margin:0;opacity:.9;font-size:14px}
 <body>
 <main>
   <header class="top">
-    <h1>JEE Mock Tests</h1>
-    <p>Choose a paper and press Start. Each paper is timed and shows your score and full solutions at the end.</p>
+    <h1 id="h1">JEE Mock Tests</h1>
+    <p id="sub">Choose a paper and press Start. Each paper is timed and shows your score and full solutions at the end.</p>
   </header>
+  <a id="backlink" class="back" href="#" hidden>\u2190 All papers</a>
   <div id="list" class="grid" aria-live="polite"></div>
   <div id="msg" class="msg" hidden></div>
 </main>
@@ -67,23 +72,48 @@ header.top p{margin:0;opacity:.9;font-size:14px}
     try{var o=JSON.parse(localStorage.getItem('mocktest:'+id)||'null');return o&&typeof o==='object'?o:null;}catch(e){return null;}
   }
   function showMsg(t){list.hidden=true;msg.hidden=false;msg.textContent=t;}
+  var h1=document.getElementById('h1'),sub=document.getElementById('sub'),back=document.getElementById('backlink');
+  var ALL=null;
+  function card(p){
+    var s=state(p.id),cls='',txt='Not attempted yet',btn='Start test';
+    if(s&&s.started&&s.submitted){
+      cls='done';btn='View result';
+      txt=(typeof s.score==='number')?'Last score: '+s.score+' / '+p.marks:'Submitted';
+    }else if(s&&s.started){cls='prog';txt='In progress';btn='Resume test';}
+    return '<article class="card"><div class="eyebrow">'+esc(p.series)+'</div>'+
+      '<h2>'+esc(p.title)+'</h2><div class="sub">'+esc(p.subject)+'</div>'+
+      '<div class="chips"><span class="chip">'+p.questions+' questions</span><span class="chip">'+p.marks+' marks</span><span class="chip">'+p.minutes+' min</span></div>'+
+      '<div class="status '+cls+'">'+esc(txt)+'</div>'+
+      '<a class="go" href="'+esc(p.file)+'">'+btn+'</a></article>';
+  }
+  function render(){
+    if(!ALL)return;
+    var inFolder=(location.hash==='#must-do');
+    var must=ALL.filter(function(p){return p.group==='must-do';});
+    var main=ALL.filter(function(p){return p.group!=='must-do';});
+    msg.hidden=true;list.hidden=false;
+    back.hidden=!inFolder;
+    if(inFolder){
+      document.title='Must Do Test \u00b7 JEE Mock Tests';
+      h1.textContent='Must Do Test';
+      sub.textContent='The most important papers. Choose a paper and press Start.';
+      if(!must.length){showMsg('No tests have been added to this folder yet.');return;}
+      list.innerHTML=must.map(card).join('');
+      return;
+    }
+    document.title='JEE Mock Tests';
+    h1.textContent='JEE Mock Tests';
+    sub.textContent='Choose a paper and press Start. Each paper is timed and shows your score and full solutions at the end.';
+    var folder='<article class="card folder"><div class="eyebrow">Folder</div>'+
+      '<h2>\ud83d\udcc1 Must Do Test</h2><div class="sub">'+must.length+(must.length===1?' test':' tests')+' inside</div>'+
+      '<a class="go" href="#must-do">Open folder</a></article>';
+    if(!main.length&&!must.length){showMsg('No papers have been uploaded yet.');return;}
+    list.innerHTML=folder+main.map(card).join('');
+  }
+  window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);});
   fetch('papers.json',{cache:'no-store'}).then(function(r){
     if(!r.ok)throw new Error('http '+r.status);return r.json();
-  }).then(function(papers){
-    if(!papers.length){showMsg('No papers have been uploaded yet.');return;}
-    list.innerHTML=papers.map(function(p){
-      var s=state(p.id),cls='',txt='Not attempted yet',btn='Start test';
-      if(s&&s.started&&s.submitted){
-        cls='done';btn='View result';
-        txt=(typeof s.score==='number')?'Last score: '+s.score+' / '+p.marks:'Submitted';
-      }else if(s&&s.started){cls='prog';txt='In progress';btn='Resume test';}
-      return '<article class="card"><div class="eyebrow">'+esc(p.series)+'</div>'+
-        '<h2>'+esc(p.title)+'</h2><div class="sub">'+esc(p.subject)+'</div>'+
-        '<div class="chips"><span class="chip">'+p.questions+' questions</span><span class="chip">'+p.marks+' marks</span><span class="chip">'+p.minutes+' min</span></div>'+
-        '<div class="status '+cls+'">'+esc(txt)+'</div>'+
-        '<a class="go" href="'+esc(p.file)+'">'+btn+'</a></article>';
-    }).join('');
-  }).catch(function(){
+  }).then(function(papers){ALL=papers;render();}).catch(function(){
     showMsg('The paper list could not be loaded. Open this site through its GitHub Pages link. It will not work when the file is opened directly from a folder.');
   });
 })();
