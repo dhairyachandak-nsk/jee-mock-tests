@@ -16,7 +16,11 @@ if site.exists():
 site.mkdir()
 
 papers = []
-for f in sorted((root / "papers").glob("*.html")):
+# Papers in papers/ show on the main list. Papers in papers/must-do/ show
+# inside the "Must Do Test" folder.
+files = [(f, "") for f in sorted((root / "papers").glob("*.html"))]
+files += [(f, "must-do") for f in sorted((root / "papers" / "must-do").glob("*.html"))]
+for f, group in files:
     t = f.read_text(encoding="utf-8")
 
     def g(pat, cast=str, default=None):
@@ -28,7 +32,8 @@ for f in sorted((root / "papers").glob("*.html")):
     title = g(r"\btitle:'([^']*)'") or g(r"<title>(.*?)</title>") or f.stem
     ch = re.search(r"Chapter\s+(\d+)", title)
     papers.append({
-        "file": "papers/" + f.name,
+        "file": "papers/" + (group + "/" if group else "") + f.name,
+        "group": group,
         "id": g(r"\bid:'([^']*)'") or f.stem,
         "title": title,
         "series": g(r"\bseries:'([^']*)'", str, ""),
@@ -46,6 +51,10 @@ for p in papers:
 (site / "papers.json").write_text(json.dumps(papers, indent=2), encoding="utf-8")
 shutil.copy(root / "index.html", site / "index.html")
 shutil.copytree(root / "papers", site / "papers")
+# Papers one folder deeper need their "All papers" links to point one level up
+# and back to the Must Do Test folder.
+for f in (site / "papers" / "must-do").glob("*.html"):
+    f.write_text(f.read_text(encoding="utf-8").replace('href="../index.html"', 'href="../../index.html#must-do"'), encoding="utf-8")
 (site / ".nojekyll").write_text("")
 print("Listed %d paper(s):" % len(papers))
 for p in papers:
