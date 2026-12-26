@@ -59,6 +59,15 @@ shutil.copytree(root / "papers", site / "papers")
 for sub, link in (("", "../index.html#maths"), ("must-do", "../../index.html#must-do"), ("all-subject", "../../index.html#all-subject")):
     for f in (site / "papers" / sub).glob("*.html"):
         f.write_text(f.read_text(encoding="utf-8").replace('href="../index.html"', 'href="%s"' % link), encoding="utf-8")
+# One favicon for the whole site: replace favicon.png in the repo root to change it everywhere.
+import re
+if (root / "favicon.png").exists():
+    shutil.copy(root / "favicon.png", site / "favicon.png")
+    for f, prefix in [(site / "index.html", "")] + [(g, "../" * (len(g.relative_to(site).parts) - 1)) for g in (site / "papers").rglob("*.html")]:
+        t = f.read_text(encoding="utf-8")
+        t = re.sub(r'<link[^>]*rel="(?:shortcut )?icon"[^>]*>', '', t)
+        t = t.replace("</head>", '<link rel="icon" type="image/png" href="%sfavicon.png?v=2"></head>' % prefix, 1)
+        f.write_text(t, encoding="utf-8")
 (site / ".nojekyll").write_text("")
 print("Listed %d paper(s):" % len(papers))
 for p in papers:
