@@ -20,6 +20,9 @@ h1{font-size:1.6rem;margin:0 0 4px}
 .meta{color:var(--muted);font-size:.85rem}
 .folder{background:var(--brand-soft);border-color:var(--brand)}
 .folder h3:before{content:"\1F4C1  "}
+.badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--brand-soft);color:var(--brand)}
+.badge.done{background:#e1f3e6;color:#1f8a3d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.done{background:#183626;color:#4cc26d}}
 .empty{color:var(--muted);padding:20px 0}
 footer{color:var(--muted);text-align:center;padding:24px 0;font-size:.85rem}
 </style></head><body><main>
@@ -34,21 +37,23 @@ var papers=[],g=document.getElementById('g'),h=document.getElementById('h'),s=do
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function count(f){return papers.filter(function(p){return f(p)}).length}
 var isMaths=function(p){return p.group===''||p.group==='must-do'};
-function card(p){return '<a class="card" href="'+esc(p.file)+'"><h3>'+esc(p.title)+'</h3><div class="meta">'+esc(p.series)+(p.series?' &middot; ':'')+esc(p.subject)+'</div><div class="meta">'+p.questions+' questions &middot; '+p.marks+' marks &middot; '+p.minutes+' min</div></a>'}
-function folder(href,name,n){return '<a class="card folder" href="'+href+'"><h3>'+name+'</h3><div class="meta">'+n+' test'+(n==1?'':'s')+'</div></a>'}
+function st(p){try{var j=localStorage.getItem('mocktest:'+p.id);if(!j)return null;var o=JSON.parse(j);return o&&typeof o==='object'?o:null}catch(e){return null}}
+function badge(p){var o=st(p);if(!o)return '';if(o.submitted)return '<div class="badge done">\u2713 Submitted'+(typeof o.score==='number'?' &middot; '+o.score+' / '+p.marks:'')+'</div>';if(o.started)return '<div class="badge">In progress</div>';return ''}
+function card(p){return '<a class="card" href="'+esc(p.file)+'"><h3>'+esc(p.title)+'</h3><div class="meta">'+esc(p.series)+(p.series?' &middot; ':'')+esc(p.subject)+'</div><div class="meta">'+p.questions+' questions &middot; '+p.marks+' marks &middot; '+p.minutes+' min</div>'+badge(p)+'</a>'}
+function folder(href,name,list){var n=list.length,d=list.filter(function(p){var o=st(p);return o&&o.submitted}).length;return '<a class="card folder" href="'+href+'"><h3>'+name+'</h3><div class="meta">'+n+' test'+(n==1?'':'s')+(n?' &middot; '+d+' submitted':'')+'</div></a>'}
 function render(){
  var v=(location.hash||'').replace('#',''),out='';
  if(v==='maths'){h.textContent='Maths';s.textContent='Chapter tests and full syllabus tests';crumb.hidden=false;crumb.href='#';crumb.textContent='\u2190 All folders';
-  out=folder('#must-do','Must Do Test',count(function(p){return p.group==='must-do'}))+papers.filter(function(p){return p.group===''}).map(card).join('')}
+  out=folder('#must-do','Must Do Test',papers.filter(function(p){return p.group==='must-do'}))+papers.filter(function(p){return p.group===''}).map(card).join('')}
  else if(v==='must-do'){h.textContent='Must Do Test';s.textContent='Maths';crumb.hidden=false;crumb.href='#maths';crumb.textContent='\u2190 Maths';
   out=papers.filter(function(p){return p.group==='must-do'}).map(card).join('')}
  else if(v==='all-subject'){h.textContent='All Subject';s.textContent='Full JEE Main tests: Physics, Chemistry and Maths';crumb.hidden=false;crumb.href='#';crumb.textContent='\u2190 All folders';
   out=papers.filter(function(p){return p.group==='all-subject'}).map(card).join('')}
  else{h.textContent='JEE Mock Tests';s.textContent='Pick a folder';crumb.hidden=true;
-  out=folder('#maths','Maths',count(isMaths))+folder('#all-subject','All Subject',count(function(p){return p.group==='all-subject'}))}
+  out=folder('#maths','Maths',papers.filter(isMaths))+folder('#all-subject','All Subject',papers.filter(function(p){return p.group==='all-subject'}))}
  g.innerHTML=out||'<div class="empty">No tests here yet.</div>';
 }
 fetch('papers.json').then(function(r){return r.json()}).then(function(d){papers=d;render()}).catch(function(){g.innerHTML='<div class="empty">Could not load the test list.</div>'});
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',render);window.addEventListener('pageshow',function(){if(papers.length)render()});
 })();
 </script></body></html>
