@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JEE Main Full Test 1</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: NTA-style exam console. Top bar with timer, question pane on the left, question palette on the right. Intro and analysis are single scrolling pages. */
+:root{
+  --bg:#eef2f7; --panel:#ffffff; --fg:#17212e; --muted:#5b6878; --line:#d5dce6;
+  --brand:#1b4f8f; --brand-fg:#ffffff; --brand-soft:#e4edf8;
+  --nv-bg:#f1f3f6; --nv-fg:#3d4856;
+  --na:#d8412f; --an:#2a9448; --mk:#6a3fb5;
+  --ok:#1f8a3d; --ok-soft:#e1f3e6; --bad:#c7352b; --bad-soft:#fbe6e3; --warn:#9a6700; --warn-soft:#fff3d6;
+  --sel:#e4edf8; --focus:#1b4f8f;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10161f; --panel:#18212d; --fg:#e6ebf2; --muted:#9aa7b8; --line:#2c394a;
+  --brand:#5b9ae6; --brand-fg:#0b1523; --brand-soft:#1d2f47;
+  --nv-bg:#243142; --nv-fg:#c4cfdd;
+  --na:#e5594a; --an:#35ad57; --mk:#9269dc;
+  --ok:#4cc26d; --ok-soft:#183626; --bad:#f0766a; --bad-soft:#3b1f1d; --warn:#e8b84a; --warn-soft:#3a2f13;
+  --sel:#1d2f47; --focus:#7db1f2; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#10161f; --panel:#18212d; --fg:#e6ebf2; --muted:#9aa7b8; --line:#2c394a;
+  --brand:#5b9ae6; --brand-fg:#0b1523; --brand-soft:#1d2f47;
+  --nv-bg:#243142; --nv-fg:#c4cfdd;
+  --na:#e5594a; --an:#35ad57; --mk:#9269dc;
+  --ok:#4cc26d; --ok-soft:#183626; --bad:#f0766a; --bad-soft:#3b1f1d; --warn:#e8b84a; --warn-soft:#3a2f13;
+  --sel:#1d2f47; --focus:#7db1f2; color-scheme:dark;}
+
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.num,.timer,table,.pal-btn{font-variant-numeric:tabular-nums}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:.7em 0 !important}
+
+#app{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:12px}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.credit{flex:none;text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
+
+/* top bar */
+.topbar{flex:none;display:flex;align-items:center;gap:12px;background:var(--brand);color:var(--brand-fg);border-radius:8px;padding:10px 16px;margin-bottom:12px;flex-wrap:wrap}
+.topbar .ttl{min-width:0;flex:1}
+.topbar .ttl b{display:block;font-size:15px;font-weight:700;letter-spacing:.01em}
+.topbar .ttl span{font-size:12px;opacity:.85}
+.timer-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:6px;padding:6px 12px;font-size:13px}
+.timer{font-size:20px;font-weight:700;letter-spacing:.03em}
+.timer-box.low{background:#b7791f;color:#fff}
+.timer-box.crit{background:#c7352b;color:#fff}
+.palbtn{display:none;background:rgba(255,255,255,.16);border:0;border-radius:6px;color:inherit;padding:8px 12px;font-weight:600;font-size:13px}
+
+/* generic cards, buttons */
+.back{display:inline-block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--brand);text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:10px 16px;font-weight:600;font-size:14px;line-height:1.2}
+.btn:hover:not(:disabled){border-color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn.review{background:var(--mk);border-color:var(--mk);color:#fff}
+.btn.danger{background:var(--na);border-color:var(--na);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- intro ---------- */
+.scroll{flex:1;min-height:0;overflow:auto;padding-bottom:8px}
+.page{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hero{padding:20px 22px}
+.hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:26px;line-height:1.2;margin:4px 0 12px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta div{background:var(--brand-soft);border-radius:6px;padding:8px 14px;font-size:13px;color:var(--muted)}
+.meta b{display:block;color:var(--fg);font-size:16px}
+.sec{padding:18px 22px}
+.sec h2{font-size:16px;margin:0 0 10px}
+.sec ol,.sec ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px}
+.legend-list{list-style:none !important;padding:0 !important}
+.legend-list li{display:flex;align-items:center;gap:12px}
+.start-row{padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.agree input{margin-top:4px;width:18px;height:18px;flex:none}
+
+/* palette status symbols */
+.pal-btn{width:40px;height:40px;border:0;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.s-nv{background:var(--nv-bg);color:var(--nv-fg);border:1px solid var(--line);border-radius:6px}
+.s-na{background:var(--na);color:#fff;border-radius:6px 6px 18px 18px}
+.s-an{background:var(--an);color:#fff;border-radius:18px 18px 6px 6px}
+.s-mk{background:var(--mk);color:#fff;border-radius:50%}
+.s-am{background:var(--mk);color:#fff;border-radius:50%}
+.s-am::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--an);border:2px solid var(--panel)}
+.pal-btn.cur{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--brand)}
+.sym{width:32px;height:32px;font-size:13px;flex:none;cursor:default}
+.sym.s-am::after{width:11px;height:11px}
+
+/* ---------- test ---------- */
+.testgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:14px}
+.qpane{min-height:0;display:flex;flex-direction:column;min-width:0}
+.sectabs{flex:none;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sectab{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:7px 14px;font-weight:600;font-size:13px;color:var(--muted)}
+.sectab.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.qcard{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.qhead{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line)}
+.qhead .qn{font-weight:700;font-size:16px}
+.chip{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--brand-soft);color:var(--brand)}
+.chip.plus{background:var(--ok-soft);color:var(--ok)}
+.chip.minus{background:var(--bad-soft);color:var(--bad)}
+.qhead .sp{flex:1}
+.qbody{flex:1;min-height:0;overflow:auto;padding:16px 18px 20px}
+.qhint{font-size:13px;color:var(--muted);margin:0 0 12px}
+.qtext{font-size:17px;line-height:1.65;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--panel);min-width:0}
+.opt:hover{border-color:var(--brand)}
+.opt:has(input:checked){background:var(--sel);border-color:var(--brand)}
+.opt input{width:18px;height:18px;flex:none;accent-color:var(--brand)}
+.ol{font-weight:700;color:var(--muted);width:20px;flex:none}
+.ot{font-size:16.5px;min-width:0;overflow-x:auto}
+.numwrap{max-width:320px;display:flex;flex-direction:column;gap:10px}
+.numwrap label{font-weight:600;font-size:14px}
+.numin{font:inherit;font-size:22px;font-weight:600;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);width:100%;letter-spacing:.06em}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{padding:12px 0;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:18px;font-weight:600}
+.key:hover{border-color:var(--brand)}
+.key.w2{grid-column:span 2;font-size:14px}
+.actions{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.actions .grp{display:flex;gap:8px;flex-wrap:wrap}
+.savehint{flex:none;font-size:12px;color:var(--muted);margin:6px 2px 0;min-height:18px}
+
+/* palette */
+.pal{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.pal h3{flex:none;margin:0;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--line)}
+.pal-scroll{flex:1;min-height:0;overflow:auto;padding:12px 16px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend div{display:flex;align-items:center;gap:8px;line-height:1.25}
+.pgroup{margin-bottom:14px}
+.pgroup h4{margin:0 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(5,40px);gap:10px;justify-content:space-between}
+.pal-foot{flex:none;padding:12px 16px;border-top:1px solid var(--line)}
+.pal-foot .btn{width:100%}
+.backdrop{display:none}
+
+/* modal and toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{max-width:460px;width:100%;padding:22px;max-height:90%;overflow:auto}
+.modal h2{margin:0 0 6px;font-size:18px}
+.modal p{margin:0 0 12px;color:var(--muted)}
+.sumtab{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px}
+.sumtab td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.sumtab td:last-child{text-align:right;font-weight:700}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(48px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#17212e;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:60;max-width:90%;text-align:center}
+
+/* ---------- result ---------- */
+.score{padding:22px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.bigscore{min-width:170px}
+.bigscore small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.bigscore .v{font-size:46px;font-weight:700;line-height:1.1}
+.bigscore .v span{font-size:20px;color:var(--muted);font-weight:500}
+.stats{flex:1;min-width:260px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat{border-radius:8px;padding:10px 12px;background:var(--bg)}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)} .stat.un b{color:var(--muted)}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:600}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.qrow{cursor:pointer}
+tr.qrow:hover td{background:var(--bg)}
+tr.qrow:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.ans{display:inline-block;min-width:44px;text-align:center;font-weight:700;border-radius:6px;padding:3px 10px}
+.ans.ok{background:var(--ok-soft);color:var(--ok)}
+.ans.bad{background:var(--bad-soft);color:var(--bad)}
+.ans.un{background:var(--nv-bg);color:var(--muted)}
+.ans.key{background:var(--ok-soft);color:var(--ok);padding:3px 10px;border:0;font-size:inherit}
+.mk-pos{color:var(--ok);font-weight:700}.mk-neg{color:var(--bad);font-weight:700}.mk-zero{color:var(--muted);font-weight:700}
+.topic{color:var(--muted);font-size:13px}
+.open-ind{color:var(--brand);font-weight:600;white-space:nowrap;font-size:13px}
+tr.solrow td{background:var(--bg);padding:16px 18px}
+.solbox{max-width:820px}
+.solbox h5{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.solbox .qtext{font-size:15.5px;margin-bottom:10px}
+.mini-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-bottom:6px}
+.mini-opts div{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--panel);min-width:0;font-size:15px}
+.mini-opts div.c{border-color:var(--ok);background:var(--ok-soft)}
+.mini-opts div.w{border-color:var(--bad);background:var(--bad-soft)}
+.mini-opts .tag{margin-left:auto;font-size:11px;font-weight:700;white-space:nowrap}
+.idea{background:var(--brand-soft);border-radius:6px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.trap{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:14px;margin:10px 0 0}
+.finalans{display:inline-block;margin-top:8px;background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:6px;padding:5px 12px}
+.sol p{margin:0 0 8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.filters .f{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.filters .f.on{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.filters .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.resbar{display:flex;gap:10px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .testgrid{grid-template-columns:minmax(0,1fr)}
+  .palbtn{display:inline-block}
+  .pal{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;right:0;width:min(340px,92vw);z-index:40;transform:translateX(105%);transition:transform .2s;border-radius:8px 0 0 8px;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .pal.open{transform:none}
+  .backdrop.show{display:block;position:fixed;inset:0;background:rgba(10,20,35,.5);z-index:35}
+  .hide-sm{display:none}
+  .qtext{font-size:16px}
+  .hero h1{font-size:22px}
+}
+@media (max-width:520px){
+  .actions .btn{padding:10px 12px;font-size:13px}
+  .actions .grp{width:100%}
+  .actions .grp .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.pal{transition:none}}
+.qt{width:auto;margin:10px 0}.qt td{border:1px solid #c9cfdd;padding:4px 12px;vertical-align:top}</style>
+
+</head>
+<body>
+<div id="app">
+  <section id="v-intro" class="view" hidden></section>
+  <section id="v-test" class="view" hidden></section>
+  <section id="v-result" class="view" hidden></section>
+</div>
+<footer class="credit">Created by Dhairya Chandak.</footer>
+<div id="overlay"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+/* Math rendering. SVG output needs no external stylesheet or fonts. */
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+
+<!-- ===================== PAPER DATA (replace this block for a new paper) ===================== -->
+<script id="paper-data">
+const r=String.raw;
+const PAPER={
+  id:'jee-main-pcm-full-test-01',
+  series:'JEE Main Full Test Series',
+  title:'Full Test 1',
+  subject:'Physics, Chemistry, Mathematics',
+  durationMin:180,
+  plus:4, minus:-1,
+  optLabels:['1','2','3','4'],
+  notation:r`Questions 1 to 25 are Physics, 26 to 50 are Chemistry and 51 to 75 are Mathematics. Each subject has Section A (20 single-correct MCQs) and Section B (5 numerical-value questions, nearest integer). Figures in the original paper are described in words.`,
+  sections:[
+    {name:'Physics A',label:'Single-Correct MCQ',type:'mcq',from:1,to:20,rule:'Each question has four options (1), (2), (3) and (4), out of which ONLY ONE is correct. +4 for a correct answer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Physics B',label:'Numerical Value',type:'num',from:21,to:25,rule:'The answer to each question is a non-negative integer (nearest integer). Enter it using the on-screen keypad or your keyboard. +4 for the correct integer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Chemistry A',label:'Single-Correct MCQ',type:'mcq',from:26,to:45,rule:'Each question has four options (1), (2), (3) and (4), out of which ONLY ONE is correct. +4 for a correct answer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Chemistry B',label:'Numerical Value',type:'num',from:46,to:50,rule:'The answer to each question is a non-negative integer (nearest integer). Enter it using the on-screen keypad or your keyboard. +4 for the correct integer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Maths A',label:'Single-Correct MCQ',type:'mcq',from:51,to:70,rule:'Each question has four options (1), (2), (3) and (4), out of which ONLY ONE is correct. +4 for a correct answer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Maths B',label:'Numerical Value',type:'num',from:71,to:75,rule:'The answer to each question is a non-negative integer (nearest integer). Enter it using the on-screen keypad or your keyboard. +4 for the correct integer, −1 for an incorrect answer, 0 if unattempted.'}
+  ],
+  questions:[
+  {n:1,topic:'Physics: Electromagnetic induction',
+   q:r`A coil of 50 turns, area \(0.04\,\mathrm{m^2}\) and resistance \(10\,\Omega\) has its plane perpendicular to an uniform magnetic field of 0.5 T. It is turned in 0.1 s so that its plane becomes parallel to the field, the flux changing at a uniform rate. The charge that flows and the heat produced in the coil are respectively:`,
+   opts:[r`0.2\,\mathrm{C}\text{ and }1\,\mathrm{J}`,r`0.1\,\mathrm{C}\text{ and }10\,\mathrm{J}`,r`1\,\mathrm{C}\text{ and }0.1\,\mathrm{J}`,r`0.1\,\mathrm{C}\text{ and }1\,\mathrm{J}`],ans:'4',
+   sol:r`<p>\(\Delta\Phi=NBA=1\) Wb, \(q=\Delta\Phi/R=0.1\) C, \(e=\frac1{0.1}=10\) V, \(H=\frac{e^2}{R}t=1\) J.</p>`},
+  {n:2,topic:'Physics: Work-energy, power',
+   q:r`A force \(\vec F=(6t\,\hat i+4\hat j)\) N acts on a body of mass 2 kg which is at rest at \(t=0\). The instantaneous power delivered by the force at \(t=2\) s is:`,
+   opts:[r`44\,\mathrm W`,r`72\,\mathrm W`,r`88\,\mathrm W`,r`80\,\mathrm W`],ans:'3',
+   sol:r`<p>\(\vec v=\frac1m\int\vec F\,dt=(6\hat i+4\hat j)\) m/s at \(t=2\); \(\vec F=12\hat i+4\hat j\). \(P=72+16=88\) W.</p>`},
+  {n:3,topic:'Physics: Errors',
+   q:r`Two resistances \(R_1=(3.00\pm0.09)\,\Omega\) and \(R_2=(6.00\pm0.36)\,\Omega\) are connected in parallel. The maximum percentage error in the equivalent resistance is:`,
+   opts:[r`4\%`,r`3\%`,r`4.5\%`,r`9\%`],ans:'1',
+   sol:r`<p>\(R=2\,\Omega\). \(\frac{\Delta R}{R^2}=\frac{\Delta R_1}{R_1^2}+\frac{\Delta R_2}{R_2^2}=0.02\Rightarrow\Delta R=0.08\,\Omega\), i.e. 4%.</p>`},
+  {n:4,topic:'Physics: Dimensions',
+   q:r`The force on a particle is given by \(F=\dfrac{\alpha\sqrt x}{\beta+t^2}\), where \(x\) is distance and \(t\) is time. The dimensions of \(\dfrac\alpha\beta\) are:`,
+   opts:[r`[ML^{1/2}T^{-4}]`,r`[ML^{1/2}T^{-2}]`,r`[ML^{3/2}T^{-2}]`,r`[ML^{1/2}T^{0}]`],ans:'2',
+   sol:r`<p>\([\beta]=\mathrm T^2\); \([\alpha]=\frac{MLT^{-2}\cdot T^2}{L^{1/2}}=ML^{1/2}\). Ratio: \(ML^{1/2}T^{-2}\).</p>`},
+  {n:5,topic:'Physics: Thermal expansion',
+   q:r`The difference between the lengths of an aluminium rod and a steel rod is 10 cm at all temperatures. If \(\alpha_{Al}=24\times10^{-6}\,/^\circ\mathrm C\) and \(\alpha_{steel}=12\times10^{-6}\,/^\circ\mathrm C\), the lengths of the aluminium and steel rods at \(0^\circ\mathrm C\) are respectively:`,
+   opts:[r`20\text{ cm and }10\text{ cm}`,r`10\text{ cm and }20\text{ cm}`,r`30\text{ cm and }40\text{ cm}`,r`20\text{ cm and }30\text{ cm}`],ans:'2',
+   sol:r`<p>The difference is constant, so \(L_1\alpha_1=L_2\alpha_2\), giving \(L_{steel}=2L_{Al}\). With a difference of 10 cm: 10 cm and 20 cm.</p>`},
+  {n:6,topic:'Physics: Sonometer, buoyancy',
+   q:r`A sonometer wire carries a metal block at its end and vibrates with a fundamental frequency of 200 Hz. When the block is completely immersed in water, the frequency for the same length becomes \(173\) Hz (\(100\sqrt3\) Hz). The relative density of the metal is:`,
+   opts:[r`4.0`,r`3.0`,r`2.0`,r`1.33`],ans:'1',
+   sol:r`<p>\(f\propto\sqrt T\): \(\frac{T'}{T}=\frac34=1-\frac1\rho\), so \(\rho=4\).</p>`},
+  {n:7,topic:'Physics: EM waves',
+   q:r`In a plane electromagnetic wave travelling in vacuum, \(\vec E=60\sin(kz-\omega t)\,\hat i\) V/m. The amplitude of the magnetic field and its direction, and the intensity of the wave, are: (\(\varepsilon_0=8.85\times10^{-12}\,\mathrm{C^2N^{-1}m^{-2}}\))`,
+   opts:[r`2\times10^{-7}\,\mathrm T\text{ along }\hat j,\ 9.6\,\mathrm{W/m^2}`,r`2\times10^{-7}\,\mathrm T\text{ along }\hat j,\ 4.8\,\mathrm{W/m^2}`,r`1.8\times10^{10}\,\mathrm T\text{ along }\hat j,\ 4.8\,\mathrm{W/m^2}`,r`2\times10^{-7}\,\mathrm T\text{ along }\hat k,\ 4.8\,\mathrm{W/m^2}`],ans:'2',
+   sol:r`<p>\(B_0=E_0/c=2\times10^{-7}\) T. \(\hat i\times\hat j=\hat k\) is the direction of propagation, so \(\vec B\) is along \(\hat j\). \(I=\frac12\varepsilon_0E_0^2c=4.8\) W/m².</p>`},
+  {n:8,topic:'Physics: Capacitors with dielectrics',
+   q:r`The space between the plates of an air capacitor of capacitance \(C\) is completely filled with two dielectrics of constants \(K_1=2\) and \(K_2=6\) in two ways: (i) each slab has the full plate area and thickness \(d/2\); (ii) each slab has half the plate area and thickness \(d\). The ratio of the capacitances in (i) and (ii) is:`,
+   opts:[r`3:8`,r`4:3`,r`3:4`,r`1:1`],ans:'3',
+   sol:r`<p>(i) series: \(\frac{2K_1K_2}{K_1+K_2}C=3C\). (ii) parallel: \(\frac{K_1+K_2}2C=4C\). Ratio 3:4.</p>`},
+  {n:9,topic:'Physics: Logic gates',
+   q:r`The combination of gates shown is equivalent to a single: (Circuit, in words: inputs A and B each go to an OR gate and to a NAND gate; the outputs of the OR gate and the NAND gate go to an AND gate whose output is Y, so \(Y=(A+B)\cdot\overline{AB}\).)`,
+   opts:[r`\text{AND gate}`,r`\text{NOR gate}`,r`\text{XNOR gate}`,r`\text{XOR gate}`],ans:'4',
+   sol:r`<p>\(Y=(A+B)\cdot\overline{AB}\) is 1 only when exactly one input is 1: an XOR gate.</p>`},
+  {n:10,topic:'Physics: Electrostatic potential energy',
+   q:r`Point charges of \(+1,-2,+3\) and \(+4\,\mu\mathrm C\) are fixed at the corners of a square of side \(\sqrt2\) m. The work done by an external agent in bringing a charge of \(+2\,\mu\mathrm C\) slowly from infinity to the centre of the square is:`,
+   opts:[r`0.054\,\mathrm J`,r`0.180\,\mathrm J`,r`0.076\,\mathrm J`,r`0.108\,\mathrm J`],ans:'4',
+   sol:r`<p>Each corner is 1 m from the centre. \(V=9\times10^9\times(1-2+3+4)\times10^{-6}=5.4\times10^4\) V. \(W=qV=0.108\) J.</p>`},
+  {n:11,topic:'Physics: Photoelectric effect',
+   q:r`Light of wavelength 248 nm falling on a metal gives a stopping potential \(V_0\), and light of wavelength 310 nm gives \(\frac{V_0}2\). The threshold wavelength of the metal is about: (\(hc=1240\) eV nm)`,
+   opts:[r`413\text{ nm}`,r`496\text{ nm}`,r`620\text{ nm}`,r`372\text{ nm}`],ans:'1',
+   sol:r`<p>Photon energies are 5 eV and 4 eV. \(5-\phi=2(4-\phi)\Rightarrow\phi=3\) eV, \(\lambda_0=\frac{1240}3=413\) nm.</p>`},
+  {n:12,topic:'Physics: Orbital motion',
+   q:r`A satellite of mass 200 kg is projected vertically from the surface of the earth with speed \(\sqrt{gR}\) (\(R\) = radius of the earth). At its highest point it is given just enough horizontal velocity to move in a circular orbit. The kinetic energy given at the highest point is: (\(R=6.4\times10^6\) m, \(g=10\) m/s²)`,
+   opts:[r`6.4\times10^9\,\mathrm J`,r`1.6\times10^9\,\mathrm J`,r`1.28\times10^{10}\,\mathrm J`,r`3.2\times10^9\,\mathrm J`],ans:'4',
+   sol:r`<p>\(\frac12gR=gR(1-\frac Rr)\Rightarrow r=2R\). Orbital KE \(=\frac{GMm}{2r}=\frac{mgR}4=3.2\times10^9\) J.</p>`},
+  {n:13,topic:'Physics: Calorimetry',
+   q:r`An electric kettle of power 2 kW contains 2 kg of water at \(27^\circ\mathrm C\). Its lid is open and heat is lost to the surroundings at a constant rate of 500 J/s. The time taken to heat the water to \(77^\circ\mathrm C\) is: (specific heat of water \(=4200\,\mathrm{J\,kg^{-1}\,{}^\circ C^{-1}}\))`,
+   opts:[r`210\text{ s}`,r`168\text{ s}`,r`280\text{ s}`,r`840\text{ s}`],ans:'3',
+   sol:r`<p>Net power \(=1500\) W. \(t=\frac{2\times4200\times50}{1500}=280\) s.</p>`},
+  {n:14,topic:'Physics: Work from F–x graph',
+   q:r`A body of mass 0.4 kg starts from rest at \(x=0\) and moves along the \(x\)-axis under the force shown. Its speed at \(x=6\) m is: (Graph, in words: \(F=10\) N constant from \(x=0\) to \(x=2\) m; then it falls linearly, passing through zero at \(x=4\) m, to \(-10\) N at \(x=6\) m.)`,
+   opts:[r`5\text{ m/s}`,r`10\text{ m/s}`,r`14.1\text{ m/s}`,r`12.2\text{ m/s}`],ans:'2',
+   sol:r`<p>Work \(=\) area \(=20+10-10=20\) J. \(\frac12(0.4)v^2=20\Rightarrow v=10\) m/s.</p>`},
+  {n:15,topic:'Physics: Closest approach',
+   q:r`A proton and an \(\alpha\)-particle, each accelerated from rest through the same potential difference, are directed head-on towards the same heavy nucleus. The ratio of their distances of closest approach is:`,
+   opts:[r`1:1`,r`1:4`,r`2:1`,r`1:2`],ans:'1',
+   sol:r`<p>\(qV=\frac{k(Ze)q}{d}\), so \(d=\frac{kZe}V\), independent of the charge and mass of the projectile.</p>`},
+  {n:16,topic:'Physics: Motion in a solenoid',
+   q:r`Inside a long current-carrying solenoid, a charged particle is projected with speed \(v\) at an angle of \(60^\circ\) with the axis. The ratio of the pitch of its helical path to the radius of the helix is:`,
+   opts:[r`\dfrac{2\pi}{\sqrt3}`,r`\dfrac{\pi}{\sqrt3}`,r`2\pi\sqrt3`,r`2\pi`],ans:'1',
+   sol:r`<p>\(p=v\cos60^\circ\cdot\frac{2\pi m}{qB}\), \(r=\frac{mv\sin60^\circ}{qB}\). Ratio \(=2\pi\cot60^\circ=\frac{2\pi}{\sqrt3}\).</p>`},
+  {n:17,topic:'Physics: Bernoulli',
+   q:r`A large closed tank contains water with compressed air above it at a gauge pressure of \(3\times10^4\) Pa. A small hole is made in the wall 2 m below the water surface. The speed with which water comes out of the hole is: (\(g=10\) m/s²)`,
+   opts:[r`7.7\text{ m/s}`,r`14.1\text{ m/s}`,r`10\text{ m/s}`,r`6.3\text{ m/s}`],ans:'3',
+   sol:r`<p>\(\frac12v^2=\frac{P_e}\rho+gh=30+20=50\), so \(v=10\) m/s.</p>`},
+  {n:18,topic:'Physics: Young\'s double slit',
+   q:r`In a Young's double slit experiment with equal slit intensities, the ratio of the intensities at points where the path differences are \(\frac\lambda6\) and \(\frac\lambda4\) is:`,
+   opts:[r`3:4`,r`2:3`,r`3:2`,r`9:4`],ans:'3',
+   sol:r`<p>\(I=I_0\cos^2\frac\phi2\), \(\phi=\frac{2\pi}\lambda\Delta\). \(\phi=60^\circ\) gives \(\frac34I_0\); \(90^\circ\) gives \(\frac12I_0\). Ratio 3:2.</p>`},
+  {n:19,topic:'Physics: Rotational dynamics',
+   q:r`A uniform rod of mass \(m\) and length \(l\) is hinged at one end and released from rest in the horizontal position. When it passes through the vertical position, the force exerted on it by the hinge is:`,
+   opts:[r`\frac14mg`,r`3mg`,r`\frac32mg`,r`\frac52mg`],ans:'4',
+   sol:r`<p>Energy: \(\frac12\cdot\frac{ml^2}3\omega^2=mg\frac l2\), \(\omega^2=\frac{3g}l\). \(N-mg=m\frac l2\omega^2=\frac32mg\), so \(N=\frac52mg\).</p>`},
+  {n:20,topic:'Physics: Motional EMF and torque',
+   q:r`A metal rod of length 1 m rotates at 20 rad/s in a plane perpendicular to a magnetic field of 0.4 T about one end. Its other end slides on a circular conducting ring, and a resistance of \(2\,\Omega\) is joined between the centre and the ring (other resistances are zero). The torque needed to keep the rod rotating uniformly is:`,
+   opts:[r`0.2\text{ N m}`,r`0.4\text{ N m}`,r`1.6\text{ N m}`,r`0.8\text{ N m}`],ans:'2',
+   sol:r`<p>\(e=\frac12B\omega l^2=4\) V, \(I=2\) A. \(\tau\omega=eI\), so \(\tau=\frac8{20}=0.4\) N m.</p>`},
+  {n:21,topic:'Physics: Heat, specific heats of gases',
+   q:r`A mixture of 2 mol of helium and 3 mol of nitrogen (no vibration) is heated at constant pressure from \(30^\circ\mathrm C\) to \(40^\circ\mathrm C\). The heat supplied is ____ cal. (\(R=2\,\mathrm{cal\,mol^{-1}K^{-1}}\))`,
+   ans:310,
+   sol:r`<p>\(Q=(2\cdot\frac52R+3\cdot\frac72R)\Delta T=15.5R\times10=310\) cal.</p>`},
+  {n:22,topic:'Physics: Telescope',
+   q:r`An astronomical telescope has an objective of focal length 150 cm and an eyepiece of focal length 5 cm. The magnitude of its magnifying power when the final image is formed at the least distance of distinct vision (25 cm) is ____.`,
+   ans:36,
+   sol:r`<p>\(m=\frac{f_o}{f_e}\left(1+\frac{f_e}D\right)=30\times1.2=36\).</p>`},
+  {n:23,topic:'Physics: Moment of inertia',
+   q:r`Four identical thin rods, each of mass \(M\) and length \(L\), are joined to form a square frame. Its moment of inertia about an axis perpendicular to its plane through one corner is \(\frac x3ML^2\). The value of \(x\) is ____.`,
+   ans:10,
+   sol:r`<p>About the centre: \(4\left(\frac1{12}+\frac14\right)ML^2=\frac43ML^2\). Parallel axes: \(\frac43+4\left(\frac L{\sqrt2}\right)^2/L^2=\frac43+2=\frac{10}3\).</p>`},
+  {n:24,topic:'Physics: Lens combination',
+   q:r`An object is placed 30 cm in front of a convex lens of focal length 20 cm. A concave lens of focal length 30 cm is placed coaxially 40 cm behind the convex lens. The distance between the object and the final image is ____ cm.`,
+   ans:130,
+   sol:r`<p>Convex lens: \(v=60\) cm, a virtual object 20 cm beyond the concave lens. \(\frac1v=\frac1{20}-\frac1{30}=\frac1{60}\), so \(v=60\) cm. Total \(=30+40+60=130\) cm.</p>`},
+  {n:25,topic:'Physics: DC circuits, heating',
+   q:r`In the circuit shown the battery has an emf of 12 V and internal resistance \(1\,\Omega\). The heat produced in the \(4\,\Omega\) resistor in 2 minutes is ____ J. (Circuit, in words: the battery is in series with a \(3\,\Omega\) resistor; this is followed by three resistors \(4\,\Omega\), \(6\,\Omega\) and \(12\,\Omega\) connected in parallel.)`,
+   ans:480,
+   sol:r`<p>4, 6 and 12 \(\Omega\) in parallel give \(2\,\Omega\). \(I=\frac{12}{1+3+2}=2\) A, so the voltage across them is 4 V. \(H=\frac{16}4\times120=480\) J.</p>`},
+  {n:26,topic:'Chemistry: Qualitative analysis (Pb)',
+   q:r`Consider the following sequence for a metal ion \(\mathrm{M^{2+}}\) of group I/II of cation analysis:<br>\(\mathrm{M^{2+}}\xrightarrow{\text{dil. HCl}}\) A (white, soluble in hot water)<br>Hot solution of A \(\xrightarrow{\text{KI}}\) B<br>Hot solution of A \(\xrightarrow{\text{dil. H}_2\text{SO}_4}\) C \(\xrightarrow{\mathrm{CH_3COONH_4}}\) D \(\xrightarrow{\mathrm{K_2CrO_4}}\) E<br>Which of the following is correct?`,
+   opts:[r`\text{B and E are both yellow; D contains }[\mathrm{Pb(CH_3COO)_4}]^{2-}`,r`\text{B is black and E is yellow; D contains }[\mathrm{Pb(CH_3COO)_4}]^{2-}`,r`\text{C is black and soluble in NaOH; D contains }[\mathrm{Pb(OH)_4}]^{2-}`,r`\text{B is yellow and E is red; D contains }[\mathrm{Pb(NH_3)_4}]^{2+}`],ans:'1',
+   sol:r`<p>A \(=\mathrm{PbCl_2}\), B \(=\mathrm{PbI_2}\) (yellow), C \(=\mathrm{PbSO_4}\) (white), D \(=(\mathrm{NH_4})_2[\mathrm{Pb(CH_3COO)_4}]\), E \(=\mathrm{PbCrO_4}\) (yellow).</p>`},
+  {n:27,topic:'Chemistry: Coordination compounds',
+   q:r`A compound of empirical formula \(\mathrm{CoCl_3\cdot2\,en}\) (en = ethane-1,2-diamine) is diamagnetic, gives one mole of AgCl per mole with excess \(\mathrm{AgNO_3}\), and can be resolved into two optically active forms. The correct description is:`,
+   opts:[r`\mathit{trans}\text{-}[\mathrm{Co(en)_2Cl_2}]\mathrm{Cl}\text{ with }t_{2g}^{6}e_g^{0}\text{ configuration}`,r`\mathit{cis}\text{-}[\mathrm{Co(en)_2Cl_2}]\mathrm{Cl}\text{ with }t_{2g}^{6}e_g^{0}\text{ configuration}`,r`\mathit{cis}\text{-}[\mathrm{Co(en)_2Cl_2}]\mathrm{Cl}\text{ with }t_{2g}^{4}e_g^{2}\text{ configuration}`,r`[\mathrm{Co(en)Cl}]\mathrm{Cl_2}\text{ with }t_{2g}^{6}e_g^{0}\text{ configuration}`],ans:'2',
+   sol:r`<p>One ionisable \(\mathrm{Cl^-}\) gives \([\mathrm{Co(en)_2Cl_2}]\mathrm{Cl}\). The trans form has a plane of symmetry, so the resolvable one is cis. Diamagnetic \(\mathrm{Co^{3+}}\) (\(d^6\)) is low spin \(t_{2g}^6\).</p>`},
+  {n:28,topic:'Chemistry: Aromatic reagent sequence',
+   q:r`The correct sequence of reagents for the conversion of toluene to 3-nitroaniline (a benzene ring bearing \(\mathrm{NH_2}\) and \(\mathrm{NO_2}\) in the meta positions; toluene has a \(\mathrm{CH_3}\) group) is:<br>P. \(\mathrm{Br_2/KOH},\Delta\)<br>Q. \(\mathrm{KMnO_4/OH^-},\Delta\); then \(\mathrm{H_3O^+}\)<br>R. (i) \(\mathrm{SOCl_2}\) (ii) \(\mathrm{NH_3}\)<br>S. conc. \(\mathrm{HNO_3}\)/conc. \(\mathrm{H_2SO_4}\)`,
+   opts:[r`\text{Q, R, P, S}`,r`\text{Q, S, R, P}`,r`\text{S, Q, R, P}`,r`\text{S, R, Q, P}`],ans:'2',
+   sol:r`<p>\(-\mathrm{CH_3}\) is first oxidised to \(-\mathrm{COOH}\) (meta director), then nitration gives m-nitrobenzoic acid; acid \(\to\) amide \(\to\) amine (Hofmann).</p>`},
+  {n:29,topic:'Chemistry: Resonance',
+   q:r`The least stable resonance structure of 1-methoxybuta-1,3-diene (\(\mathrm{CH_2{=}CH{-}CH{=}CH{-}O{-}CH_3}\)) among the following is:`,
+   opts:[r`\mathrm{CH_2{=}CH{-}\overset{\ominus}{C}H{-}CH{=}\overset{\oplus}{O}{-}CH_3}`,r`\mathrm{\overset{\ominus}{C}H_2{-}CH{=}CH{-}CH{=}\overset{\oplus}{O}{-}CH_3}`,r`\mathrm{\overset{\ominus}{C}H_2{-}CH{=}CH{-}\overset{\oplus}{C}H{-}O{-}CH_3}`,r`\mathrm{\overset{\oplus}{C}H_2{-}CH{=}CH{-}\overset{\ominus}{C}H{-}O{-}CH_3}`],ans:'4',
+   sol:r`<p>In structures with \(\mathrm{C{=}O^{\oplus}}\) every atom has a complete octet. Structure (4) has \(\mathrm{C^+}\) and \(\mathrm{C^-}\) with fewer \(\pi\) bonds, a carbon with an incomplete octet, and a negative charge on the carbon bonded to an O that already carries lone pairs. It is the least stable.</p>`},
+  {n:30,topic:'Chemistry: Biomolecules',
+   q:r`Identify the correct statements.<br>A. Lysine and valine are essential amino acids.<br>B. The side chain of tryptophan contains a nitrogen heterocycle.<br>C. The side chain of serine contains a phenolic \(\mathrm{-OH}\) group.<br>D. In strongly acidic solution, glycine exists mainly as a cation.<br>E. All naturally occurring \(\alpha\)-amino acids are optically active.<br>Choose the correct answer from the options given below:`,
+   opts:[r`\text{A, B and D only}`,r`\text{A, B, C and D only}`,r`\text{A, C and E only}`,r`\text{B, D and E only}`],ans:'1',
+   sol:r`<p>Serine has an alcoholic \(\mathrm{-CH_2OH}\) (tyrosine is phenolic), so C is wrong. Glycine is achiral, so E is wrong.</p>`},
+  {n:31,topic:'Chemistry: Hydrocarbon sequence',
+   q:r`An optically active alkene P (\(\mathrm{C_6H_{12}}\)) becomes optically inactive on catalytic hydrogenation.<br>P \(\xrightarrow[\text{peroxide}]{\text{HBr}}\) Q \(\xrightarrow[\text{aq. ethanol}]{\text{KCN}}\) R \(\xrightarrow[\Delta]{\mathrm{H_3O^+}}\) S<br>S is: (The options were drawn as skeletal structures in the paper; they are given here by name.)`,
+   opts:[r`\text{4-methylhexanoic acid}`,r`\text{2,3-dimethylpentanoic acid}`,r`\text{3,4-dimethylpentanoic acid}`,r`\text{5-methylhexanoic acid}`],ans:'1',
+   sol:r`<p>P is 3-methylpent-1-ene (hydrogenation gives achiral 3-methylpentane). Anti-Markovnikov addition gives 1-bromo-3-methylpentane, and one carbon is added through the nitrile: 4-methylhexanoic acid.</p>`},
+  {n:32,topic:'Chemistry: p-block oxides, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> The number of amphoteric oxides among \(\mathrm{CO,SiO_2,GeO_2,SnO_2,PbO}\) and \(\mathrm{PbO_2}\) is 3.<br><b>Statement II:</b> \([\mathrm{SiF_6}]^{2-}\) is known but \([\mathrm{SiCl_6}]^{2-}\) is not, because six large chloride ions cannot be accommodated around \(\mathrm{Si^{4+}}\).<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Statement I is false but Statement II is true}`,r`\text{Statement I is true but Statement II is false}`,r`\text{Both Statement I and Statement II are false}`,r`\text{Both Statement I and Statement II are true}`],ans:'4',
+   sol:r`<p>CO is neutral; \(\mathrm{SiO_2}\) and \(\mathrm{GeO_2}\) are acidic; \(\mathrm{SnO_2}\), PbO and \(\mathrm{PbO_2}\) are amphoteric. Statement II is the accepted steric reason.</p>`},
+  {n:33,topic:'Chemistry: Carbonyl and carbohydrates',
+   q:r`Compound P (\(\mathrm{C_5H_{10}O_2}\)) gives a positive Tollens' test although its major form has no \(\mathrm{C{=}O}\) group. With \(\mathrm{CH_3OH}\)/dry HCl it gives Q (\(\mathrm{C_6H_{12}O_2}\)), which is Tollens' negative. P with \(\mathrm{NaBH_4}\) gives pentane-1,5-diol. P is: (The options were drawn as ring structures in the paper; they are described in words.)`,
+   opts:[r`\text{2-hydroxytetrahydropyran (six-membered ring, ring O, OH on the carbon next to ring O)}`,r`\text{2-methyl-tetrahydrofuran-2-ol (five-membered ring, CH}_3\text{ and OH on the carbon next to ring O)}`,r`\text{3-hydroxytetrahydropyran (six-membered ring, OH one carbon away from the carbon next to ring O)}`,r`\text{2-(hydroxymethyl)tetrahydrofuran}`],ans:'1',
+   sol:r`<p>P is the cyclic hemiacetal of 5-hydroxypentanal; it opens to the aldehyde, which reduces Tollens'. Q is the acetal, stable to base. The cyclic hemiketal of 5-hydroxypentan-2-one would give pentane-1,4-diol.</p>`},
+  {n:34,topic:'Chemistry: Work in thermodynamic processes',
+   q:r`An ideal gas undergoes the four processes shown on \(p\)–\(V\) diagrams (\(p\) in bar, \(V\) in L). The magnitude of work is maximum in: (The diagrams were figures in the paper. In words: (1) a horizontal line at \(p=1\) from \(V=10\) to \(V=35\); (2) a rectangular cycle between \(p=1,2\) and \(V=10,30\); (3) a straight line from \(p=3\) at \(V=10\) down to \(p=1\) at \(V=20\); (4) a triangular cycle with a vertical side at \(V=10\) from \(p=1\) to \(p=3\), a straight line down to \(p=1\) at \(V=40\), and a horizontal side back at \(p=1\).)`,
+   opts:[r`\text{Process 1}`,r`\text{Process 2}`,r`\text{Process 3}`,r`\text{Process 4}`],ans:'4',
+   sol:r`<p>Areas in bar L: (1) isobaric \(=25\times1=25\); (2) rectangle \(=20\times1=20\); (3) area under the line \(=\frac{3+1}2\times10=20\); (4) triangle \(=\frac12\times30\times2=30\). The triangular cycle has the maximum.</p>`},
+  {n:35,topic:'Chemistry: Gibbs energy vs temperature',
+   q:r`For a reaction, \(\Delta_rG^\ominus\) varies with \(T\) as shown (\(\Delta_rH^\ominus\) and \(\Delta_rS^\ominus\) are constant). (Graph, in words: a straight line falling from \(\Delta_rG^\ominus=+60\) kJ mol\(^{-1}\) at \(T=0\) to zero at \(T=400\) K.)<br>A. \(\Delta_rH^\ominus=+60\) kJ mol\(^{-1}\)<br>B. \(\Delta_rS^\ominus=+150\) J K\(^{-1}\) mol\(^{-1}\)<br>C. The equilibrium constant is 1 at 400 K<br>D. At 300 K the equilibrium constant is greater than 1<br>E. \(K\) increases with increase in temperature<br>Choose the correct answer from the options given below:`,
+   opts:[r`\text{A, B and D only}`,r`\text{B, C, D and E only}`,r`\text{A, B, C and E only}`,r`\text{A, C and D only}`],ans:'3',
+   sol:r`<p>Intercept \(=\Delta H^\ominus=60\) kJ; slope \(=-\Delta S^\ominus=-\frac{60000}{400}=-150\). At 400 K, \(\Delta G^\ominus=0\), \(K=1\). At 300 K, \(\Delta G^\ominus=+15\) kJ, so \(K\lt1\). The reaction is endothermic, so \(K\) rises with \(T\).</p>`},
+  {n:36,topic:'Chemistry: Molecular shapes, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> The number of species with see-saw shape among \(\mathrm{SF_4,XeO_2F_2,IF_4^+,BrF_4^-}\) and \(\mathrm{SiF_4}\) is 4.<br><b>Statement II:</b> NO, \(\mathrm{NO_2}\) and \(\mathrm{ClO_2}\) are odd-electron molecules in which all atoms cannot have a complete octet.<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Both Statement I and Statement II are false}`,r`\text{Both Statement I and Statement II are true}`,r`\text{Statement I is false but Statement II is true}`,r`\text{Statement I is true but Statement II is false}`],ans:'3',
+   sol:r`<p>See-saw: \(\mathrm{SF_4}\), \(\mathrm{XeO_2F_2}\), \(\mathrm{IF_4^+}\) (three). \(\mathrm{BrF_4^-}\) is square planar and \(\mathrm{SiF_4}\) is tetrahedral. Statement II is true.</p>`},
+  {n:37,topic:'Chemistry: Isomerism',
+   q:r`Identify the correct statements.<br>A. Benzyl alcohol and methyl phenyl ether (anisole) are functional isomers.<br>B. \(\mathrm{CH_3CH_2{-}NH{-}CH_2CH_3}\) and \(\mathrm{CH_3{-}NH{-}CH_2CH_2CH_3}\) are metamers.<br>C. \(\mathrm{CH_3{-}C{\equiv}C{-}CH_3}\) shows geometrical isomerism.<br>D. \(\mathit{cis}\)- and \(\mathit{trans}\)-1,2-dimethylcyclopropane are enantiomers.<br>E. \(\mathrm{CH_3CH_2{-}CHO}\) and \(\mathrm{CH_2{=}CH{-}CH_2OH}\) are functional isomers.<br>Choose the correct answer from the options given below:`,
+   opts:[r`\text{A, C and D only}`,r`\text{A, B and E only}`,r`\text{B, D and E only}`,r`\text{A, B and C only}`],ans:'2',
+   sol:r`<p>But-2-yne is linear, so C is wrong. The cis and trans forms are diastereomers, so D is wrong. A (\(\mathrm{C_7H_8O}\)), B (\(\mathrm{C_4H_{11}N}\)) and E (\(\mathrm{C_3H_6O}\)) are correct.</p>`},
+  {n:38,topic:'Chemistry: Ozonolysis',
+   q:r`Hydrocarbon A shows the following reactions: A \(\xrightarrow[\text{Pt}]{2\mathrm{H_2}}\) cyclooctane. A \(\xrightarrow{\text{(i) }\mathrm{O_3}\ \text{(ii) }\mathrm{H_2O_2}}\) \(\mathrm{HOOC{-}CH_2{-}COOH}\) + \(\mathrm{HOOC{-}CH_2{-}CH_2{-}CH_2{-}COOH}\). A is:`,
+   opts:[r`\text{cycloocta-1,3-diene}`,r`\text{cycloocta-1,5-diene}`,r`\text{a methyl-substituted cycloheptadiene}`,r`\text{cycloocta-1,4-diene}`],ans:'4',
+   sol:r`<p>One \(\mathrm{CH_2}\) between the two \(\mathrm{C{=}C}\) gives malonic acid and three \(\mathrm{CH_2}\) on the other side give glutaric acid, i.e. cycloocta-1,4-diene. The 1,3-diene gives oxalic + adipic acids and the 1,5-diene gives only succinic acid.</p>`},
+  {n:39,topic:'Chemistry: Stoichiometry (Al + HCl)',
+   q:r`5.4 g of Al is added to 500 mL of 1.5 M HCl at 273 K and 1 atm. Which statement is <b>incorrect</b>? (Molar mass: Al = 27, Cl = 35.5, H = 1 g mol\(^{-1}\); volume of solution is constant)`,
+   opts:[r`6.72\text{ L of }\mathrm{H_2}\text{ is evolved}`,r`26.7\text{ g of }\mathrm{AlCl_3}\text{ is formed}`,r`\text{Al is the limiting reagent}`,r`0.30\text{ mol of HCl is left unreacted}`],ans:'4',
+   sol:r`<p>Al \(=0.2\) mol needs 0.6 mol HCl; available 0.75 mol, so 0.15 mol HCl is left. \(\mathrm{H_2}=0.3\) mol \(=6.72\) L; \(\mathrm{AlCl_3}=0.2\times133.5=26.7\) g.</p>`},
+  {n:40,topic:'Chemistry: Periodic trends',
+   q:r`Which of the following trends are correct for the property mentioned?<br>A. N &gt; O &gt; Be &gt; B : first ionisation enthalpy<br>B. Cl &gt; F &gt; Br &gt; S : magnitude of electron gain enthalpy<br>C. \(\mathrm{N^{3-}\gt O^{2-}\gt Na^+\gt F^-}\) : ionic radius<br>D. \(\mathrm{Cl_2O_7\gt SO_3\gt P_4O_{10}\gt SiO_2}\) : acidic character<br>Choose the correct answer from the options given below:`,
+   opts:[r`\text{A and C only}`,r`\text{B and D only}`,r`\text{A, B and D only}`,r`\text{A, B, C and D}`],ans:'3',
+   sol:r`<p>For isoelectronic ions the radius falls with nuclear charge: \(\mathrm{N^{3-}\gt O^{2-}\gt F^-\gt Na^+}\), so C is wrong. The rest match the data.</p>`},
+  {n:41,topic:'Chemistry: Gas combustion',
+   q:r`30 mL of a mixture of \(\mathrm{C_2H_4}\) and \(\mathrm{C_3H_8}\) on complete combustion gives 75 mL of \(\mathrm{CO_2}\) (same temperature and pressure; water is liquid). The volume of \(\mathrm{O_2}\) consumed (in mL) is:`,
+   opts:[r`135`,r`120`,r`150`,r`105`],ans:'2',
+   sol:r`<p>\(a+b=30\) and \(2a+3b=75\) give \(a=b=15\) mL. \(\mathrm{O_2}=3(15)+5(15)=120\) mL.</p>`},
+  {n:42,topic:'Chemistry: Manganate disproportionation',
+   q:r`0.3 mol of the green salt \(\mathrm{K_2MnO_4}\) disproportionates completely in acidic medium. Which of the following describes the manganese products?`,
+   opts:[r`0.2\text{ mol of a purple ion with }d^0\text{ Mn and }0.1\text{ mol of a solid with three unpaired electrons on Mn}`,r`0.15\text{ mol of a purple ion with }d^0\text{ Mn and }0.15\text{ mol of a solid with four unpaired electrons on Mn}`,r`0.2\text{ mol of a purple ion with }d^1\text{ Mn and }0.1\text{ mol of }\mathrm{Mn^{2+}}`,r`0.1\text{ mol of a purple ion with }d^0\text{ Mn and }0.2\text{ mol of a solid with three unpaired electrons on Mn}`],ans:'1',
+   sol:r`<p>\(3\mathrm{MnO_4^{2-}}+4\mathrm H^+\to2\mathrm{MnO_4^-}+\mathrm{MnO_2}+2\mathrm{H_2O}\). So 0.2 mol \(\mathrm{MnO_4^-}\) (\(\mathrm{Mn^{7+}},d^0\)) and 0.1 mol \(\mathrm{MnO_2}\) (\(\mathrm{Mn^{4+}},d^3\)).</p>`},
+  {n:43,topic:'Chemistry: Kjeldahl and Carius',
+   q:r`0.38 g of an organic compound in which S and N atoms are in the ratio 1 : 2 gave 1.165 g of \(\mathrm{BaSO_4}\) in the Carius method. The \(\mathrm{NH_3}\) evolved from another 0.38 g sample in Kjeldahl's method will need what volume (in mL) of 0.5 M \(\mathrm{H_2SO_4}\) for neutralisation? (\(\mathrm{BaSO_4}=233\) g mol\(^{-1}\))`,
+   opts:[r`40`,r`5`,r`10`,r`20`],ans:'3',
+   sol:r`<p>S \(=1.165/233=5\) mmol, N \(=10\) mmol \(=\mathrm{NH_3}\). This needs 5 mmol \(\mathrm{H_2SO_4}\) \(=10\) mL of 0.5 M.</p>`},
+  {n:44,topic:'Chemistry: Hydrogen-like spectra, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> The fourth line of the Balmer series of \(\mathrm{He^+}\) has the same frequency as the second line of the Lyman series of H atom.<br><b>Statement II:</b> The second line of the Paschen series of \(\mathrm{Li^{2+}}\) has the same wavelength as the first line of the Lyman series of H atom.<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Statement I is false but Statement II is true}`,r`\text{Both Statement I and Statement II are false}`,r`\text{Statement I is true but Statement II is false}`,r`\text{Both Statement I and Statement II are true}`],ans:'3',
+   sol:r`<p>I: \(\mathrm{He^+}\) \(6\to2\): \(4R\left(\frac14-\frac1{36}\right)=\frac89R\), equal to H \(3\to1\). II: \(\mathrm{Li^{2+}}\) \(5\to3\): \(9R\left(\frac19-\frac1{25}\right)=0.64R\ne0.75R\); it is the third line that matches.</p>`},
+  {n:45,topic:'Chemistry: Colligative properties (dimerisation)',
+   q:r`1.22 g of benzoic acid (\(M=122\) g mol\(^{-1}\)) dissolved in 100 g of benzene lowers the freezing point by 0.288 K. If benzoic acid dimerises in benzene, the percentage of the acid associated is: (\(K_f=5.12\) K kg mol\(^{-1}\))`,
+   opts:[r`43.8`,r`87.5`,r`56.3`,r`93.8`],ans:'2',
+   sol:r`<p>\(\Delta T_f(\text{calc})=5.12\times0.1=0.512\) K; \(i=\frac{0.288}{0.512}=0.5625\). \(i=1-\frac\alpha2\), so \(\alpha=0.875\).</p>`},
+  {n:46,topic:'Chemistry: Chemical kinetics',
+   q:r`The pre-exponential factor of reaction 1 is 10 times that of reaction 2, and its activation energy is 24.9 kJ mol\(^{-1}\) higher. If \(k_1\) and \(k_2\) are the rate constants at 300 K, then \(\ln\frac{k_2}{k_1}\) is ____. (Nearest integer) (\(R=8.3\) J K\(^{-1}\) mol\(^{-1}\), \(\ln10=2.303\))`,
+   ans:8,
+   sol:r`<p>\(\ln\frac{k_2}{k_1}=\frac{E_1-E_2}{RT}-\ln\frac{A_1}{A_2}=10-2.303=7.7\approx8\).</p>`},
+  {n:47,topic:'Chemistry: Chemical equilibrium and entropy',
+   q:r`For \(\mathrm{A_2(g)+B_2(g)\rightleftharpoons2AB(g)}\) at 500 K, \(\log K=1.5\). Use the data:<table class="qt"><tr><td>Substance</td><td>\(\Delta_fH^\ominus\)/kJ mol\(^{-1}\)</td><td>\(S^\ominus\)/J K\(^{-1}\) mol\(^{-1}\)</td></tr><tr><td>AB(g)</td><td>25</td><td>\(x\)</td></tr><tr><td>A\(_2\)(g)</td><td>8</td><td>150</td></tr><tr><td>B\(_2\)(g)</td><td>20</td><td>250</td></tr></table>The value of \(x\) is ____. (Nearest integer) (\(R=8.3\) J K\(^{-1}\) mol\(^{-1}\))`,
+   ans:236,
+   sol:r`<p>\(\Delta H^\ominus=50-28=22\) kJ. \(\Delta G^\ominus=-2.303\times8.3\times500\times1.5=-14.34\) kJ. \(\Delta S^\ominus=\frac{22000+14336}{500}=72.7\) J K\(^{-1}\). \(2x-400=72.7\), so \(x=236\).</p>`},
+  {n:48,topic:'Chemistry: Chromium compounds',
+   q:r`Consider the reactions:<br>\(\mathrm{NaCl+K_2Cr_2O_7+H_2SO_4}\xrightarrow{\Delta}\) A (red vapour)<br>A \(\xrightarrow{\text{NaOH}}\) B \(\xrightarrow{(\mathrm{CH_3COO)_2Pb}}\) C (yellow ppt)<br>B \(\xrightarrow{\mathrm{H^+}}\) D (orange solution)<br>If \(w\) = number of \(\sigma\) bonds in A, \(x\) = oxidation state of Cr in C, \(y\) = number of bridging O atoms in the anion D and \(z\) = number of terminal Cr–O bonds in the anion D, then \(w+x+y+z\) is ____.`,
+   ans:17,
+   sol:r`<p>A \(=\mathrm{CrO_2Cl_2}\) (4 \(\sigma\)), B \(=\mathrm{Na_2CrO_4}\), C \(=\mathrm{PbCrO_4}\) (Cr \(=+6\)), D \(=\mathrm{Cr_2O_7^{2-}}\) (1 bridging O, 6 terminal Cr–O). Sum \(=4+6+1+6=17\).</p>`},
+  {n:49,topic:'Chemistry: Conductance',
+   q:r`The pH of 0.1 M solution of a weak acid HX is 3. The resistance of this solution in a cell of cell constant 0.5 cm\(^{-1}\) is 1250 \(\Omega\). The limiting molar conductivity of HX is ____ S cm\(^2\) mol\(^{-1}\). (Nearest integer)`,
+   ans:400,
+   sol:r`<p>\(\kappa=0.5/1250=4\times10^{-4}\) S cm\(^{-1}\); \(\Lambda_m=\frac{1000\kappa}{0.1}=4\). \(\alpha=\frac{10^{-3}}{0.1}=0.01\), so \(\Lambda_m^\circ=\frac4{0.01}=400\).</p>`},
+  {n:50,topic:'Chemistry: Diazo coupling, yield',
+   q:r`Aniline \(\xrightarrow[0\text{–}5^\circ\mathrm C]{\mathrm{NaNO_2/HCl}}\) P; P + phenol \(\xrightarrow{\mathrm{OH^-}}\) Q (orange dye). If 4.65 g of aniline is used and the overall yield is 80%, the mass of Q obtained is ____ g. (Nearest integer) (H = 1, C = 12, N = 14, O = 16)`,
+   ans:8,
+   sol:r`<p>Q is p-hydroxyazobenzene, \(\mathrm{C_6H_5{-}N{=}N{-}C_6H_4{-}OH}\) (\(\mathrm{C_{12}H_{10}N_2O}\), \(M=198\)). Aniline \(=0.05\) mol, so Q \(=0.05\times0.80\times198=7.92\) g.</p>`},
+  {n:51,topic:'Maths: Statistics and probability',
+   q:r`The mean and variance of the five observations \(1,3,a,b,9\) are 5 and 8 respectively. If two of the five observations are chosen at random, the probability that their sum is greater than 10 is:`,
+   opts:[r`\frac35`,r`\frac3{10}`,r`\frac12`,r`\frac25`],ans:'4',
+   sol:r`<p>\(a+b=12\) and \(a^2+b^2=165-91=74\), so \(a,b=5,7\). Pairs with sum \(\gt10\): (3,9), (5,7), (5,9), (7,9), i.e. 4 out of \({}^5C_2=10\).</p>`},
+  {n:52,topic:'Maths: Complex numbers',
+   q:r`If \(z^2-\sqrt3z+1=0\), then \(\displaystyle\sum_{k=1}^{24}\left(z^k+\frac1{z^k}\right)^2\) is equal to:`,
+   opts:[r`24`,r`48`,r`72`,r`96`],ans:'2',
+   sol:r`<p>\(z=e^{\pm i\pi/6}\), so \(z^k+z^{-k}=2\cos\frac{k\pi}6\). The sum is \(\sum(2+2\cos\frac{k\pi}3)=48+0=48\) (the cosines cancel over complete cycles).</p>`},
+  {n:53,topic:'Maths: Straight lines',
+   q:r`Two lines pass through the origin, and the intercept made on each of them by the parallel lines \(3x+4y=5\) and \(3x+4y=15\) has length \(2\sqrt2\). The sum of the slopes of the two lines is:`,
+   opts:[r`-\frac{24}7`,r`-\frac{48}7`,r`\frac{48}7`,r`-\frac{50}7`],ans:'2',
+   sol:r`<p>The distance between the lines is 2, so each line makes \(45^\circ\) with them. \(\left|\frac{m+3/4}{1-3m/4}\right|=1\) gives \(m=\frac17,-7\). Sum \(=-\frac{48}7\).</p>`},
+  {n:54,topic:'Maths: Trigonometry',
+   q:r`The value of \(\sqrt3\cot20^\circ-4\cos20^\circ\) is:`,
+   opts:[r`1`,r`2`,r`\sqrt3`,r`\frac12`],ans:'1',
+   sol:r`<p>\(=\frac{\sqrt3\cos20^\circ-2\sin40^\circ}{\sin20^\circ}\). With \(40^\circ=60^\circ-20^\circ\), \(2\sin40^\circ=\sqrt3\cos20^\circ-\sin20^\circ\). The value is 1.</p>`},
+  {n:55,topic:'Maths: Vectors',
+   q:r`Let \(\vec a=\hat i+\hat j+\hat k\) and \(\vec b=\hat j-\hat k\). If \(\vec c\) is a vector such that \(\vec a\times\vec c=\vec b\) and \(\vec a\cdot\vec c=3\), then \(|\vec c|^2\) is equal to:`,
+   opts:[r`\frac{11}3`,r`3`,r`\frac73`,r`5`],ans:'1',
+   sol:r`<p>\(|\vec a|^2|\vec c|^2=|\vec a\times\vec c|^2+(\vec a\cdot\vec c)^2\) gives \(3|\vec c|^2=2+9\), so \(|\vec c|^2=\frac{11}3\).</p>`},
+  {n:56,topic:'Maths: Definite integrals',
+   q:r`The value of \(\displaystyle\int_{-\pi/4}^{\pi/4}\frac{8\,dx}{(1+e^x)(1+\cos2x)}\) is:`,
+   opts:[r`2`,r`8`,r`4`,r`2\pi`],ans:'3',
+   sol:r`<p>Using \(x\to-x\) and adding, \(I=\int_0^{\pi/4}\frac{8}{1+\cos2x}dx=\int_0^{\pi/4}4\sec^2x\,dx=4\).</p>`},
+  {n:57,topic:'Maths: Differential equations',
+   q:r`If \(y=y(x)\) is the solution of \(x\dfrac{dy}{dx}+2y=x^2\log_ex,\ x\gt0,\ y(1)=0\), then \(16e^2y(e)\) is equal to:`,
+   opts:[r`4e^4+1`,r`3e^4-1`,r`5e^4-1`,r`3e^4+1`],ans:'4',
+   sol:r`<p>I.F. \(=x^2\): \(x^2y=\int x^3\log x\,dx=\frac{x^4}4\log x-\frac{x^4}{16}+\frac1{16}\). At \(x=e\): \(e^2y=\frac{3e^4+1}{16}\).</p>`},
+  {n:58,topic:'Maths: Functions (onto)',
+   q:r`The number of onto functions \(f:\{1,2,3,4,5\}\to\{a,b,c\}\) such that \(f(1)\ne a\) is:`,
+   opts:[r`150`,r`50`,r`100`,r`120`],ans:'3',
+   sol:r`<p>Total onto functions \(=3^5-3\cdot2^5+3=150\). By symmetry \(f(1)\) is \(a\) in one third of them, so \(150-50=100\).</p>`},
+  {n:59,topic:'Maths: 3D geometry, image of a point',
+   q:r`Let \(Q\) be the image of the point \(P(6,1,8)\) in the line \(\dfrac{x-1}2=\dfrac{y+1}{-1}=\dfrac{z-3}2\) and \(O\) be the origin. Then \(OQ^2\) is equal to:`,
+   opts:[r`65`,r`101`,r`129`,r`83`],ans:'2',
+   sol:r`<p>Foot of the perpendicular: \((1+2t,-1-t,3+2t)\) with \(2(5-2t)-(2+t)+2(5-2t)=0\), so \(t=2\) and the foot is \((5,-3,7)\). Then \(Q=(4,-7,6)\) and \(OQ^2=16+49+36=101\).</p>`},
+  {n:60,topic:'Maths: Sequences and series (GP)',
+   q:r`In an increasing G.P. of positive terms, the sum of the first three terms is 26 and the sum of their squares is 364. Then the sum of the first six terms is:`,
+   opts:[r`1092`,r`486`,r`728`,r`364`],ans:'3',
+   sol:r`<p>\(\frac{a^2(1+r^2+r^4)}{a(1+r+r^2)}=a(1-r+r^2)=\frac{364}{26}=14\). Subtracting from 26: \(2ar=12\), so \(ar=6\), \(r=3\), \(a=2\). \(S_6=3^6-1=728\).</p>`},
+  {n:61,topic:'Maths: Circles',
+   q:r`The locus of the mid-points of the chords of the circle \(x^2+y^2-2x+4y-20=0\) that subtend an angle of \(120^\circ\) at its centre is:`,
+   opts:[r`x^2+y^2-2x+4y-5=0`,r`4(x^2+y^2)-8x+16y-5=0`,r`4(x^2+y^2)-8x+16y-55=0`,r`4(x^2+y^2)+8x-16y-5=0`],ans:'2',
+   sol:r`<p>Centre \((1,-2)\), radius 5. The mid-point is at distance \(5\cos60^\circ=\frac52\) from the centre: \((x-1)^2+(y+2)^2=\frac{25}4\).</p>`},
+  {n:62,topic:'Maths: Area',
+   q:r`The area of the region \(\left\{(x,y):\dfrac{x^2}9+\dfrac{y^2}4\le1,\ \dfrac x3+\dfrac y2\ge1\right\}\) is:`,
+   opts:[r`6(\pi-1)`,r`3(\pi-2)`,r`\frac32(\pi-1)`,r`\frac32(\pi-2)`],ans:'4',
+   sol:r`<p>Quarter ellipse minus triangle: \(\frac{\pi(3)(2)}4-\frac12(3)(2)=\frac{3\pi}2-3\).</p>`},
+  {n:63,topic:'Maths: Modulus equations',
+   q:r`The sum of all the real solutions of \(|x^2-3x|=2x-4\) is:`,
+   opts:[r`5`,r`\frac{9+\sqrt{17}}2`,r`\frac{1+\sqrt{17}}2`,r`\frac{9-\sqrt{17}}2`],ans:'2',
+   sol:r`<p>Need \(x\ge2\). For \(x\ge3\): \(x^2-5x+4=0\), \(x=4\). For \(2\le x\lt3\): \(x^2-x-4=0\), \(x=\frac{1+\sqrt{17}}2\) (about 2.56). Sum \(=\frac{9+\sqrt{17}}2\).</p>`},
+  {n:64,topic:'Maths: Binomial theorem',
+   q:r`The term independent of \(x\) in the expansion of \((1+2x^3)\left(3x^2-\dfrac1{2x}\right)^9\) is:`,
+   opts:[r`\frac{405}{16}`,r`\frac{567}{16}`,r`\frac{81}4`,r`\frac{243}8`],ans:'4',
+   sol:r`<p>General term: \({}^9C_r3^{9-r}\left(-\frac12\right)^rx^{18-3r}\). \(x^0\) (\(r=6\)): \(\frac{567}{16}\). \(x^{-3}\) (\(r=7\)): \(-\frac{81}{32}\), times 2 gives \(-\frac{81}{16}\). Total \(=\frac{567-81}{16}=\frac{243}8\).</p>`},
+  {n:65,topic:'Maths: Relations',
+   q:r`The number of relations on the set \(\{1,2,3,4\}\) that are reflexive but <b>not</b> symmetric is:`,
+   opts:[r`4032`,r`64`,r`4096`,r`960`],ans:'1',
+   sol:r`<p>Reflexive: the 12 off-diagonal pairs are free, \(2^{12}\). Reflexive and symmetric: 6 unordered pairs are free, \(2^6\). Difference \(=4096-64=4032\).</p>`},
+  {n:66,topic:'Maths: Conic sections',
+   q:r`A hyperbola of eccentricity 2 has the same foci \(F_1,F_2\) as the ellipse \(\dfrac{x^2}{25}+\dfrac{y^2}9=1\). If \(P\) is a common point of the two curves, the area of the triangle \(PF_1F_2\) is:`,
+   opts:[r`6\sqrt3`,r`12`,r`3\sqrt3`,r`4\sqrt6`],ans:'1',
+   sol:r`<p>\(c=4\), so for the hyperbola \(a=\frac42=2\). \(PF_1+PF_2=10\), \(|PF_1-PF_2|=4\) give 7 and 3; \(F_1F_2=8\). Heron: \(\sqrt{9\cdot2\cdot6\cdot1}=6\sqrt3\).</p>`},
+  {n:67,topic:'Maths: Domain of inverse trig functions',
+   q:r`The domain of \(f(x)=\sin^{-1}\!\left(\dfrac{3x-1}{x+2}\right)+\cos^{-1}(x^2-x-1)\) is \([\alpha,\beta]\cup[\gamma,\delta]\), \(\beta\lt\gamma\). The value of \((\beta-\alpha)+(\delta-\gamma)\) is:`,
+   opts:[r`\frac54`,r`\frac74`,r`\frac34`,r`\frac12`],ans:'3',
+   sol:r`<p>First: \((2x-3)(4x+1)\le0\), so \(x\in[-\frac14,\frac32]\). Second: \(x^2-x\ge0\) and \(x^2-x-2\le0\), so \(x\in[-1,0]\cup[1,2]\). Intersection: \([-\frac14,0]\cup[1,\frac32]\); lengths \(\frac14+\frac12=\frac34\).</p>`},
+  {n:68,topic:'Maths: Parabola chords',
+   q:r`The length of the chord of the parabola \(y^2=8x\) whose mid-point is \((3,2)\) is:`,
+   opts:[r`10`,r`8`,r`12`,r`4\sqrt5`],ans:'1',
+   sol:r`<p>\(T=S_1\): \(2y-4(x+3)=4-24\), i.e. \(y=2x-4\). With the parabola \(y^2-4y-16=0\), \(|y_1-y_2|=\sqrt{80}\). Length \(=\sqrt{80}\sqrt{1+\frac14}=10\).</p>`},
+  {n:69,topic:'Maths: Locus and complex numbers',
+   q:r`Let \(\vec r=x\hat i+y\hat j\) satisfy \(|\vec r-2\hat i|=2|\vec r+\hat i|\). The maximum value of \(|\vec r-(\hat i+4\hat j)|\) is:`,
+   opts:[r`5`,r`9`,r`3`,r`7`],ans:'4',
+   sol:r`<p>Squaring gives \(x^2+y^2+4x=0\): a circle with centre \((-2,0)\) and radius 2. The distance of \((1,4)\) from the centre is 5, so the maximum is \(5+2=7\).</p>`},
+  {n:70,topic:'Maths: Limits',
+   q:r`Let \(f:\mathbb R\to(0,\infty)\) be differentiable with \(f(1)=2\) and \(f'(1)=6\). Then \(\displaystyle\lim_{x\to0}\left(\frac{f(1+x)}{f(1)}\right)^{1/\sin2x}\) is equal to:`,
+   opts:[r`e^{1/2}`,r`e^6`,r`e^{3/2}`,r`e^3`],ans:'3',
+   sol:r`<p>Limit \(=\exp\left(\lim\frac{f(1+x)-f(1)}{f(1)\sin2x}\right)=\exp\left(\frac{f'(1)}{2f(1)}\right)=e^{6/4}\).</p>`},
+  {n:71,topic:'Maths: Increasing/decreasing functions',
+   q:r`Let \(f:\mathbb R\to\mathbb R\) be such that \(f''(x)\gt0\) for all \(x\). The function \(\phi(x)=2f\!\left(\dfrac{x^2}2\right)+f(6-x^2)\) is increasing on \((\alpha,0)\cup(\beta,\infty)\) and decreasing on \((-\infty,\alpha)\cup(0,\beta)\). The value of \(\alpha^2+\beta^2\) is ____.`,
+   ans:8,
+   sol:r`<p>\(\phi'(x)=2x\left[f'\!\left(\frac{x^2}2\right)-f'(6-x^2)\right]\) and \(f'\) is increasing. The bracket is positive when \(\frac{x^2}2\gt6-x^2\), i.e. \(|x|\gt2\). So \(\alpha=-2,\ \beta=2\).</p>`},
+  {n:72,topic:'Maths: Number theory counting',
+   q:r`The number of ordered pairs \((m,n)\), \(m,n\in\{1,2,3,\ldots,30\}\), for which \(2^m+3^n\) is divisible by 5 is ____.`,
+   ans:225,
+   sol:r`<p>Powers of 2 and 3 mod 5 repeat with period 4. \(2^m+3^n\equiv0\) needs \((m,n)\bmod4\in\{(1,1),(2,0),(3,3),(0,2)\}\). In 1..30, residues 1, 2 occur 8 times and residues 3, 0 occur 7 times. Count \(=64+56+49+56=225\).</p>`},
+  {n:73,topic:'Maths: Sequences and telescoping',
+   q:r`Let \(a_1=3\) and \(a_{n+1}=a_n+2n+3\) for \(n\ge1\). The value of \(24\displaystyle\sum_{n=1}^\infty\frac1{a_n}\) is ____.`,
+   ans:18,
+   sol:r`<p>\(a_n=3+\sum_{k=1}^{n-1}(2k+3)=n^2+2n\). \(\sum\frac1{n(n+2)}=\frac12\left(1+\frac12\right)=\frac34\). So \(24\times\frac34=18\).</p>`},
+  {n:74,topic:'Maths: Definite integral with modulus',
+   q:r`The value of \(12\displaystyle\int_0^\pi|\sin2x-\cos x|\,dx\) is ____.`,
+   ans:12,
+   sol:r`<p>\(\sin2x-\cos x=\cos x(2\sin x-1)\) changes sign at \(\frac\pi6,\frac\pi2,\frac{5\pi}6\). With \(F=\sin^2x-\sin x\) the values are \(0,-\frac14,0,-\frac14,0\). The integral is \(4\times\frac14=1\), so the answer is 12.</p>`},
+  {n:75,topic:'Maths: Matrices and adjoint',
+   q:r`Let \(A=\begin{bmatrix}2&1&0\\0&1&1\\1&0&1\end{bmatrix}\). The value of \(\sqrt{|\mathrm{adj}(2\,\mathrm{adj}A)|}\) is ____.`,
+   ans:72,
+   sol:r`<p>\(|A|=3\), \(|2\,\mathrm{adj}A|=8|A|^2=72\). For a \(3\times3\) matrix \(|\mathrm{adj}B|=|B|^2\), so the root is 72.</p>`}
+  ]
+};
+
+</script>
+
+<!-- ===================== TEST ENGINE (same for every paper) ===================== -->
+<script>
+(function(){
+'use strict';
+const Q=PAPER.questions, N=Q.length, TOTAL=N*PAPER.plus, DUR=PAPER.durationMin*60*1000;
+const KEY='mocktest:'+PAPER.id;
+const $=s=>document.querySelector(s);
+const vIntro=$('#v-intro'), vTest=$('#v-test'), vRes=$('#v-result');
+const secOf=q=>PAPER.sections.findIndex(s=>q.n>=s.from&&q.n<=s.to);
+const LET=PAPER.optLabels||['A','B','C','D'];
+let S={started:false,startAt:0,deadline:0,cur:0,answers:{},marked:{},visited:{},submitted:false,submitAt:0,auto:false};
+let tick=null, warned={};
+
+/* ---------- storage (best-effort) ---------- */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&typeof o==='object')S=Object.assign(S,o);}}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+/* ---------- helpers ---------- */
+let mjQueue=[];
+function typeset(el){
+  if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{});}
+  else{mjQueue.push(el);}
+}
+const mjWait=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(mjWait);MathJax.startup.promise.then(()=>{mjQueue.forEach(e=>typeset(e));mjQueue=[];});}},120);
+function show(v){[vIntro,vTest,vRes].forEach(x=>x.hidden=true);v.hidden=false;}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600);}
+function fmt(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+  const p=n=>String(n).padStart(2,'0');return h?`${h}:${p(m)}:${p(sec)}`:`${p(m)}:${p(sec)}`;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const hasAns=n=>S.answers[n]!==undefined&&S.answers[n]!=='';
+function status(q){
+  if(!S.visited[q.n])return 'nv';
+  const a=hasAns(q.n),m=!!S.marked[q.n];
+  if(m&&a)return 'am'; if(m)return 'mk'; if(a)return 'an'; return 'na';
+}
+const STATUS_NAME={nv:'Not visited',na:'Not answered',an:'Answered',mk:'Marked for review',am:'Answered and marked for review'};
+function counts(){const c={nv:0,na:0,an:0,mk:0,am:0};Q.forEach(q=>c[status(q)]++);return c;}
+function evalQ(q){
+  if(!hasAns(q.n))return {st:'un',m:0};
+  const a=S.answers[q.n];
+  const ok=q.opts?a===q.ans:Number(a)===q.ans;
+  return ok?{st:'ok',m:PAPER.plus}:{st:'bad',m:PAPER.minus};
+}
+
+/* ---------- intro ---------- */
+function renderIntro(){
+  const secs=PAPER.sections.map(s=>`<li><b>${esc(s.name)} (${esc(s.label)}), Q.${s.from} to Q.${s.to}:</b> ${esc(s.rule)}</li>`).join('');
+  const resumed=S.started&&!S.submitted;
+  vIntro.innerHTML=`<div class="scroll"><div class="page">
+  <div class="card hero"><a class="back" href="../../index.html#all-subject">&larr; All papers</a>
+    <div class="eyebrow">${esc(PAPER.series)} &middot; ${esc(PAPER.subject)}</div>
+    <h1>${esc(PAPER.title)}: Online Mock Test</h1>
+    <div class="meta">
+      <div>Questions<b>${N}</b></div><div>Total marks<b>${TOTAL}</b></div>
+      <div>Duration<b>${PAPER.durationMin} minutes</b></div>
+      <div>Marking<b>+${PAPER.plus} / ${PAPER.minus<0?'\u2212'+Math.abs(PAPER.minus):PAPER.minus}</b></div>
+    </div>
+  </div>
+  <div class="card sec"><h2>General instructions</h2><ol>
+    <li>The countdown timer is shown at the top right. It counts down from ${PAPER.durationMin}:00. When it reaches zero, the test <b>submits automatically</b> and your responses are evaluated.</li>
+    <li>The Question Palette on the right shows the status of each question using the symbols below. Click any number to jump straight to that question.</li>
+    <li>To answer a multiple-choice question, click the circle next to your chosen option. To change your answer, click another option. To deselect, press <b>Clear Response</b>.</li>
+    <li>To answer a numerical question, type the integer with your keyboard or use the on-screen keypad.</li>
+    <li>Click <b>Save &amp; Next</b> to save your answer and move to the next question. This button is enabled only after you give an answer.</li>
+    <li>Click <b>Mark for Review &amp; Next</b> to flag a question for later and move on. If you had already given an answer, it is still counted.</li>
+    <li>Use <b>Previous</b> and <b>Next</b> to move without changing the status of a question. An answer you have selected is never lost when you move around.</li>
+    <li>You can revisit and change any answer until you press <b>Submit</b> or the time runs out.</li>
+    <li>Do not refresh or close the page. If you do, the test resumes from where you left off with the correct time remaining.</li>
+    <li>After submission you will see your score, a question-wise analysis, and a full solution for every question.</li></ol></div>
+  <div class="card sec"><h2>Question palette symbols</h2><ul class="legend-list">
+    <li><span class="pal-btn sym s-nv">1</span> You have not visited the question yet.</li>
+    <li><span class="pal-btn sym s-na">3</span> You have visited the question but not answered it.</li>
+    <li><span class="pal-btn sym s-an">5</span> You have answered the question.</li>
+    <li><span class="pal-btn sym s-mk">7</span> You have not answered the question but marked it for review.</li>
+    <li><span class="pal-btn sym s-am">9</span> You have answered the question and marked it for review. It will be evaluated.</li></ul></div>
+  <div class="card sec"><h2>Marking scheme and sections</h2><ul>${secs}</ul>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:14px"><b>Notation.</b> <span id="notation">${PAPER.notation}</span></p></div>
+  <div class="card start-row">
+    ${resumed?`<div class="notice">You have a test in progress. Press the button below to continue. Your timer has kept running.</div>`:`
+    <label class="agree"><input type="checkbox" id="agree"><span>I have read and understood the instructions. I am ready to begin the test.</span></label>`}
+    <div><button class="btn primary" id="startBtn" ${resumed?'':'disabled'}>${resumed?'Resume Test':'Start Test'}</button></div>
+  </div></div></div>`;
+  show(vIntro);
+  typeset($('#notation'));
+  const ag=$('#agree'),sb=$('#startBtn');
+  if(ag)ag.addEventListener('change',()=>sb.disabled=!ag.checked);
+  sb.addEventListener('click',()=>{
+    if(!S.started){S.started=true;S.startAt=Date.now();S.deadline=S.startAt+DUR;S.cur=0;S.answers={};S.marked={};S.visited={};save();}
+    startTest();
+  });
+}
+
+/* ---------- test ---------- */
+function buildTestShell(){
+  vTest.innerHTML=`
+  <div class="topbar">
+    <div class="ttl"><b>${esc(PAPER.series)} &middot; ${esc(PAPER.title)}</b><span>${esc(PAPER.subject)}</span></div>
+    <div class="timer-box" id="tbox"><span>Time left</span><span class="timer" id="timer" role="timer" aria-live="off">--:--</span></div>
+    <button class="palbtn" id="palbtn" aria-controls="pal">Palette</button>
+  </div>
+  <div class="testgrid">
+    <div class="qpane">
+      <div class="sectabs" id="sectabs"></div>
+      <div class="card qcard">
+        <div class="qhead" id="qhead"></div>
+        <div class="qbody" id="qbody"></div>
+      </div>
+      <div class="savehint" id="savehint"></div>
+      <div class="actions">
+        <div class="grp">
+          <button class="btn review" id="bReview">Mark for Review &amp; Next</button>
+          <button class="btn" id="bClear">Clear Response</button>
+        </div>
+        <div class="grp">
+          <button class="btn" id="bPrev">&larr; Previous</button>
+          <button class="btn" id="bNext">Next &rarr;</button>
+          <button class="btn primary" id="bSave">Save &amp; Next</button>
+        </div>
+      </div>
+    </div>
+    <aside class="card pal" id="pal" aria-label="Question palette">
+      <h3>Question Palette</h3>
+      <div class="pal-scroll">
+        <div class="legend" id="legend"></div>
+        <div id="pgroups"></div>
+      </div>
+      <div class="pal-foot"><button class="btn danger" id="bSubmit">Submit Test</button></div>
+    </aside>
+  </div>
+  <div class="backdrop" id="backdrop"></div>`;
+  $('#bSave').addEventListener('click',onSave);
+  $('#bReview').addEventListener('click',onReview);
+  $('#bClear').addEventListener('click',onClear);
+  $('#bPrev').addEventListener('click',()=>go(S.cur-1));
+  $('#bNext').addEventListener('click',()=>{if(S.cur>=N-1)toast('This is the last question.');else go(S.cur+1);});
+  $('#bSubmit').addEventListener('click',()=>{closePal();confirmSubmit();});
+  $('#palbtn').addEventListener('click',()=>{$('#pal').classList.add('open');$('#backdrop').classList.add('show');});
+  $('#backdrop').addEventListener('click',closePal);
+  $('#legend').innerHTML=['an','na','nv','mk','am'].map(k=>`<div><span class="pal-btn sym s-${k}" data-c="${k}">0</span>${STATUS_NAME[k]}</div>`).join('');
+}
+function closePal(){const p=$('#pal'),b=$('#backdrop');if(p)p.classList.remove('open');if(b)b.classList.remove('show');}
+
+function startTest(){
+  if(!vTest.firstChild)buildTestShell();
+  show(vTest);
+  if(S.cur<0||S.cur>=N)S.cur=0;
+  renderQ();
+  clearInterval(tick);
+  tickFn();tick=setInterval(tickFn,500);
+}
+function tickFn(){
+  const left=S.deadline-Date.now();
+  const t=$('#timer');if(t)t.textContent=fmt(left);
+  const box=$('#tbox');
+  if(box){box.classList.toggle('low',left<=10*60e3&&left>5*60e3);box.classList.toggle('crit',left<=5*60e3);}
+  if(left<=10*60e3&&left>5*60e3&&!warned[10]){warned[10]=1;toast('10 minutes remaining.');}
+  if(left<=5*60e3&&left>60e3&&!warned[5]){warned[5]=1;toast('5 minutes remaining.');}
+  if(left<=60e3&&left>0&&!warned[1]){warned[1]=1;toast('Only 1 minute remaining.');}
+  if(left<=0){clearInterval(tick);doSubmit(true);}
+}
+
+function renderQ(){
+  const q=Q[S.cur], si=secOf(q), sec=PAPER.sections[si];
+  S.visited[q.n]=true; save();
+  $('#sectabs').innerHTML=PAPER.sections.map((s,i)=>`<button class="sectab ${i===si?'on':''}" data-s="${i}">${esc(s.name)}: ${esc(s.label)}</button>`).join('');
+  $('#sectabs').querySelectorAll('.sectab').forEach(b=>b.addEventListener('click',()=>go(PAPER.sections[+b.dataset.s].from-1)));
+  $('#qhead').innerHTML=`<span class="qn">Question ${q.n} of ${N}</span><span class="sp"></span><span class="chip plus">+${PAPER.plus}</span><span class="chip minus">\u2212${Math.abs(PAPER.minus)}</span>`;
+  let body=`<p class="qhint">${q.opts?'Select one option.':'Enter your answer as a non-negative integer.'}</p><div class="qtext">${q.q}</div>`;
+  if(q.opts){
+    body+=`<div class="opts" role="radiogroup" aria-label="Options">`+q.opts.map((o,i)=>{
+      const L=LET[i];
+      return `<label class="opt"><input type="radio" name="opt" value="${L}" ${S.answers[q.n]===L?'checked':''}><span class="ol">${L}</span><span class="ot">\\(${o}\\)</span></label>`;}).join('')+`</div>`;
+  }else{
+    const v=hasAns(q.n)?S.answers[q.n]:'';
+    body+=`<div class="numwrap"><label for="numin">Your answer</label>
+      <input class="numin" id="numin" type="text" inputmode="none" autocomplete="off" maxlength="6" value="${esc(v)}" placeholder="Type or use keypad">
+      <div class="keys">${[7,8,9,4,5,6,1,2,3].map(d=>`<button class="key" data-k="${d}">${d}</button>`).join('')}
+        <button class="key" data-k="0">0</button><button class="key w2" data-k="bs">Backspace</button>
+        <button class="key w2" data-k="clr" style="grid-column:span 3">Clear</button></div></div>`;
+  }
+  const qb=$('#qbody');qb.innerHTML=body;qb.scrollTop=0;
+  if(q.opts){
+    qb.querySelectorAll('input[name=opt]').forEach(i=>i.addEventListener('change',()=>{S.answers[q.n]=i.value;save();refresh();}));
+  }else{
+    const inp=$('#numin');
+    const setV=v=>{v=v.replace(/\D/g,'').slice(0,6);inp.value=v;if(v==='')delete S.answers[q.n];else S.answers[q.n]=v;save();refresh();};
+    inp.addEventListener('keydown',e=>{
+      if(e.key.length===1&&!/\d/.test(e.key)&&!e.ctrlKey&&!e.metaKey)e.preventDefault();
+      if(e.key==='Enter'){e.preventDefault();if(!$('#bSave').disabled)onSave();}
+    });
+    inp.addEventListener('input',()=>setV(inp.value));
+    qb.querySelectorAll('.key').forEach(k=>k.addEventListener('click',()=>{
+      const c=k.dataset.k;
+      if(c==='bs')setV(inp.value.slice(0,-1));else if(c==='clr')setV('');else setV(inp.value+c);
+    }));
+  }
+  typeset(qb);
+  refresh();
+}
+function refresh(){
+  const q=Q[S.cur];
+  const ans=hasAns(q.n);
+  $('#bSave').disabled=!ans;
+  $('#bPrev').disabled=S.cur===0;
+  $('#bClear').disabled=!ans;
+  $('#savehint').textContent=ans?(S.marked[q.n]?'Answer selected. This question is also marked for review.':'Answer selected. Press Save & Next to save and continue.'):'No answer selected. Press Mark for Review & Next or Next to skip this question.';
+  const c=counts();
+  document.querySelectorAll('#legend .sym').forEach(el=>el.textContent=c[el.dataset.c]);
+  $('#pgroups').innerHTML=PAPER.sections.map(s=>{
+    const btns=Q.filter(x=>x.n>=s.from&&x.n<=s.to).map(x=>{
+      const st=status(x);
+      return `<button class="pal-btn s-${st} ${x===q?'cur':''}" data-i="${x.n-1}" aria-label="Question ${x.n}, ${STATUS_NAME[st]}"${x===q?' aria-current="true"':''}>${x.n}</button>`;}).join('');
+    return `<div class="pgroup"><h4>${esc(s.name)}: ${esc(s.label)}</h4><div class="pgrid">${btns}</div></div>`;}).join('');
+  $('#pgroups').querySelectorAll('.pal-btn').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.i);closePal();}));
+}
+function go(i){
+  if(i<0||i>=N)return;
+  S.cur=i;renderQ();
+}
+function onSave(){
+  const q=Q[S.cur];
+  if(!hasAns(q.n))return;
+  delete S.marked[q.n];save();
+  if(S.cur<N-1)go(S.cur+1);else{refresh();toast('Answer saved. This was the last question.');}
+}
+function onReview(){
+  const q=Q[S.cur];
+  S.marked[q.n]=true;save();
+  if(S.cur<N-1)go(S.cur+1);else{refresh();toast('Marked for review. This was the last question.');}
+}
+function onClear(){
+  const q=Q[S.cur];
+  delete S.answers[q.n];save();
+  renderQ();
+}
+
+/* ---------- submit ---------- */
+function confirmSubmit(){
+  const c=counts();
+  const answered=c.an+c.am, notAns=c.na+c.mk+c.nv;
+  const ov=$('#overlay');
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card box">
+    <h2 id="mt">Submit the test?</h2>
+    <p>You still have <b>${fmt(S.deadline-Date.now())}</b> left. You cannot change answers after submitting.</p>
+    <table class="sumtab">
+      <tr><td>Total questions</td><td>${N}</td></tr>
+      <tr><td>Answered</td><td>${answered}</td></tr>
+      <tr><td>Not answered</td><td>${notAns}</td></tr>
+      <tr><td>Marked for review (will be evaluated if answered)</td><td>${c.mk+c.am}</td></tr>
+      <tr><td>Not visited</td><td>${c.nv}</td></tr>
+    </table>
+    <div class="row"><button class="btn" id="mNo">Go back to test</button><button class="btn danger" id="mYes">Yes, submit</button></div>
+  </div></div>`;
+  $('#mNo').addEventListener('click',()=>ov.innerHTML='');
+  $('#mYes').addEventListener('click',()=>{ov.innerHTML='';doSubmit(false);});
+  $('#mNo').focus();
+}
+function doSubmit(auto){
+  if(S.submitted&&!auto)return;
+  clearInterval(tick);
+  $('#overlay').innerHTML='';
+  S.submitted=true;S.auto=!!auto;S.submitAt=Math.min(Date.now(),S.deadline);save();
+  renderResult();
+}
+
+/* ---------- results ---------- */
+let filter='all';
+function renderResult(){
+  const ev=Q.map(q=>({q,e:evalQ(q)}));
+  const ok=ev.filter(x=>x.e.st==='ok').length, bad=ev.filter(x=>x.e.st==='bad').length, un=N-ok-bad;
+  const score=ok*PAPER.plus+bad*PAPER.minus;S.score=score;save();
+  const attempted=ok+bad, acc=attempted?Math.round(ok/attempted*100):0;
+  const tm=Math.max(0,S.submitAt-S.startAt);
+  const secRows=PAPER.sections.map((s,i)=>{
+    const part=ev.filter(x=>secOf(x.q)===i);
+    const a=part.filter(x=>x.e.st==='ok').length,b=part.filter(x=>x.e.st==='bad').length;
+    return `<tr><td><b>${esc(s.name)}</b> <span class="topic">${esc(s.label)}</span></td><td>${part.length}</td><td>${a}</td><td>${b}</td><td>${part.length-a-b}</td><td><b>${a*PAPER.plus+b*PAPER.minus}</b> / ${part.length*PAPER.plus}</td></tr>`;}).join('');
+  vRes.innerHTML=`<div class="scroll"><div class="page">
+    <div class="topbar"><div class="ttl"><b>Test Analysis</b><span>${esc(PAPER.series)} &middot; ${esc(PAPER.title)}</span></div></div>
+    ${S.auto?`<div class="notice">Time is up. Your test was submitted automatically.</div>`:''}
+    <div class="card score">
+      <div class="bigscore"><small>Your score</small><div class="v">${score}<span> / ${TOTAL}</span></div></div>
+      <div class="stats">
+        <div class="stat ok"><b>${ok}</b><span>Correct (+${PAPER.plus} each)</span></div>
+        <div class="stat bad"><b>${bad}</b><span>Wrong (${PAPER.minus} each)</span></div>
+        <div class="stat un"><b>${un}</b><span>Unattempted</span></div>
+        <div class="stat"><b>${acc}%</b><span>Accuracy</span></div>
+        <div class="stat"><b>${fmt(tm)}</b><span>Time taken</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="tablewrap"><table>
+      <thead><tr><th>Section</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Unattempted</th><th>Marks</th></tr></thead><tbody>${secRows}</tbody></table></div></div>
+    <div class="card">
+      <div class="filters" id="filters">
+        <button class="f" data-f="all">All (${N})</button><button class="f" data-f="ok">Correct (${ok})</button>
+        <button class="f" data-f="bad">Wrong (${bad})</button><button class="f" data-f="un">Unattempted (${un})</button>
+        <span class="hint">Click any question to open its solution.</span>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Q</th><th class="hide-sm">Topic</th><th>Your answer</th><th>Correct answer</th><th>Marks</th><th></th></tr></thead>
+        <tbody id="qrows"></tbody></table></div>
+    </div>
+    <div class="resbar"><button class="btn primary" id="retake">Retake test</button><a class="btn" href="../../index.html#all-subject" style="text-decoration:none;display:inline-block">All papers</a></div>
+  </div></div>`;
+  show(vRes);
+  $('#filters').querySelectorAll('.f').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;drawRows(ev);}));
+  $('#retake').addEventListener('click',()=>{
+    S={started:false,startAt:0,deadline:0,cur:0,answers:{},marked:{},visited:{},submitted:false,submitAt:0,auto:false};
+    warned={};wipe();filter='all';vTest.innerHTML='';renderIntro();
+  });
+  drawRows(ev);
+  vRes.querySelector('.scroll').scrollTop=0;
+}
+function ansLabel(q,v){return v===undefined||v===''?'\u2014':(q.opts?v:v);}
+function drawRows(ev){
+  $('#filters').querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
+  const rows=ev.filter(x=>filter==='all'||x.e.st===filter);
+  const tb=$('#qrows');
+  tb.innerHTML=rows.length?rows.map(({q,e})=>{
+    const y=S.answers[q.n];
+    const mcls=e.m>0?'mk-pos':e.m<0?'mk-neg':'mk-zero';
+    return `<tr class="qrow" tabindex="0" role="button" aria-expanded="false" data-n="${q.n}">
+      <td><b>${q.n}</b></td><td class="hide-sm topic">${esc(q.topic)}</td>
+      <td><span class="ans ${e.st}">${esc(ansLabel(q,y))}</span></td>
+      <td><span class="ans key">${q.ans}</span></td>
+      <td class="${mcls}">${e.m>0?'+':e.m<0?'\u2212':''}${Math.abs(e.m)}</td>
+      <td class="open-ind">Solution &#9662;</td></tr>`;}).join(''):`<tr><td colspan="6" class="topic" style="padding:18px">No questions in this category.</td></tr>`;
+  tb.querySelectorAll('.qrow').forEach(tr=>{
+    const tog=()=>toggleSol(tr);
+    tr.addEventListener('click',tog);
+    tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+  });
+}
+function toggleSol(tr){
+  const nxt=tr.nextElementSibling;
+  if(nxt&&nxt.classList.contains('solrow')){nxt.remove();tr.setAttribute('aria-expanded','false');tr.querySelector('.open-ind').innerHTML='Solution &#9662;';return;}
+  const q=Q[+tr.dataset.n-1], y=S.answers[q.n], e=evalQ(q);
+  let opts='';
+  if(q.opts){
+    opts=`<div class="mini-opts">`+q.opts.map((o,i)=>{
+      const L=LET[i];const c=L===q.ans,w=L===y&&!c;
+      return `<div class="${c?'c':w?'w':''}"><b>${L}</b><span>\\(${o}\\)</span>${c?'<span class="tag" style="color:var(--ok)">Correct</span>':w?'<span class="tag" style="color:var(--bad)">Your answer</span>':''}</div>`;}).join('')+`</div>`;
+  }
+  const verdict=e.st==='ok'?'You answered correctly.':e.st==='bad'?`You answered ${q.opts?'('+y+')':y}. The correct answer is ${q.opts?'('+q.ans+')':q.ans}.`:'You did not attempt this question.';
+  const tr2=document.createElement('tr');tr2.className='solrow';
+  tr2.innerHTML=`<td colspan="6"><div class="solbox sol">
+    <h5>Question ${q.n}</h5><div class="qtext">${q.q}</div>${opts}
+    <h5>Solution</h5>${q.sol}
+    <span class="finalans">Correct answer: ${q.opts?'('+q.ans+')':q.ans}</span>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:13px">${verdict}</p></div></td>`;
+  tr.after(tr2);
+  tr.setAttribute('aria-expanded','true');tr.querySelector('.open-ind').innerHTML='Hide &#9652;';
+  typeset(tr2);
+}
+
+/* ---------- boot ---------- */
+window.addEventListener('beforeunload',e=>{if(S.started&&!S.submitted&&!vTest.hidden){e.preventDefault();e.returnValue='';}});
+load();
+if(S.started&&S.submitted){renderResult();}
+else if(S.started&&!S.submitted){
+  if(Date.now()>=S.deadline){S.submitted=true;S.auto=true;S.submitAt=S.deadline;save();renderResult();}
+  else{renderIntro();}
+}else{renderIntro();}
+})();
+</script>
+</body>
+</html>
