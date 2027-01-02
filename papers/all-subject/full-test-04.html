@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JEE Main Full Test 4</title>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: NTA-style exam console. Top bar with timer, question pane on the left, question palette on the right. Intro and analysis are single scrolling pages. */
+:root{
+  --bg:#eef2f7; --panel:#ffffff; --fg:#17212e; --muted:#5b6878; --line:#d5dce6;
+  --brand:#1b4f8f; --brand-fg:#ffffff; --brand-soft:#e4edf8;
+  --nv-bg:#f1f3f6; --nv-fg:#3d4856;
+  --na:#d8412f; --an:#2a9448; --mk:#6a3fb5;
+  --ok:#1f8a3d; --ok-soft:#e1f3e6; --bad:#c7352b; --bad-soft:#fbe6e3; --warn:#9a6700; --warn-soft:#fff3d6;
+  --sel:#e4edf8; --focus:#1b4f8f;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10161f; --panel:#18212d; --fg:#e6ebf2; --muted:#9aa7b8; --line:#2c394a;
+  --brand:#5b9ae6; --brand-fg:#0b1523; --brand-soft:#1d2f47;
+  --nv-bg:#243142; --nv-fg:#c4cfdd;
+  --na:#e5594a; --an:#35ad57; --mk:#9269dc;
+  --ok:#4cc26d; --ok-soft:#183626; --bad:#f0766a; --bad-soft:#3b1f1d; --warn:#e8b84a; --warn-soft:#3a2f13;
+  --sel:#1d2f47; --focus:#7db1f2; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#10161f; --panel:#18212d; --fg:#e6ebf2; --muted:#9aa7b8; --line:#2c394a;
+  --brand:#5b9ae6; --brand-fg:#0b1523; --brand-soft:#1d2f47;
+  --nv-bg:#243142; --nv-fg:#c4cfdd;
+  --na:#e5594a; --an:#35ad57; --mk:#9269dc;
+  --ok:#4cc26d; --ok-soft:#183626; --bad:#f0766a; --bad-soft:#3b1f1d; --warn:#e8b84a; --warn-soft:#3a2f13;
+  --sel:#1d2f47; --focus:#7db1f2; color-scheme:dark;}
+
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.num,.timer,table,.pal-btn{font-variant-numeric:tabular-nums}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:.7em 0 !important}
+
+#app{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:12px}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.credit{flex:none;text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
+
+/* top bar */
+.topbar{flex:none;display:flex;align-items:center;gap:12px;background:var(--brand);color:var(--brand-fg);border-radius:8px;padding:10px 16px;margin-bottom:12px;flex-wrap:wrap}
+.topbar .ttl{min-width:0;flex:1}
+.topbar .ttl b{display:block;font-size:15px;font-weight:700;letter-spacing:.01em}
+.topbar .ttl span{font-size:12px;opacity:.85}
+.timer-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:6px;padding:6px 12px;font-size:13px}
+.timer{font-size:20px;font-weight:700;letter-spacing:.03em}
+.timer-box.low{background:#b7791f;color:#fff}
+.timer-box.crit{background:#c7352b;color:#fff}
+.palbtn{display:none;background:rgba(255,255,255,.16);border:0;border-radius:6px;color:inherit;padding:8px 12px;font-weight:600;font-size:13px}
+
+/* generic cards, buttons */
+.back{display:inline-block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--brand);text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:10px 16px;font-weight:600;font-size:14px;line-height:1.2}
+.btn:hover:not(:disabled){border-color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn.review{background:var(--mk);border-color:var(--mk);color:#fff}
+.btn.danger{background:var(--na);border-color:var(--na);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- intro ---------- */
+.scroll{flex:1;min-height:0;overflow:auto;padding-bottom:8px}
+.page{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hero{padding:20px 22px}
+.hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:26px;line-height:1.2;margin:4px 0 12px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta div{background:var(--brand-soft);border-radius:6px;padding:8px 14px;font-size:13px;color:var(--muted)}
+.meta b{display:block;color:var(--fg);font-size:16px}
+.sec{padding:18px 22px}
+.sec h2{font-size:16px;margin:0 0 10px}
+.sec ol,.sec ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px}
+.legend-list{list-style:none !important;padding:0 !important}
+.legend-list li{display:flex;align-items:center;gap:12px}
+.start-row{padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.agree input{margin-top:4px;width:18px;height:18px;flex:none}
+
+/* palette status symbols */
+.pal-btn{width:40px;height:40px;border:0;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.s-nv{background:var(--nv-bg);color:var(--nv-fg);border:1px solid var(--line);border-radius:6px}
+.s-na{background:var(--na);color:#fff;border-radius:6px 6px 18px 18px}
+.s-an{background:var(--an);color:#fff;border-radius:18px 18px 6px 6px}
+.s-mk{background:var(--mk);color:#fff;border-radius:50%}
+.s-am{background:var(--mk);color:#fff;border-radius:50%}
+.s-am::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--an);border:2px solid var(--panel)}
+.pal-btn.cur{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--brand)}
+.sym{width:32px;height:32px;font-size:13px;flex:none;cursor:default}
+.sym.s-am::after{width:11px;height:11px}
+
+/* ---------- test ---------- */
+.testgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:14px}
+.qpane{min-height:0;display:flex;flex-direction:column;min-width:0}
+.sectabs{flex:none;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sectab{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:7px 14px;font-weight:600;font-size:13px;color:var(--muted)}
+.sectab.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.qcard{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.qhead{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line)}
+.qhead .qn{font-weight:700;font-size:16px}
+.chip{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--brand-soft);color:var(--brand)}
+.chip.plus{background:var(--ok-soft);color:var(--ok)}
+.chip.minus{background:var(--bad-soft);color:var(--bad)}
+.qhead .sp{flex:1}
+.qbody{flex:1;min-height:0;overflow:auto;padding:16px 18px 20px}
+.qhint{font-size:13px;color:var(--muted);margin:0 0 12px}
+.qtext{font-size:17px;line-height:1.65;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--panel);min-width:0}
+.opt:hover{border-color:var(--brand)}
+.opt:has(input:checked){background:var(--sel);border-color:var(--brand)}
+.opt input{width:18px;height:18px;flex:none;accent-color:var(--brand)}
+.ol{font-weight:700;color:var(--muted);width:20px;flex:none}
+.ot{font-size:16.5px;min-width:0;overflow-x:auto}
+.numwrap{max-width:320px;display:flex;flex-direction:column;gap:10px}
+.numwrap label{font-weight:600;font-size:14px}
+.numin{font:inherit;font-size:22px;font-weight:600;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);width:100%;letter-spacing:.06em}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{padding:12px 0;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:18px;font-weight:600}
+.key:hover{border-color:var(--brand)}
+.key.w2{grid-column:span 2;font-size:14px}
+.actions{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.actions .grp{display:flex;gap:8px;flex-wrap:wrap}
+.savehint{flex:none;font-size:12px;color:var(--muted);margin:6px 2px 0;min-height:18px}
+
+/* palette */
+.pal{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.pal h3{flex:none;margin:0;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--line)}
+.pal-scroll{flex:1;min-height:0;overflow:auto;padding:12px 16px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend div{display:flex;align-items:center;gap:8px;line-height:1.25}
+.pgroup{margin-bottom:14px}
+.pgroup h4{margin:0 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(5,40px);gap:10px;justify-content:space-between}
+.pal-foot{flex:none;padding:12px 16px;border-top:1px solid var(--line)}
+.pal-foot .btn{width:100%}
+.backdrop{display:none}
+
+/* modal and toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{max-width:460px;width:100%;padding:22px;max-height:90%;overflow:auto}
+.modal h2{margin:0 0 6px;font-size:18px}
+.modal p{margin:0 0 12px;color:var(--muted)}
+.sumtab{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px}
+.sumtab td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.sumtab td:last-child{text-align:right;font-weight:700}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(48px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#17212e;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:60;max-width:90%;text-align:center}
+
+/* ---------- result ---------- */
+.score{padding:22px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.bigscore{min-width:170px}
+.bigscore small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.bigscore .v{font-size:46px;font-weight:700;line-height:1.1}
+.bigscore .v span{font-size:20px;color:var(--muted);font-weight:500}
+.stats{flex:1;min-width:260px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat{border-radius:8px;padding:10px 12px;background:var(--bg)}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)} .stat.un b{color:var(--muted)}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:600}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.qrow{cursor:pointer}
+tr.qrow:hover td{background:var(--bg)}
+tr.qrow:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.ans{display:inline-block;min-width:44px;text-align:center;font-weight:700;border-radius:6px;padding:3px 10px}
+.ans.ok{background:var(--ok-soft);color:var(--ok)}
+.ans.bad{background:var(--bad-soft);color:var(--bad)}
+.ans.un{background:var(--nv-bg);color:var(--muted)}
+.ans.key{background:var(--ok-soft);color:var(--ok);padding:3px 10px;border:0;font-size:inherit}
+.mk-pos{color:var(--ok);font-weight:700}.mk-neg{color:var(--bad);font-weight:700}.mk-zero{color:var(--muted);font-weight:700}
+.topic{color:var(--muted);font-size:13px}
+.open-ind{color:var(--brand);font-weight:600;white-space:nowrap;font-size:13px}
+tr.solrow td{background:var(--bg);padding:16px 18px}
+.solbox{max-width:820px}
+.solbox h5{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.solbox .qtext{font-size:15.5px;margin-bottom:10px}
+.mini-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-bottom:6px}
+.mini-opts div{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--panel);min-width:0;font-size:15px}
+.mini-opts div.c{border-color:var(--ok);background:var(--ok-soft)}
+.mini-opts div.w{border-color:var(--bad);background:var(--bad-soft)}
+.mini-opts .tag{margin-left:auto;font-size:11px;font-weight:700;white-space:nowrap}
+.idea{background:var(--brand-soft);border-radius:6px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.trap{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:14px;margin:10px 0 0}
+.finalans{display:inline-block;margin-top:8px;background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:6px;padding:5px 12px}
+.sol p{margin:0 0 8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.filters .f{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.filters .f.on{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.filters .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.resbar{display:flex;gap:10px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .testgrid{grid-template-columns:minmax(0,1fr)}
+  .palbtn{display:inline-block}
+  .pal{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;right:0;width:min(340px,92vw);z-index:40;transform:translateX(105%);transition:transform .2s;border-radius:8px 0 0 8px;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .pal.open{transform:none}
+  .backdrop.show{display:block;position:fixed;inset:0;background:rgba(10,20,35,.5);z-index:35}
+  .hide-sm{display:none}
+  .qtext{font-size:16px}
+  .hero h1{font-size:22px}
+}
+@media (max-width:520px){
+  .actions .btn{padding:10px 12px;font-size:13px}
+  .actions .grp{width:100%}
+  .actions .grp .btn{flex:1}
+}
+@media (max-width:900px){
+  .topbar{padding:6px 10px;gap:8px;margin-bottom:8px;flex-wrap:nowrap}
+  .topbar .ttl b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .ttl span{display:none}
+  .timer-box{padding:4px 8px;font-size:11px;gap:5px}.timer{font-size:16px}
+  .palbtn{padding:6px 10px}
+  .sectabs{flex-wrap:nowrap;overflow-x:auto;margin-bottom:6px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .sectab{flex:none;white-space:nowrap;padding:6px 10px;font-size:12px}
+  .qcard{min-height:300px}
+  .qhead{padding:6px 12px}.qbody{padding:12px 14px 16px}
+}
+@media (prefers-reduced-motion:reduce){.pal{transition:none}}
+.qt{width:auto;margin:10px 0}.qt td{border:1px solid #c9cfdd;padding:4px 12px;vertical-align:top}</style>
+
+<link rel="icon" type="image/png" href="../../favicon.png?v=2"></head>
+<body>
+<div id="app">
+  <section id="v-intro" class="view" hidden></section>
+  <section id="v-test" class="view" hidden></section>
+  <section id="v-result" class="view" hidden></section>
+</div>
+<footer class="credit">Created by Dhairya Chandak.</footer>
+<div id="overlay"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+/* Math rendering. SVG output needs no external stylesheet or fonts. */
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+
+<!-- ===================== PAPER DATA (replace this block for a new paper) ===================== -->
+<script id="paper-data">
+const r=String.raw;
+const PAPER={
+  id:'jee-main-pcm-full-test-04',
+  series:'JEE Main Full Test Series',
+  title:'Full Test 4',
+  subject:'Physics, Chemistry, Mathematics',
+  durationMin:180,
+  plus:4, minus:-1,
+  optLabels:['1','2','3','4'],
+  notation:r`Questions 1 to 25 are Physics, 26 to 50 are Chemistry and 51 to 75 are Mathematics. Each subject has Section A (20 single-correct MCQs) and Section B (5 numerical-value questions, nearest integer). Figures in the original paper are described in words.`,
+  sections:[
+    {name:'Physics A',label:'Single-Correct MCQ',type:'mcq',from:1,to:20,rule:'Each question has four options (1), (2), (3) and (4), out of which ONLY ONE is correct. +4 for a correct answer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Physics B',label:'Numerical Value',type:'num',from:21,to:25,rule:'The answer to each question is a non-negative integer (nearest integer). Enter it using the on-screen keypad or your keyboard. +4 for the correct integer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Chemistry A',label:'Single-Correct MCQ',type:'mcq',from:26,to:45,rule:'Each question has four options (1), (2), (3) and (4), out of which ONLY ONE is correct. +4 for a correct answer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Chemistry B',label:'Numerical Value',type:'num',from:46,to:50,rule:'The answer to each question is a non-negative integer (nearest integer). Enter it using the on-screen keypad or your keyboard. +4 for the correct integer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Maths A',label:'Single-Correct MCQ',type:'mcq',from:51,to:70,rule:'Each question has four options (1), (2), (3) and (4), out of which ONLY ONE is correct. +4 for a correct answer, −1 for an incorrect answer, 0 if unattempted.'},
+    {name:'Maths B',label:'Numerical Value',type:'num',from:71,to:75,rule:'The answer to each question is a non-negative integer (nearest integer). Enter it using the on-screen keypad or your keyboard. +4 for the correct integer, −1 for an incorrect answer, 0 if unattempted.'}
+  ],
+  questions:[
+  {n:1,topic:'Physics: Organ pipes',
+   q:r`The third harmonic of a closed organ pipe of length 30 cm is in unison with the fundamental note of an open organ pipe. The length of the open pipe and the common frequency are: (speed of sound = 330 m/s; neglect end correction)`,
+   opts:[r`45\text{ cm and }825\text{ Hz}`,r`10\text{ cm and }1650\text{ Hz}`,r`20\text{ cm and }275\text{ Hz}`,r`20\text{ cm and }825\text{ Hz}`],ans:'4',
+   sol:r`<p>\(\frac{3v}{4L_c}=825\) Hz \(=\frac v{2L_o}\), so \(L_o=\frac23L_c=20\) cm.</p>`},
+  {n:2,topic:'Physics: Simple pendulum graph',
+   q:r`The graph of \(T^2\) against length \(L\) for a simple pendulum on a planet is a straight line through the origin passing through the point \(L=0.4\) m, \(T^2=4\) s\(^2\). The acceleration due to gravity on the planet is about: (\(\pi^2=9.87\))`,
+   opts:[r`1.97\text{ m/s}^2`,r`7.90\text{ m/s}^2`,r`9.87\text{ m/s}^2`,r`3.95\text{ m/s}^2`],ans:'4',
+   sol:r`<p>\(T^2=\frac{4\pi^2}gL\): slope \(=10\) s\(^2\)/m, \(g=\frac{4\times9.87}{10}=3.95\) m/s\(^2\).</p>`},
+  {n:3,topic:'Physics: Angular momentum conservation',
+   q:r`A uniform rod of mass \(3m\) and length \(L\) lies on a smooth horizontal table and can rotate freely about a fixed vertical axis through one end. A particle of mass \(m\) moving on the table with speed \(v\) perpendicular to the rod strikes its free end and sticks to it. The fraction of the kinetic energy lost is:`,
+   opts:[r`\frac12`,r`\frac14`,r`\frac13`,r`\frac34`],ans:'1',
+   sol:r`<p>\(mvL=(mL^2+mL^2)\omega\), \(\omega=\frac v{2L}\). \(K_f=\frac12(2mL^2)\frac{v^2}{4L^2}=\frac14mv^2\), half of \(\frac12mv^2\).</p>`},
+  {n:4,topic:'Physics: Radiation pressure',
+   q:r`A laser beam of power 30 W falls normally on a perfectly reflecting surface. The force exerted by the beam on the surface is: (\(c=3\times10^8\) m/s)`,
+   opts:[r`9\times10^{9}\text{ N}`,r`1\times10^{-7}\text{ N}`,r`2\times10^{-7}\text{ N}`,r`4\times10^{-7}\text{ N}`],ans:'3',
+   sol:r`<p>\(F=\frac{2P}c=\frac{60}{3\times10^8}=2\times10^{-7}\) N.</p>`},
+  {n:5,topic:'Physics: Hexagon charges',
+   q:r`Equal charges \(+q\) are placed at five of the six vertices of a regular hexagon of side \(a\). The potential and the magnitude of the electric field at the centre are: (\(k=\frac1{4\pi\varepsilon_0}\))`,
+   opts:[r`\frac{kq}a\text{ and }\frac{5kq}{a^2}\text{, directed towards the vacant vertex}`,r`\frac{5kq}a\text{ and zero}`,r`\frac{5kq}a\text{ and }\frac{kq}{a^2}\text{, directed towards the vacant vertex}`,r`\frac{5kq}a\text{ and }\frac{kq}{a^2}\text{, directed away from the vacant vertex}`],ans:'3',
+   sol:r`<p>Four charges cancel in opposite pairs. The remaining charge, opposite the vacant vertex, gives \(\frac{kq}{a^2}\) pointing away from itself, i.e. towards the vacant vertex. Potentials add as scalars: \(\frac{5kq}a\).</p>`},
+  {n:6,topic:'Physics: Conservative forces, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> The work done by kinetic friction on a body moved round a closed path on a rough surface is not zero.<br><b>Statement II:</b> If \(U(x)\) is the potential energy of a conservative force, a body is in stable equilibrium where \(U(x)\) is maximum.<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Both Statement I and Statement II are false}`,r`\text{Statement I is true but Statement II is false}`,r`\text{Statement I is false but Statement II is true}`,r`\text{Both Statement I and Statement II are true}`],ans:'2',
+   sol:r`<p>Friction is non-conservative, so S-I is true. Stable equilibrium is a minimum of \(U\).</p>`},
+  {n:7,topic:'Physics: Surface tension work',
+   q:r`The work done in increasing the radius of a soap bubble from 1 cm to 2 cm is: (surface tension of soap solution = 0.03 N/m)`,
+   opts:[r`2.26\times10^{-4}\text{ J}`,r`3.01\times10^{-4}\text{ J}`,r`0.75\times10^{-4}\text{ J}`,r`1.13\times10^{-4}\text{ J}`],ans:'1',
+   sol:r`<p>\(W=2T\cdot4\pi(r_2^2-r_1^2)=8\pi(0.03)(3\times10^{-4})=2.26\times10^{-4}\) J.</p>`},
+  {n:8,topic:'Physics: Satellites, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> The total energy of a satellite in a circular orbit is negative and equal in magnitude to its kinetic energy.<br><b>Statement II:</b> A geostationary satellite must move in the equatorial plane from west to east with a period of 24 hours.<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Statement I is true but Statement II is false}`,r`\text{Both Statement I and Statement II are false}`,r`\text{Both Statement I and Statement II are true}`,r`\text{Statement I is false but Statement II is true}`],ans:'3',
+   sol:r`<p>\(E=-\frac{GMm}{2r}=-K\). A geostationary satellite orbits in the equatorial plane west to east with \(T=24\) h.</p>`},
+  {n:9,topic:'Physics: Kinetic theory',
+   q:r`An ideal gas is heated in a closed rigid vessel until its absolute temperature becomes twice. The mean free path and the collision frequency of its molecules become respectively:`,
+   opts:[r`\frac12\text{ and }\frac1{\sqrt2}\text{ times}`,r`\text{the same and }\sqrt2\text{ times}`,r`\text{the same and twice}`,r`\text{twice and }\sqrt2\text{ times}`],ans:'2',
+   sol:r`<p>\(\lambda=\frac1{\sqrt2\pi d^2n}\) with \(n\) constant. Collision frequency \(=\frac{\bar v}\lambda\propto\sqrt T\).</p>`},
+  {n:10,topic:'Physics: Concave mirror',
+   q:r`A concave mirror of focal length 15 cm forms an image three times the size of an object for two positions of the object. The distance between these two positions is:`,
+   opts:[r`10\text{ cm}`,r`5\text{ cm}`,r`20\text{ cm}`,r`15\text{ cm}`],ans:'1',
+   sol:r`<p>\(m=\frac f{f-u}\) (u is the distance in front): real image \(m=-3\) gives \(u=\frac43f=20\) cm; virtual image \(m=+3\) gives \(u=\frac23f=10\) cm. Difference \(=10\) cm.</p>`},
+  {n:11,topic:'Physics: Optical path',
+   q:r`Light takes the same time to travel through 8 cm of glass (\(\mu=\frac32\)) as through \(x\) cm of water (\(\mu=\frac43\)). The value of \(x\) is:`,
+   opts:[r`9`,r`7.1`,r`16`,r`12`],ans:'1',
+   sol:r`<p>Equal optical paths: \(\frac32\times8=\frac43x\), so \(x=9\) cm.</p>`},
+  {n:12,topic:'Physics: Hydrogen spectrum',
+   q:r`The series limit of the Lyman series of hydrogen is 91 nm. The difference between the wavelength of the series limit of the Balmer series and the longest wavelength of the Lyman series is about:`,
+   opts:[r`121\text{ nm}`,r`243\text{ nm}`,r`273\text{ nm}`,r`364\text{ nm}`],ans:'2',
+   sol:r`<p>\(\frac1R=91\) nm. Balmer limit \(=\frac4R=364\) nm; first Lyman line \(=\frac4{3R}=121.3\) nm. Difference \(\approx243\) nm.</p>`},
+  {n:13,topic:'Physics: Bulbs in series',
+   q:r`Two bulbs rated 100 W, 220 V and 60 W, 220 V are connected in series across a 220 V supply. The total power consumed and the bulb which glows brighter are:`,
+   opts:[r`160\text{ W; the 100 W bulb}`,r`37.5\text{ W; the 100 W bulb}`,r`80\text{ W; the 60 W bulb}`,r`37.5\text{ W; the 60 W bulb}`],ans:'4',
+   sol:r`<p>In series \(P=\frac{P_1P_2}{P_1+P_2}=\frac{6000}{160}=37.5\) W. The current is common, so the larger resistance (\(R=\frac{V^2}P\)), the 60 W bulb, is brighter.</p>`},
+  {n:14,topic:'Physics: Coalescence of drops',
+   q:r`Sixty-four identical charged drops of mercury coalesce to form one big drop. Compared with each small drop, the potential and the surface electric field of the big drop are respectively:`,
+   opts:[r`64\text{ times and 16 times}`,r`4\text{ times and 16 times}`,r`16\text{ times and 4 times}`,r`16\text{ times and 8 times}`],ans:'3',
+   sol:r`<p>\(R=4r\), \(Q=64q\). \(V\propto\frac QR\): 16 times. \(E\propto\frac Q{R^2}=\frac{64}{16}=4\) times.</p>`},
+  {n:15,topic:'Physics: Centre of mass frame',
+   q:r`Blocks of mass 2 kg and 3 kg move on a smooth line; the 2 kg block has a speed of 5 m/s and the 3 kg block is at rest. The kinetic energy of the system in the centre of mass frame is:`,
+   opts:[r`25\text{ J}`,r`15\text{ J}`,r`7.5\text{ J}`,r`10\text{ J}`],ans:'2',
+   sol:r`<p>\(K=\frac12\mu v_{rel}^2\) with \(\mu=\frac{2\times3}5=1.2\) kg: 15 J. (Total 25 J = 10 J of centre of mass + 15 J.)</p>`},
+  {n:16,topic:'Physics: Logic gates',
+   q:r`In the circuit shown, inputs A and B go to an AND gate, input C goes through a NOT gate, and the outputs of the AND and NOT gates feed an OR gate giving output Y, i.e. \(Y=AB+\bar C\). The number of input combinations (A, B, C) for which the output Y is 1 is:`,
+   opts:[r`5`,r`4`,r`3`,r`6`],ans:'1',
+   sol:r`<p>\(C=0\) gives 4 combinations; \(C=1\) needs \(A=B=1\): one more. Total 5.</p>`},
+  {n:17,topic:'Physics: Dimensions',
+   q:r`The quantity \(\dfrac{B^2}{2\mu_0}\), where \(B\) is the magnetic field and \(\mu_0\) is the permeability of free space, has the same dimensions as:`,
+   opts:[r`\text{surface tension}`,r`\text{power}`,r`\text{angular momentum}`,r`\text{Young's modulus}`],ans:'4',
+   sol:r`<p>It is the magnetic energy density: \([ML^{-1}T^{-2}]\), the same as stress or Young's modulus.</p>`},
+  {n:18,topic:'Physics: Single slit diffraction',
+   q:r`In a single slit diffraction experiment the central maximum on the screen is 12 mm wide and has a peak intensity \(I_0\). If only the slit width is doubled, these become respectively:`,
+   opts:[r`24\text{ mm and }\frac{I_0}4`,r`6\text{ mm and }I_0`,r`6\text{ mm and }4I_0`,r`6\text{ mm and }2I_0`],ans:'3',
+   sol:r`<p>Width \(=\frac{2\lambda D}a\) is halved. The central amplitude is proportional to \(a\), so the intensity becomes 4 times.</p>`},
+  {n:19,topic:'Physics: LR circuit',
+   q:r`In the circuit shown the inductor is ideal: a 12 V battery with a switch K, a \(4\,\Omega\) resistor in series, and then an \(8\,\Omega\) resistor in parallel with an inductor L. The currents drawn from the battery just after closing the switch K and a long time after are respectively:`,
+   opts:[r`1\text{ A and 1 A}`,r`3\text{ A and 1 A}`,r`0\text{ and 3 A}`,r`1\text{ A and 3 A}`],ans:'4',
+   sol:r`<p>At \(t=0\) the inductor is an open circuit: \(\frac{12}{4+8}=1\) A. Finally it is a short across \(8\,\Omega\): \(\frac{12}4=3\) A.</p>`},
+  {n:20,topic:'Physics: Photoelectric effect',
+   q:r`Photons of energy \(2\phi\) and \(5\phi\) fall successively on a metal of work function \(\phi\). The ratio of the maximum speeds of the photoelectrons emitted is:`,
+   opts:[r`1:4`,r`1:2`,r`1:\sqrt2`,r`2:5`],ans:'2',
+   sol:r`<p>\(K_{max}=\phi\) and \(4\phi\); \(v\propto\sqrt K\), so the ratio is \(1:2\).</p>`},
+  {n:21,topic:'Physics: Gas in two vessels',
+   q:r`Two vessels of equal volume, connected by a narrow tube, contain an ideal gas at 300 K and a pressure of 75 cm of Hg. One vessel is kept at 300 K while the other is heated to 600 K. The final common pressure is ____ cm of Hg.`,
+   ans:100,
+   sol:r`<p>Total moles are constant: \(\frac{2\times75}{300}=p\left(\frac1{300}+\frac1{600}\right)\), so \(p=100\) cm of Hg.</p>`},
+  {n:22,topic:'Physics: AC generator',
+   q:r`A coil of 100 turns, each of area 0.02 m\(^2\), rotates at 50 revolutions per second in a uniform magnetic field of 0.1 T perpendicular to its axis of rotation. The peak emf induced is ____ V. (Nearest integer)`,
+   ans:63,
+   sol:r`<p>\(e_0=NBA\omega=100\times0.1\times0.02\times100\pi=62.8\approx63\) V.</p>`},
+  {n:23,topic:'Physics: Capacitors',
+   q:r`A \(2\,\mu\)F capacitor charged to 100 V and a \(3\,\mu\)F capacitor charged to 50 V are connected with plates of like charge joined together. The common potential difference is ____ V.`,
+   ans:70,
+   sol:r`<p>\(V=\frac{C_1V_1+C_2V_2}{C_1+C_2}=\frac{200+150}5=70\) V.</p>`},
+  {n:24,topic:'Physics: Drift velocity',
+   q:r`A current of 1.36 A flows in a wire of cross-section 1 mm\(^2\) having \(8.5\times10^{28}\) free electrons per m\(^3\). The drift speed of the electrons is ____ \(\mu\)m/s. (\(e=1.6\times10^{-19}\) C)`,
+   ans:100,
+   sol:r`<p>\(v_d=\frac I{neA}=\frac{1.36}{8.5\times10^{28}\times1.6\times10^{-19}\times10^{-6}}=10^{-4}\) m/s \(=100\,\mu\)m/s.</p>`},
+  {n:25,topic:'Physics: Rolling motion',
+   q:r`A solid cylinder rolls without slipping from rest down an inclined plane through a vertical height of 2.7 m. Its speed at the bottom is ____ m/s. (\(g=10\) m/s\(^2\))`,
+   ans:6,
+   sol:r`<p>\(mgh=\frac12mv^2\left(1+\frac12\right)\), \(v=\sqrt{\frac{4gh}3}=\sqrt{36}=6\) m/s.</p>`},
+  {n:26,topic:'Chemistry: Chemical bonding, lone pairs',
+   q:r`Among \(\mathrm{SO_2}\), \(\mathrm{SF_4}\), \(\mathrm{XeF_4}\) and \(\mathrm{ClF_3}\), the number of lone pairs on the central atom of the molecule with zero dipole moment is:`,
+   opts:[r`3`,r`0`,r`1`,r`2`],ans:'4',
+   sol:r`<p>\(\mathrm{XeF_4}\) is square planar (zero dipole); Xe keeps 2 lone pairs.</p>`},
+  {n:27,topic:'Chemistry: Amines, Hinsberg',
+   q:r`Benzylamine (\(\mathrm{C_6H_5CH_2NH_2}\)) reacts with \(\mathrm{CH_3CHO}\)/\(\mathrm H^+\) to give [A]; [A] with \(\mathrm{H_2/Ni}\) gives [B]; [B] with \(\mathrm{C_6H_5SO_2Cl}\)/KOH gives a solid insoluble in alkali. The compound B is:`,
+   opts:[r`N\text{-ethylbenzylamine, }\mathrm{C_6H_5CH_2NHCH_2CH_3}`,r`1\text{-phenylbutan-2-amine, }\mathrm{C_6H_5CH_2CH(NH_2)CH_2CH_3}`,r`N,N\text{-diethylbenzylamine, }\mathrm{C_6H_5CH_2N(CH_2CH_3)_2}`,r`\text{the imine }\mathrm{C_6H_5CH_2N{=}CHCH_3}`],ans:'1',
+   sol:r`<p>Amine + aldehyde gives the imine (A); \(\mathrm{H_2/Ni}\) gives the 2° amine N-ethylbenzylamine (B). A 2° amine gives a sulphonamide with no N-H, insoluble in KOH.</p>`},
+  {n:28,topic:'Chemistry: Periodic properties, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> The correct order of second ionisation enthalpy is \(\mathrm C\lt\mathrm N\lt\mathrm F\lt\mathrm O\).<br><b>Statement II:</b> The correct order of magnitude of negative electron gain enthalpy is \(\mathrm F\gt\mathrm{Cl}\gt\mathrm{Br}\gt\mathrm I\).<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Both Statement I and Statement II are true}`,r`\text{Statement I is false but Statement II is true}`,r`\text{Both Statement I and Statement II are false}`,r`\text{Statement I is true but Statement II is false}`],ans:'4',
+   sol:r`<p>\(\mathrm O^+\) is \(2p^3\) (half filled), so O has the highest \(\Delta_iH_2\) (3388), then F (3374), N (2856), C (2353): Statement I is true. Cl (−349) exceeds F (−328) in electron gain magnitude, so Statement II is false.</p>`},
+  {n:29,topic:'Chemistry: Electrochemistry, spontaneity',
+   q:r`Given \(E^\ominus\): \(\mathrm{V^{3+}/V^{2+}}=-0.26\) V; \(\mathrm{Cr^{3+}/Cr^{2+}}=-0.41\) V; \(\mathrm{Fe^{3+}/Fe^{2+}}=+0.77\) V; \(\mathrm{Mn^{3+}/Mn^{2+}}=+1.57\) V. Which of the following reactions is <b>not</b> spontaneous under standard conditions?`,
+   opts:[r`\mathrm{Mn^{3+}+Fe^{2+}\to Mn^{2+}+Fe^{3+}}`,r`\mathrm{Fe^{3+}+Cr^{2+}\to Fe^{2+}+Cr^{3+}}`,r`\mathrm{Fe^{3+}+V^{2+}\to Fe^{2+}+V^{3+}}`,r`\mathrm{Cr^{3+}+V^{2+}\to Cr^{2+}+V^{3+}}`],ans:'4',
+   sol:r`<p>For \(\mathrm{Cr^{3+}+V^{2+}}\): \(E^\ominus_{cell}=-0.41-(-0.26)=-0.15\) V, non-spontaneous. The others are +1.03, +0.80 and +1.18 V.</p>`},
+  {n:30,topic:'Chemistry: Aldol condensation',
+   q:r`Benzaldehyde (2 mol) reacts with acetone (1 mol) in dil. NaOH on heating to give X (\(\mathrm{C_{17}H_{14}O}\)). The number of geometrical isomers possible for X is:`,
+   opts:[r`1`,r`3`,r`2`,r`4`],ans:'2',
+   sol:r`<p>X is dibenzalacetone, \(\mathrm{PhCH{=}CH{-}CO{-}CH{=}CHPh}\). It has two equivalent C=C bonds, so the isomers are (E,E), (E,Z) and (Z,Z): 3.</p>`},
+  {n:31,topic:'Chemistry: Carbohydrates (match)',
+   q:r`Match List-I with List-II.<table class="qt"><tr><td><b>List-I (Carbohydrate)</b></td><td><b>List-II (Linkage)</b></td></tr><tr><td>A. Maltose</td><td>I. \(\beta\), C-1 of galactose to C-4 of glucose</td></tr><tr><td>B. Lactose</td><td>II. \(\alpha\), C-1 to C-6 at branch points</td></tr><tr><td>C. Sucrose</td><td>III. \(\alpha\), C-1 to C-4 of glucose</td></tr><tr><td>D. Amylopectin</td><td>IV. C-1 of \(\alpha\)-glucose to C-2 of \(\beta\)-fructose</td></tr></table>Choose the correct answer from the options given below:`,
+   opts:[r`\text{A-III, B-I, C-IV, D-II}`,r`\text{A-I, B-III, C-IV, D-II}`,r`\text{A-III, B-II, C-IV, D-I}`,r`\text{A-III, B-II, C-I, D-IV}`],ans:'1',
+   sol:r`<p>Maltose: \(\alpha(1\to4)\); lactose: \(\beta(1\to4)\) galactose-glucose; sucrose: \(\alpha1\to\beta2\); amylopectin has C1-C6 branching.</p>`},
+  {n:32,topic:'Chemistry: Redox titrations, statements',
+   q:r`Identify the correct statements.<br>A. Oxalic acid can be used as a primary standard to standardise \(\mathrm{KMnO_4}\) solution.<br>B. \(\mathrm{KMnO_4}\) is a primary standard.<br>C. NaOH is not a primary standard because it is hygroscopic and absorbs \(\mathrm{CO_2}\).<br>D. HCl is the preferred acid medium in \(\mathrm{KMnO_4}\) titrations.<br>E. Mohr's salt solution is prepared in dilute \(\mathrm{H_2SO_4}\) to prevent hydrolysis of \(\mathrm{Fe^{2+}}\).<br>Choose the correct answer from the options given below:`,
+   opts:[r`\text{B, C and E only}`,r`\text{A, C and E only}`,r`\text{A, C and D only}`,r`\text{A, B and D only}`],ans:'2',
+   sol:r`<p>\(\mathrm{KMnO_4}\) is a secondary standard (B false). It oxidises \(\mathrm{Cl^-}\) to \(\mathrm{Cl_2}\), so dilute \(\mathrm{H_2SO_4}\) is used, not HCl (D false).</p>`},
+  {n:33,topic:'Chemistry: Arrhenius plots',
+   q:r`The plots of \(\ln k\) against \(1/T\) for two reactions 1 and 2 are straight lines of negative slope that cross at \(1/T_0\); line 1 is steeper (it lies above line 2 at lower \(1/T\), i.e. at higher temperatures than \(T_0\)), and its intercept is higher.<br>A. The activation energy of reaction 1 is greater than that of reaction 2.<br>B. The pre-exponential factor of reaction 1 is greater than that of reaction 2.<br>C. At temperatures higher than \(T_0\), \(k_1\gt k_2\).<br>D. On raising the temperature, \(k_2\) increases by a larger factor than \(k_1\).<br>Choose the correct answer from the options given below:`,
+   opts:[r`\text{A and D only}`,r`\text{B, C and D only}`,r`\text{A, B and C only}`,r`\text{A and C only}`],ans:'3',
+   sol:r`<p>Slope \(=-E_a/R\) (steeper line, higher \(E_a\)); intercept \(=\ln A\) (higher for 1). The reaction with higher \(E_a\) is more sensitive to temperature, so D is wrong.</p>`},
+  {n:34,topic:'Chemistry: Alkyne reactions',
+   q:r`1,2-Dibromobutane (\(\mathrm{CH_3CH_2CHBrCH_2Br}\)) is treated with (i) alc. KOH, (ii) \(\mathrm{NaNH_2}\), \(\Delta\) to give X; X with (i) \(\mathrm{NaNH_2}\), (ii) \(\mathrm{C_2H_5Br}\) gives Y; Y with Na/liq. \(\mathrm{NH_3}\) gives Z. Z is:`,
+   opts:[r`\text{cis-hex-3-ene}`,r`\text{hex-3-yne}`,r`\text{trans-hex-3-ene}`,r`\text{hex-1-ene}`],ans:'3',
+   sol:r`<p>X = but-1-yne; Y = hex-3-yne; Na/liq. \(\mathrm{NH_3}\) reduction gives trans-hex-3-ene.</p>`},
+  {n:35,topic:'Chemistry: Coordination compounds',
+   q:r`Two complexes X = \(\mathrm{[NiCl_2(PPh_3)_2]}\) (two unpaired electrons) and Y = \(\mathrm{[PdCl_2(PPh_3)_2]}\) (diamagnetic) are compared.<br>A. X is tetrahedral and Y is square planar.<br>B. Only Y shows geometrical isomerism.<br>C. The metal ion in X is \(dsp^2\) hybridised.<br>D. CFSE of the metal ion in X is \(-0.8\Delta_t\).<br>Choose the correct answer from the options given below:`,
+   opts:[r`\text{A, B and D only}`,r`\text{B, C and D only}`,r`\text{A and C only}`,r`\text{A, B and C only}`],ans:'1',
+   sol:r`<p>X: \(\mathrm{Ni^{2+}}\) \(d^8\) tetrahedral, \(sp^3\), \(e^4t_2^4\), CFSE \(=4(-0.6)+4(0.4)=-0.8\Delta_t\). Y: \(\mathrm{Pd^{2+}}\) (4d), \(dsp^2\) square planar with cis and trans forms.</p>`},
+  {n:36,topic:'Chemistry: Alkynes, ozonolysis, HVZ',
+   q:r`An alkyne P (\(\mathrm{C_8H_{14}}\)) does not react with ammoniacal \(\mathrm{AgNO_3}\). Oxidative ozonolysis of P gives only one acid Q. Q with \(\mathrm{Br_2}\)/red P followed by water gives an \(\alpha\)-bromo acid that is chiral. P is:`,
+   opts:[r`\text{2,5-dimethylhex-3-yne}`,r`\text{oct-4-yne}`,r`\text{oct-1-yne}`,r`\text{another terminal C}_8\text{ alkyne (as drawn in the paper)}`],ans:'2',
+   sol:r`<p>A single acid means a symmetrical alkyne: oct-4-yne (butanoic acid) or 2,5-dimethylhex-3-yne (2-methylpropanoic acid). HVZ on butanoic acid gives chiral 2-bromobutanoic acid; 2-bromo-2-methylpropanoic acid is achiral.</p>`},
+  {n:37,topic:'Chemistry: Buffer solutions',
+   q:r`1 L of a buffer is 0.2 M in \(\mathrm{NH_4OH}\) and 0.2 M in \(\mathrm{NH_4Cl}\). If 0.1 mol of HCl gas is passed into it (no volume change), the pH becomes: (\(\mathrm pK_b\) of \(\mathrm{NH_4OH}=4.75\), \(\log3=0.48\))`,
+   opts:[r`9.73`,r`5.23`,r`8.77`,r`9.25`],ans:'3',
+   sol:r`<p>\(\mathrm{NH_4OH}=0.1\) mol, \(\mathrm{NH_4^+}=0.3\) mol. \(\mathrm{pOH}=4.75+\log3=5.23\), so pH \(=8.77\).</p>`},
+  {n:38,topic:'Chemistry: Kjeldahl method',
+   q:r`\(\mathrm{NH_3}\) evolved from 0.60 g of an organic compound in Kjeldahl's method is absorbed in 50 mL of 0.5 M \(\mathrm{H_2SO_4}\). The residual acid needs 60 mL of 0.5 M NaOH for neutralisation. The percentage of nitrogen in the compound is about:`,
+   opts:[r`23.3`,r`35.0`,r`46.7`,r`58.3`],ans:'3',
+   sol:r`<p>Acid taken \(=50\) meq; residual \(=30\) meq; \(\mathrm{NH_3}=20\) meq. \(\%\mathrm N=\frac{1.4\times20}{0.60}=46.7\) (urea).</p>`},
+  {n:39,topic:'Chemistry: Atomic spectra',
+   q:r`If the energy of the first Lyman line of H atom is \(x\) J, then the energy (in J) of the first Balmer line of \(\mathrm{Li^{2+}}\) is:`,
+   opts:[r`9x`,r`\frac{3x}5`,r`\frac{5x}{27}`,r`\frac{5x}3`],ans:'4',
+   sol:r`<p>\(x=\frac34E_0\). For \(\mathrm{Li^{2+}}\), \(3\to2\): \(9E_0\left(\frac14-\frac19\right)=\frac54E_0=\frac54\cdot\frac{4x}3=\frac{5x}3\).</p>`},
+  {n:40,topic:'Chemistry: Ionisation enthalpy, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> The third ionisation enthalpy of Fe is higher than that of Mn.<br><b>Statement II:</b> The second ionisation enthalpies of Cr and Cu are higher than those of Mn and Zn respectively.<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Statement I is false but Statement II is true}`,r`\text{Statement I is true but Statement II is false}`,r`\text{Both Statement I and Statement II are false}`,r`\text{Both Statement I and Statement II are true}`],ans:'1',
+   sol:r`<p>\(\mathrm{Mn^{2+}}\) is \(3d^5\), so \(\Delta_iH_3(\mathrm{Mn})=3260\gt\mathrm{Fe}=2962\): Statement I is false. \(\mathrm{Cr^+}(3d^5)\) and \(\mathrm{Cu^+}(3d^{10})\) are extra stable, so their \(\Delta_iH_2\) (1592, 1958) exceed those of Mn (1509) and Zn (1734): Statement II is true.</p>`},
+  {n:41,topic:'Chemistry: Concentration terms',
+   q:r`A 4 M aqueous NaOH solution has a density of 1.16 g mL\(^{-1}\). Its molality and the mole fraction of NaOH are respectively about: (Na = 23, O = 16, H = 1)`,
+   opts:[r`4.0\text{ m and }0.072`,r`4.6\text{ m and }0.067`,r`4.0\text{ m and }0.067`,r`3.4\text{ m and }0.062`],ans:'3',
+   sol:r`<p>1 L solution \(=1160\) g, NaOH \(=160\) g, water \(=1000\) g. Molality \(=4.0\) m; \(x=\frac4{4+55.6}=0.067\).</p>`},
+  {n:42,topic:'Chemistry: Preparation of alcohols',
+   q:r`2-Methylbutan-2-ol, \(\mathrm{(CH_3)_2C(OH)CH_2CH_3}\), <b>cannot</b> be prepared (as major product) by:<br>A. 2-propanone + \(\mathrm{C_2H_5MgBr}\), then \(\mathrm{H_3O^+}\)<br>B. 2-methylbut-2-ene + \(\mathrm{H_2O/H^+}\)<br>C. 3-methylbut-1-ene + (i) \(\mathrm{B_2H_6}\), (ii) \(\mathrm{H_2O_2/OH^-}\)<br>D. methyl propanoate + excess \(\mathrm{CH_3MgBr}\), then \(\mathrm{H_3O^+}\)<br>E. 3-methylbutan-2-one + \(\mathrm{NaBH_4}\)<br>Choose the correct answer from the options given below:`,
+   opts:[r`\text{C and E only}`,r`\text{E only}`,r`\text{B and D only}`,r`\text{C, D and E only}`],ans:'1',
+   sol:r`<p>C gives 3-methylbutan-1-ol (anti-Markovnikov) and E gives 3-methylbutan-2-ol. A, B and D all give the 3° alcohol.</p>`},
+  {n:43,topic:'Chemistry: Stoichiometry',
+   q:r`10 g of an 80% pure sample of \(\mathrm{CaCO_3}\) is heated strongly and all the \(\mathrm{CO_2}\) is absorbed in 500 mL of 0.2 M NaOH. The solution finally contains: (Ca = 40, C = 12, O = 16; impurities do not react)`,
+   opts:[r`0.06\text{ mol Na}_2\mathrm{CO_3}\text{ and 0.02 mol NaHCO}_3`,r`0.02\text{ mol Na}_2\mathrm{CO_3}\text{ and 0.06 mol NaHCO}_3`,r`0.05\text{ mol Na}_2\mathrm{CO_3}\text{ and 0.03 mol NaHCO}_3`,r`0.08\text{ mol NaHCO}_3\text{ and 0.02 mol NaOH}`],ans:'2',
+   sol:r`<p>\(\mathrm{CO_2}=0.08\) mol, NaOH \(=0.10\) mol. With \(a=\mathrm{Na_2CO_3}\), \(b=\mathrm{NaHCO_3}\): \(a+b=0.08\), \(2a+b=0.10\), so \(a=0.02\), \(b=0.06\).</p>`},
+  {n:44,topic:'Chemistry: Group 15 oxides, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> Among the oxides \(\mathrm{E_2O_3}\) of group 15, those of N and P are acidic, those of As and Sb are amphoteric and that of Bi is basic.<br><b>Statement II:</b> In acidified aqueous solution \(\mathrm{AlCl_3}\) forms \(\mathrm{[Al(H_2O)_6]^{3+}}\), in which Al is \(sp^3d^2\) hybridised.<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Statement I is false but Statement II is true}`,r`\text{Statement I is true but Statement II is false}`,r`\text{Both Statement I and Statement II are false}`,r`\text{Both Statement I and Statement II are true}`],ans:'4',
+   sol:r`<p>Metallic character increases down the group, so the trioxides change from acidic to basic. Al has vacant 3d orbitals and forms the octahedral hexaaqua ion (\(sp^3d^2\)).</p>`},
+  {n:45,topic:'Chemistry: IUPAC naming',
+   q:r`The IUPAC name of the compound \(\mathrm{CH_3CH(CH_3)CH(Cl)CH_2C(=O)OCH_2CH_3}\) is:`,
+   opts:[r`\text{Ethyl 3-chloro-4,4-dimethylbutanoate}`,r`\text{Ethyl 3-chloro-4-methylpentanoate}`,r`\text{3-Chloro-4-methylpentyl ethanoate}`,r`\text{Ethyl 3-chloro-4-methylpentan-2-oate}`],ans:'2',
+   sol:r`<p>The acid chain (from C=O) has five carbons with Cl at C-3 and \(\mathrm{CH_3}\) at C-4; the alkyl group on O is ethyl.</p>`},
+  {n:46,topic:'Chemistry: Electrochemistry, pKa',
+   q:r`The EMF of the cell \(\mathrm{Pt|H_2(1\ bar)|HA(0.1\ M)||H^+(1\ M)|H_2(1\ bar)|Pt}\) is 0.177 V at 298 K. The \(\mathrm pK_a\) of the weak acid HA is ____. (Nearest integer) (\(\frac{2.303RT}F=0.059\) V)`,
+   ans:5,
+   sol:r`<p>\(E=0.059\times\mathrm{pH}\) (anode), so \(\mathrm{pH}=3\). \(K_a=\frac{(10^{-3})^2}{0.1}=10^{-5}\), \(\mathrm pK_a=5\).</p>`},
+  {n:47,topic:'Chemistry: Benzoylation',
+   q:r`9.4 g of phenol is benzoylated with excess \(\mathrm{C_6H_5COCl}\)/NaOH. If the yield is 70%, the mass of phenyl benzoate obtained is ____ g. (Nearest integer) (H = 1, C = 12, O = 16)`,
+   ans:14,
+   sol:r`<p>0.1 mol phenol gives at most 0.1 mol \(\mathrm{C_6H_5COOC_6H_5}\) (M = 198). Mass \(=0.1\times198\times0.70=13.9\approx14\) g.</p>`},
+  {n:48,topic:'Chemistry: Oxides',
+   q:r`\(x\) = number of mixed oxides among \(\mathrm{Fe_3O_4}\), \(\mathrm{Mn_3O_4}\), \(\mathrm{Co_3O_4}\), \(\mathrm{Fe_2O_3}\), \(\mathrm{Cr_2O_3}\) and \(y\) = number of amphoteric oxides among \(\mathrm{V_2O_5}\), \(\mathrm{Cr_2O_3}\), \(\mathrm{CrO}\), \(\mathrm{Mn_2O_7}\), \(\mathrm{ZnO}\). The value of \(x+y\) is ____.`,
+   ans:6,
+   sol:r`<p>Mixed oxides: \(\mathrm{Fe_3O_4}\), \(\mathrm{Mn_3O_4}\), \(\mathrm{Co_3O_4}\) (\(x=3\)). Amphoteric: \(\mathrm{V_2O_5}\), \(\mathrm{Cr_2O_3}\), ZnO (\(y=3\)); CrO is basic, \(\mathrm{Mn_2O_7}\) acidic.</p>`},
+  {n:49,topic:'Chemistry: Born-Haber cycle',
+   q:r`For \(\mathrm{MgCl_2(s)}\): \(\Delta_fH^\ominus=-641\); sublimation enthalpy of Mg \(=148\); \(\Delta_iH_1+\Delta_iH_2\) of Mg \(=2188\); bond dissociation enthalpy of \(\mathrm{Cl_2}=242\); electron gain enthalpy of Cl \(=-349\) (all in kJ mol\(^{-1}\)). The magnitude of the lattice enthalpy of \(\mathrm{MgCl_2}\) is ____ kJ mol\(^{-1}\).`,
+   ans:2521,
+   sol:r`<p>\(-641=148+2188+242+2(-349)+U\), so \(U=-2521\) kJ mol\(^{-1}\).</p>`},
+  {n:50,topic:'Chemistry: Arrhenius equation',
+   q:r`The rate constant (in s\(^{-1}\)) of a first order reaction is given by \(\log k=13-\frac{10^4}T\). The temperature at which its half-life is 69.3 s is ____ K. (Nearest integer)`,
+   ans:667,
+   sol:r`<p>\(k=\frac{0.693}{69.3}=10^{-2}\) s\(^{-1}\), \(\log k=-2\). So \(\frac{10^4}T=15\) and \(T=667\) K.</p>`},
+  {n:51,topic:'Maths: Greatest integer, integral',
+   q:r`Let \([x]\) denote the greatest integer \(\le x\) and \(S=\{x\in\mathbb R:[x]^2-5[x]+6\le0\}\). The value of \(\displaystyle\int_S[x]\,dx\) is:`,
+   opts:[r`9`,r`6`,r`5`,r`3`],ans:'3',
+   sol:r`<p>\(2\le[x]\le3\), so \(S=[2,4)\). The integral is \(2\times1+3\times1=5\).</p>`},
+  {n:52,topic:'Maths: Parabola, locus',
+   q:r`The locus of the mid-points of the focal chords of the parabola \(y^2=8x\) is:`,
+   opts:[r`y^2=4x-2`,r`y^2=2(x-2)`,r`y^2=4(x-2)`,r`y^2=4(x+2)`],ans:'3',
+   sol:r`<p>\(T=S_1\): \(ky-4(x+h)=k^2-8h\) passes through \((2,0)\): \(-8-4h=k^2-8h\), so \(k^2=4h-8\).</p>`},
+  {n:53,topic:'Maths: Probability, linear system',
+   q:r`Two fair dice are rolled and the numbers obtained are \(a\) and \(b\). The probability that the system \(ax+2y=5\), \(3x+by=7\) has a unique solution is:`,
+   opts:[r`\frac89`,r`\frac19`,r`\frac56`,r`\frac{17}{18}`],ans:'1',
+   sol:r`<p>Unique solution needs \(ab\ne6\). \(ab=6\) in 4 cases: (1,6), (6,1), (2,3), (3,2). Probability \(=1-\frac4{36}=\frac89\).</p>`},
+  {n:54,topic:'Maths: Range of a function',
+   q:r`If the range of \(f(x)=\dfrac{x^2+x+1}{x^2-x+1}\), \(x\in\mathbb R\), is \([\alpha,\beta]\), then \(\alpha+\beta\) is equal to:`,
+   opts:[r`4`,r`3`,r`\frac{10}3`,r`\frac83`],ans:'3',
+   sol:r`<p>\((y-1)x^2-(y+1)x+(y-1)=0\) has real roots: \((y+1)^2\ge4(y-1)^2\), i.e. \((3y-1)(y-3)\le0\). Range \([\frac13,3]\), sum \(=\frac{10}3\).</p>`},
+  {n:55,topic:'Maths: Ellipse, incircle',
+   q:r`P is a point on the ellipse \(\frac{x^2}{25}+\frac{y^2}9=1\) with foci S and S\('\) such that \(\angle SPS'=90^\circ\). The inradius of the triangle SPS\('\) is:`,
+   opts:[r`\frac32`,r`\frac98`,r`2`,r`1`],ans:'4',
+   sol:r`<p>\(SP+S'P=10\) and \(SP^2+S'P^2=8^2\) give \(SP\cdot S'P=18\), area \(=9\). Semi-perimeter \(=\frac{10+8}2=9\). \(r=1\).</p>`},
+  {n:56,topic:'Maths: Limits',
+   q:r`\(\displaystyle\lim_{x\to0}\frac{a+b\cos x+x\sin x}{x^4}=L\), where \(L\) is finite. The value of \(abL\) is:`,
+   opts:[r`\frac13`,r`\frac1{12}`,r`-\frac13`,r`\frac23`],ans:'1',
+   sol:r`<p>\(a+b=0\) and \(-\frac b2+1=0\) give \(b=2\), \(a=-2\). Coefficient of \(x^4\): \(\frac2{24}-\frac16=-\frac1{12}\). \(abL=(-4)(-\frac1{12})=\frac13\).</p>`},
+  {n:57,topic:'Maths: Vectors, coplanarity',
+   q:r`Let \(\vec a=\hat i+\hat j+\hat k\) and \(\vec b=\hat i+2\hat j+3\hat k\). If \(\vec r\) is a vector coplanar with \(\vec a\) and \(\vec b\), perpendicular to \(\vec a\) and \(|\vec r|=2\sqrt2\), then \(|\vec r\cdot\vec b|\) is equal to:`,
+   opts:[r`4`,r`6`,r`2`,r`4\sqrt2`],ans:'1',
+   sol:r`<p>\(\vec r\parallel\vec b-\frac{\vec a\cdot\vec b}{|\vec a|^2}\vec a=\vec b-2\vec a=-\hat i+\hat k\). So \(\vec r=\pm(-2\hat i+2\hat k)\) and \(|\vec r\cdot\vec b|=|-2+6|=4\).</p>`},
+  {n:58,topic:'Maths: Differentiability',
+   q:r`The number of points at which \(f(x)=(x^2-4)\,|x^2-5x+6|+\cos|x|\) is <b>not</b> differentiable is:`,
+   opts:[r`3`,r`1`,r`2`,r`0`],ans:'2',
+   sol:r`<p>\(\cos|x|=\cos x\) is differentiable. At \(x=2\) the factor \(x^2-4\) vanishes, so \((x-2)|x-2|\) is differentiable. At \(x=3\) it is not: 1 point.</p>`},
+  {n:59,topic:'Maths: Coordinate geometry, statements',
+   q:r`Given below are two statements:<br><b>Statement I:</b> In the triangle with vertices \((0,0)\), \((4,0)\) and \((0,3)\), the distance between the orthocentre and the circumcentre is \(\frac52\).<br><b>Statement II:</b> If the non-zero numbers \(a,b,c\) are in H.P., the line \(\frac xa+\frac yb+\frac1c=0\) always passes through the point \((1,-2)\).<br>In the light of the above statements, choose the correct answer from the options given below:`,
+   opts:[r`\text{Statement I is false but Statement II is true}`,r`\text{Both Statement I and Statement II are false}`,r`\text{Statement I is true but Statement II is false}`,r`\text{Both Statement I and Statement II are true}`],ans:'4',
+   sol:r`<p>I: right angle at the origin (orthocentre); circumcentre is \((2,\frac32)\), distance \(\frac52\). II: \(\frac1a-\frac2b+\frac1c=0\) for H.P., which is the equation at \(x=1\), \(y=-2\).</p>`},
+  {n:60,topic:'Maths: Quadratic with integer roots',
+   q:r`The sum of all <b>positive</b> integers \(k\) for which both roots of \(x^2+kx+12=0\) are integers is:`,
+   opts:[r`24`,r`28`,r`0`,r`21`],ans:'2',
+   sol:r`<p>Roots are negative with product 12: \((1,12),(2,6),(3,4)\) give \(k=13,8,7\). Sum \(=28\).</p>`},
+  {n:61,topic:'Maths: Relations',
+   q:r`The number of elements in the relation \(R=\{(x,y):|x|+|y|\le4,\ x,y\in\mathbb Z\}\) is:`,
+   opts:[r`41`,r`25`,r`40`,r`45`],ans:'1',
+   sol:r`<p>On \(|x|+|y|=k\) there are \(4k\) points for \(k\ge1\) and 1 for \(k=0\): \(1+4(1+2+3+4)=41\).</p>`},
+  {n:62,topic:'Maths: Functional equation',
+   q:r`A function \(f:\mathbb N\to\mathbb R\) satisfies \(f(m+n)=f(m)+f(n)+mn\) for all \(m,n\in\mathbb N\) and \(f(1)=2\). The value of \(\displaystyle\sum_{n=1}^{10}f(n)\) is:`,
+   opts:[r`385`,r`275`,r`330`,r`220`],ans:'2',
+   sol:r`<p>\(f(n+1)-f(n)=2+n\) gives \(f(n)=\frac{n^2+3n}2\). Sum \(=\frac{385+3(55)}2=275\).</p>`},
+  {n:63,topic:'Maths: Matrices, inverse',
+   q:r`If \(A=\begin{bmatrix}1&2&2\\2&1&2\\2&2&1\end{bmatrix}\), the sum of the diagonal elements of \(A^{-1}\) is:`,
+   opts:[r`\frac35`,r`-\frac95`,r`\frac95`,r`-\frac35`],ans:'2',
+   sol:r`<p>\(A^2-4A-5I=O\), so \(A^{-1}=\frac15(A-4I)\). Trace \(=\frac{3-12}5=-\frac95\).</p>`},
+  {n:64,topic:'Maths: Area under curves',
+   q:r`The area of the region bounded by the curves \(y=x^2\) and \(y=\dfrac2{1+x^2}\) is:`,
+   opts:[r`\pi-\frac23`,r`2\pi-\frac23`,r`\pi-\frac13`,r`\frac\pi2-\frac23`],ans:'1',
+   sol:r`<p>They meet at \(x=\pm1\). Area \(=\int_{-1}^1\left(\frac2{1+x^2}-x^2\right)dx=4\cdot\frac\pi4-\frac23=\pi-\frac23\).</p>`},
+  {n:65,topic:'Maths: 3D geometry',
+   q:r`A line \(L\) through \(A(2,-1,3)\) is perpendicular to both the vectors \(\hat i+\hat j\) and \(2\hat i+\hat j+\hat k\). P and Q are the points on \(L\) at a distance \(2\sqrt3\) from A. The value of \(OP^2+OQ^2\), where O is the origin, is:`,
+   opts:[r`26`,r`40`,r`52`,r`28`],ans:'3',
+   sol:r`<p>Direction \(=(\hat i+\hat j)\times(2\hat i+\hat j+\hat k)=\hat i-\hat j-\hat k\). \(P,Q=(4,-3,1)\) and \((0,1,5)\). \(26+26=52\).</p>`},
+  {n:66,topic:'Maths: Differential equation',
+   q:r`If \(y=y(x)\gt0\) satisfies \(x(1+y^2)\,dx+y(1+x^2)\,dy=0\) and \(y(0)=\sqrt7\), then \(y(1)\) is equal to:`,
+   opts:[r`\sqrt{15}`,r`1`,r`2`,r`\sqrt3`],ans:'4',
+   sol:r`<p>\(\frac{x\,dx}{1+x^2}+\frac{y\,dy}{1+y^2}=0\) gives \((1+x^2)(1+y^2)=C=8\). At \(x=1\): \(1+y^2=4\), \(y=\sqrt3\).</p>`},
+  {n:67,topic:'Maths: Rectangular hyperbola',
+   q:r`\(P(5,4)\) is a point on the rectangular hyperbola \(x^2-y^2=a^2\) whose foci are S and S\('\). The product \(PS\cdot PS'\) is equal to:`,
+   opts:[r`25`,r`34`,r`9`,r`41`],ans:'4',
+   sol:r`<p>\(PS\cdot PS'=e^2x^2-a^2=2x^2-(x^2-y^2)=x^2+y^2=41\).</p>`},
+  {n:68,topic:'Maths: Mean deviation',
+   q:r`If the mean deviation about the mean of the numbers \(1,1+d,1+2d,\dots,1+100d\) (\(d\gt0\)) is 255, then \(d\) is equal to:`,
+   opts:[r`10.0`,r`20.2`,r`5.1`,r`10.1`],ans:'4',
+   sol:r`<p>The mean is \(1+50d\). Mean deviation \(=\frac{2d(1+2+\cdots+50)}{101}=\frac{2550d}{101}=255\), so \(d=10.1\).</p>`},
+  {n:69,topic:'Maths: Complex numbers',
+   q:r`The number of complex numbers \(z\) satisfying \(z^3=\bar z\) is:`,
+   opts:[r`3`,r`5`,r`2`,r`4`],ans:'2',
+   sol:r`<p>Taking moduli, \(|z|=0\) or \(1\). \(z=0\) is one solution. If \(|z|=1\), \(\bar z=\frac1z\) and \(z^4=1\) has 4 solutions. Total 5.</p>`},
+  {n:70,topic:'Maths: Binomial sum, integral',
+   q:r`If \(S_n=\displaystyle\sum_{r=0}^n(-1)^r\frac{{}^nC_r}{r+2}\), then \(\displaystyle\sum_{n=1}^{18}S_n\) is equal to:`,
+   opts:[r`\frac{18}{19}`,r`\frac9{19}`,r`\frac9{20}`,r`\frac{19}{20}`],ans:'3',
+   sol:r`<p>\(S_n=\int_0^1x(1-x)^ndx=\frac1{(n+1)(n+2)}\). The sum telescopes to \(\frac12-\frac1{20}=\frac9{20}\).</p>`},
+  {n:71,topic:'Maths: G.P. and A.P.',
+   q:r`Three positive numbers in G.P. have sum 26. If 1, 6 and 3 are added to them respectively, the resulting numbers are in A.P. The product of the three original numbers is ____.`,
+   ans:216,
+   sol:r`<p>\(2(b+6)=a+c+4=26-b+4\), so \(b=6\). Product \(=b^3=216\) (the numbers are 2, 6, 18).</p>`},
+  {n:72,topic:'Maths: Vectors, obtuse angle',
+   q:r`The sum of all integral values of \(\lambda\) for which the angle between \(\vec a=\lambda\hat i+\lambda\hat j+\hat k\) and \(\vec b=\lambda\hat i-7\hat j+10\hat k\) is obtuse is ____.`,
+   ans:7,
+   sol:r`<p>\(\vec a\cdot\vec b=\lambda^2-7\lambda+10\lt0\) gives \(2\lt\lambda\lt5\), so \(\lambda=3,4\) (the vectors are not antiparallel for these). Sum \(=7\).</p>`},
+  {n:73,topic:'Maths: Definite integral',
+   q:r`If \(\displaystyle\int_0^{100\pi}\sqrt{1-\cos2x}\,dx=k\sqrt2\), then \(k\) is ____.`,
+   ans:200,
+   sol:r`<p>\(\sqrt{1-\cos2x}=\sqrt2|\sin x|\) with period \(\pi\) and \(\int_0^\pi|\sin x|dx=2\). So the integral \(=100\times2\sqrt2\), \(k=200\).</p>`},
+  {n:74,topic:'Maths: Trigonometry',
+   q:r`If \(\cos(\alpha+\beta)=\frac35\) and \(\sin(\alpha-\beta)=\frac5{13}\), where \(0\lt\alpha,\beta\lt\frac\pi4\), and \(\tan2\alpha=\frac mn\) in lowest terms, then \(m+n\) is ____.`,
+   ans:79,
+   sol:r`<p>\(\tan(\alpha+\beta)=\frac43\), \(\tan(\alpha-\beta)=\frac5{12}\). \(\tan2\alpha=\frac{\frac43+\frac5{12}}{1-\frac{20}{36}}=\frac{63}{16}\). \(m+n=79\).</p>`},
+  {n:75,topic:'Maths: Combinatorics',
+   q:r`The number of 4-element subsets of \(\{1,2,3,\dots,12\}\) that contain no two consecutive integers is ____.`,
+   ans:126,
+   sol:r`<p>Choosing 4 non-consecutive numbers from 12: \({}^{12-4+1}C_4={}^9C_4=126\).</p>`},
+  ]
+};
+</script>
+
+<!-- ===================== TEST ENGINE (same for every paper) ===================== -->
+<script>
+(function(){
+'use strict';
+const Q=PAPER.questions, N=Q.length, TOTAL=N*PAPER.plus, DUR=PAPER.durationMin*60*1000;
+const KEY='mocktest:'+PAPER.id;
+const $=s=>document.querySelector(s);
+const vIntro=$('#v-intro'), vTest=$('#v-test'), vRes=$('#v-result');
+const secOf=q=>PAPER.sections.findIndex(s=>q.n>=s.from&&q.n<=s.to);
+const LET=PAPER.optLabels||['A','B','C','D'];
+let S={started:false,startAt:0,deadline:0,cur:0,answers:{},marked:{},visited:{},submitted:false,submitAt:0,auto:false};
+let tick=null, warned={};
+
+/* ---------- storage (best-effort) ---------- */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&typeof o==='object')S=Object.assign(S,o);}}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+/* ---------- helpers ---------- */
+let mjQueue=[];
+function typeset(el){
+  if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{});}
+  else{mjQueue.push(el);}
+}
+const mjWait=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(mjWait);MathJax.startup.promise.then(()=>{mjQueue.forEach(e=>typeset(e));mjQueue=[];});}},120);
+function show(v){[vIntro,vTest,vRes].forEach(x=>x.hidden=true);v.hidden=false;}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600);}
+function fmt(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+  const p=n=>String(n).padStart(2,'0');return h?`${h}:${p(m)}:${p(sec)}`:`${p(m)}:${p(sec)}`;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const hasAns=n=>S.answers[n]!==undefined&&S.answers[n]!=='';
+function status(q){
+  if(!S.visited[q.n])return 'nv';
+  const a=hasAns(q.n),m=!!S.marked[q.n];
+  if(m&&a)return 'am'; if(m)return 'mk'; if(a)return 'an'; return 'na';
+}
+const STATUS_NAME={nv:'Not visited',na:'Not answered',an:'Answered',mk:'Marked for review',am:'Answered and marked for review'};
+function counts(){const c={nv:0,na:0,an:0,mk:0,am:0};Q.forEach(q=>c[status(q)]++);return c;}
+function evalQ(q){
+  if(!hasAns(q.n))return {st:'un',m:0};
+  const a=S.answers[q.n];
+  const ok=q.opts?a===q.ans:Number(a)===q.ans;
+  return ok?{st:'ok',m:PAPER.plus}:{st:'bad',m:PAPER.minus};
+}
+
+/* ---------- intro ---------- */
+function renderIntro(){
+  const secs=PAPER.sections.map(s=>`<li><b>${esc(s.name)} (${esc(s.label)}), Q.${s.from} to Q.${s.to}:</b> ${esc(s.rule)}</li>`).join('');
+  const resumed=S.started&&!S.submitted;
+  vIntro.innerHTML=`<div class="scroll"><div class="page">
+  <div class="card hero"><a class="back" href="../../index.html#all-subject">&larr; All papers</a>
+    <div class="eyebrow">${esc(PAPER.series)} &middot; ${esc(PAPER.subject)}</div>
+    <h1>${esc(PAPER.title)}: Online Mock Test</h1>
+    <div class="meta">
+      <div>Questions<b>${N}</b></div><div>Total marks<b>${TOTAL}</b></div>
+      <div>Duration<b>${PAPER.durationMin} minutes</b></div>
+      <div>Marking<b>+${PAPER.plus} / ${PAPER.minus<0?'\u2212'+Math.abs(PAPER.minus):PAPER.minus}</b></div>
+    </div>
+  </div>
+  <div class="card sec"><h2>General instructions</h2><ol>
+    <li>The countdown timer is shown at the top right. It counts down from ${PAPER.durationMin}:00. When it reaches zero, the test <b>submits automatically</b> and your responses are evaluated.</li>
+    <li>The Question Palette on the right shows the status of each question using the symbols below. Click any number to jump straight to that question.</li>
+    <li>To answer a multiple-choice question, click the circle next to your chosen option. To change your answer, click another option. To deselect, press <b>Clear Response</b>.</li>
+    <li>To answer a numerical question, type the integer with your keyboard or use the on-screen keypad.</li>
+    <li>Click <b>Save &amp; Next</b> to save your answer and move to the next question. This button is enabled only after you give an answer.</li>
+    <li>Click <b>Mark for Review &amp; Next</b> to flag a question for later and move on. If you had already given an answer, it is still counted.</li>
+    <li>Use <b>Previous</b> and <b>Next</b> to move without changing the status of a question. An answer you have selected is never lost when you move around.</li>
+    <li>You can revisit and change any answer until you press <b>Submit</b> or the time runs out.</li>
+    <li>Do not refresh or close the page. If you do, the test resumes from where you left off with the correct time remaining.</li>
+    <li>After submission you will see your score, a question-wise analysis, and a full solution for every question.</li></ol></div>
+  <div class="card sec"><h2>Question palette symbols</h2><ul class="legend-list">
+    <li><span class="pal-btn sym s-nv">1</span> You have not visited the question yet.</li>
+    <li><span class="pal-btn sym s-na">3</span> You have visited the question but not answered it.</li>
+    <li><span class="pal-btn sym s-an">5</span> You have answered the question.</li>
+    <li><span class="pal-btn sym s-mk">7</span> You have not answered the question but marked it for review.</li>
+    <li><span class="pal-btn sym s-am">9</span> You have answered the question and marked it for review. It will be evaluated.</li></ul></div>
+  <div class="card sec"><h2>Marking scheme and sections</h2><ul>${secs}</ul>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:14px"><b>Notation.</b> <span id="notation">${PAPER.notation}</span></p></div>
+  <div class="card start-row">
+    ${resumed?`<div class="notice">You have a test in progress. Press the button below to continue. Your timer has kept running.</div>`:`
+    <label class="agree"><input type="checkbox" id="agree"><span>I have read and understood the instructions. I am ready to begin the test.</span></label>`}
+    <div><button class="btn primary" id="startBtn" ${resumed?'':'disabled'}>${resumed?'Resume Test':'Start Test'}</button></div>
+  </div></div></div>`;
+  show(vIntro);
+  typeset($('#notation'));
+  const ag=$('#agree'),sb=$('#startBtn');
+  if(ag)ag.addEventListener('change',()=>sb.disabled=!ag.checked);
+  sb.addEventListener('click',()=>{
+    if(!S.started){S.started=true;S.startAt=Date.now();S.deadline=S.startAt+DUR;S.cur=0;S.answers={};S.marked={};S.visited={};save();}
+    startTest();
+  });
+}
+
+/* ---------- test ---------- */
+function buildTestShell(){
+  vTest.innerHTML=`
+  <div class="topbar">
+    <div class="ttl"><b>${esc(PAPER.series)} &middot; ${esc(PAPER.title)}</b><span>${esc(PAPER.subject)}</span></div>
+    <div class="timer-box" id="tbox"><span>Time left</span><span class="timer" id="timer" role="timer" aria-live="off">--:--</span></div>
+    <button class="palbtn" id="palbtn" aria-controls="pal">Palette</button>
+  </div>
+  <div class="testgrid">
+    <div class="qpane">
+      <div class="sectabs" id="sectabs"></div>
+      <div class="card qcard">
+        <div class="qhead" id="qhead"></div>
+        <div class="qbody" id="qbody"></div>
+      </div>
+      <div class="savehint" id="savehint"></div>
+      <div class="actions">
+        <div class="grp">
+          <button class="btn review" id="bReview">Mark for Review &amp; Next</button>
+          <button class="btn" id="bClear">Clear Response</button>
+        </div>
+        <div class="grp">
+          <button class="btn" id="bPrev">&larr; Previous</button>
+          <button class="btn" id="bNext">Next &rarr;</button>
+          <button class="btn primary" id="bSave">Save &amp; Next</button>
+        </div>
+      </div>
+    </div>
+    <aside class="card pal" id="pal" aria-label="Question palette">
+      <h3>Question Palette</h3>
+      <div class="pal-scroll">
+        <div class="legend" id="legend"></div>
+        <div id="pgroups"></div>
+      </div>
+      <div class="pal-foot"><button class="btn danger" id="bSubmit">Submit Test</button></div>
+    </aside>
+  </div>
+  <div class="backdrop" id="backdrop"></div>`;
+  $('#bSave').addEventListener('click',onSave);
+  $('#bReview').addEventListener('click',onReview);
+  $('#bClear').addEventListener('click',onClear);
+  $('#bPrev').addEventListener('click',()=>go(S.cur-1));
+  $('#bNext').addEventListener('click',()=>{if(S.cur>=N-1)toast('This is the last question.');else go(S.cur+1);});
+  $('#bSubmit').addEventListener('click',()=>{closePal();confirmSubmit();});
+  $('#palbtn').addEventListener('click',()=>{$('#pal').classList.add('open');$('#backdrop').classList.add('show');});
+  $('#backdrop').addEventListener('click',closePal);
+  $('#legend').innerHTML=['an','na','nv','mk','am'].map(k=>`<div><span class="pal-btn sym s-${k}" data-c="${k}">0</span>${STATUS_NAME[k]}</div>`).join('');
+}
+function closePal(){const p=$('#pal'),b=$('#backdrop');if(p)p.classList.remove('open');if(b)b.classList.remove('show');}
+
+function startTest(){
+  if(!vTest.firstChild)buildTestShell();
+  show(vTest);
+  if(S.cur<0||S.cur>=N)S.cur=0;
+  renderQ();
+  clearInterval(tick);
+  tickFn();tick=setInterval(tickFn,500);
+}
+function tickFn(){
+  const left=S.deadline-Date.now();
+  const t=$('#timer');if(t)t.textContent=fmt(left);
+  const box=$('#tbox');
+  if(box){box.classList.toggle('low',left<=10*60e3&&left>5*60e3);box.classList.toggle('crit',left<=5*60e3);}
+  if(left<=10*60e3&&left>5*60e3&&!warned[10]){warned[10]=1;toast('10 minutes remaining.');}
+  if(left<=5*60e3&&left>60e3&&!warned[5]){warned[5]=1;toast('5 minutes remaining.');}
+  if(left<=60e3&&left>0&&!warned[1]){warned[1]=1;toast('Only 1 minute remaining.');}
+  if(left<=0){clearInterval(tick);doSubmit(true);}
+}
+
+function renderQ(){
+  const q=Q[S.cur], si=secOf(q), sec=PAPER.sections[si];
+  S.visited[q.n]=true; save();
+  $('#sectabs').innerHTML=PAPER.sections.map((s,i)=>`<button class="sectab ${i===si?'on':''}" data-s="${i}">${esc(s.name)}: ${esc(s.label)}</button>`).join('');
+  $('#sectabs').querySelectorAll('.sectab').forEach(b=>b.addEventListener('click',()=>go(PAPER.sections[+b.dataset.s].from-1)));
+  $('#qhead').innerHTML=`<span class="qn">Question ${q.n} of ${N}</span><span class="sp"></span><span class="chip plus">+${PAPER.plus}</span><span class="chip minus">\u2212${Math.abs(PAPER.minus)}</span>`;
+  let body=`<p class="qhint">${q.opts?'Select one option.':'Enter your answer as a non-negative integer.'}</p><div class="qtext">${q.q}</div>`;
+  if(q.opts){
+    body+=`<div class="opts" role="radiogroup" aria-label="Options">`+q.opts.map((o,i)=>{
+      const L=LET[i];
+      return `<label class="opt"><input type="radio" name="opt" value="${L}" ${S.answers[q.n]===L?'checked':''}><span class="ol">${L}</span><span class="ot">\\(${o}\\)</span></label>`;}).join('')+`</div>`;
+  }else{
+    const v=hasAns(q.n)?S.answers[q.n]:'';
+    body+=`<div class="numwrap"><label for="numin">Your answer</label>
+      <input class="numin" id="numin" type="text" inputmode="none" autocomplete="off" maxlength="6" value="${esc(v)}" placeholder="Type or use keypad">
+      <div class="keys">${[7,8,9,4,5,6,1,2,3].map(d=>`<button class="key" data-k="${d}">${d}</button>`).join('')}
+        <button class="key" data-k="0">0</button><button class="key w2" data-k="bs">Backspace</button>
+        <button class="key w2" data-k="clr" style="grid-column:span 3">Clear</button></div></div>`;
+  }
+  const qb=$('#qbody');qb.innerHTML=body;qb.scrollTop=0;
+  if(q.opts){
+    qb.querySelectorAll('input[name=opt]').forEach(i=>i.addEventListener('change',()=>{S.answers[q.n]=i.value;save();refresh();}));
+  }else{
+    const inp=$('#numin');
+    const setV=v=>{v=v.replace(/\D/g,'').slice(0,6);inp.value=v;if(v==='')delete S.answers[q.n];else S.answers[q.n]=v;save();refresh();};
+    inp.addEventListener('keydown',e=>{
+      if(e.key.length===1&&!/\d/.test(e.key)&&!e.ctrlKey&&!e.metaKey)e.preventDefault();
+      if(e.key==='Enter'){e.preventDefault();if(!$('#bSave').disabled)onSave();}
+    });
+    inp.addEventListener('input',()=>setV(inp.value));
+    qb.querySelectorAll('.key').forEach(k=>k.addEventListener('click',()=>{
+      const c=k.dataset.k;
+      if(c==='bs')setV(inp.value.slice(0,-1));else if(c==='clr')setV('');else setV(inp.value+c);
+    }));
+  }
+  typeset(qb);
+  refresh();
+}
+function refresh(){
+  const q=Q[S.cur];
+  const ans=hasAns(q.n);
+  $('#bSave').disabled=!ans;
+  $('#bPrev').disabled=S.cur===0;
+  $('#bClear').disabled=!ans;
+  $('#savehint').textContent=ans?(S.marked[q.n]?'Answer selected. This question is also marked for review.':'Answer selected. Press Save & Next to save and continue.'):'No answer selected. Press Mark for Review & Next or Next to skip this question.';
+  const c=counts();
+  document.querySelectorAll('#legend .sym').forEach(el=>el.textContent=c[el.dataset.c]);
+  $('#pgroups').innerHTML=PAPER.sections.map(s=>{
+    const btns=Q.filter(x=>x.n>=s.from&&x.n<=s.to).map(x=>{
+      const st=status(x);
+      return `<button class="pal-btn s-${st} ${x===q?'cur':''}" data-i="${x.n-1}" aria-label="Question ${x.n}, ${STATUS_NAME[st]}"${x===q?' aria-current="true"':''}>${x.n}</button>`;}).join('');
+    return `<div class="pgroup"><h4>${esc(s.name)}: ${esc(s.label)}</h4><div class="pgrid">${btns}</div></div>`;}).join('');
+  $('#pgroups').querySelectorAll('.pal-btn').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.i);closePal();}));
+}
+function go(i){
+  if(i<0||i>=N)return;
+  S.cur=i;renderQ();
+}
+function onSave(){
+  const q=Q[S.cur];
+  if(!hasAns(q.n))return;
+  delete S.marked[q.n];save();
+  if(S.cur<N-1)go(S.cur+1);else{refresh();toast('Answer saved. This was the last question.');}
+}
+function onReview(){
+  const q=Q[S.cur];
+  S.marked[q.n]=true;save();
+  if(S.cur<N-1)go(S.cur+1);else{refresh();toast('Marked for review. This was the last question.');}
+}
+function onClear(){
+  const q=Q[S.cur];
+  delete S.answers[q.n];save();
+  renderQ();
+}
+
+/* ---------- submit ---------- */
+function confirmSubmit(){
+  const c=counts();
+  const answered=c.an+c.am, notAns=c.na+c.mk+c.nv;
+  const ov=$('#overlay');
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card box">
+    <h2 id="mt">Submit the test?</h2>
+    <p>You still have <b>${fmt(S.deadline-Date.now())}</b> left. You cannot change answers after submitting.</p>
+    <table class="sumtab">
+      <tr><td>Total questions</td><td>${N}</td></tr>
+      <tr><td>Answered</td><td>${answered}</td></tr>
+      <tr><td>Not answered</td><td>${notAns}</td></tr>
+      <tr><td>Marked for review (will be evaluated if answered)</td><td>${c.mk+c.am}</td></tr>
+      <tr><td>Not visited</td><td>${c.nv}</td></tr>
+    </table>
+    <div class="row"><button class="btn" id="mNo">Go back to test</button><button class="btn danger" id="mYes">Yes, submit</button></div>
+  </div></div>`;
+  $('#mNo').addEventListener('click',()=>ov.innerHTML='');
+  $('#mYes').addEventListener('click',()=>{ov.innerHTML='';doSubmit(false);});
+  $('#mNo').focus();
+}
+function doSubmit(auto){
+  if(S.submitted&&!auto)return;
+  clearInterval(tick);
+  $('#overlay').innerHTML='';
+  S.submitted=true;S.auto=!!auto;S.submitAt=Math.min(Date.now(),S.deadline);save();
+  renderResult();
+}
+
+/* ---------- results ---------- */
+let filter='all';
+function renderResult(){
+  const ev=Q.map(q=>({q,e:evalQ(q)}));
+  const ok=ev.filter(x=>x.e.st==='ok').length, bad=ev.filter(x=>x.e.st==='bad').length, un=N-ok-bad;
+  const score=ok*PAPER.plus+bad*PAPER.minus;S.score=score;save();
+  const attempted=ok+bad, acc=attempted?Math.round(ok/attempted*100):0;
+  const tm=Math.max(0,S.submitAt-S.startAt);
+  const secRows=PAPER.sections.map((s,i)=>{
+    const part=ev.filter(x=>secOf(x.q)===i);
+    const a=part.filter(x=>x.e.st==='ok').length,b=part.filter(x=>x.e.st==='bad').length;
+    return `<tr><td><b>${esc(s.name)}</b> <span class="topic">${esc(s.label)}</span></td><td>${part.length}</td><td>${a}</td><td>${b}</td><td>${part.length-a-b}</td><td><b>${a*PAPER.plus+b*PAPER.minus}</b> / ${part.length*PAPER.plus}</td></tr>`;}).join('');
+  vRes.innerHTML=`<div class="scroll"><div class="page">
+    <div class="topbar"><div class="ttl"><b>Test Analysis</b><span>${esc(PAPER.series)} &middot; ${esc(PAPER.title)}</span></div></div>
+    ${S.auto?`<div class="notice">Time is up. Your test was submitted automatically.</div>`:''}
+    <div class="card score">
+      <div class="bigscore"><small>Your score</small><div class="v">${score}<span> / ${TOTAL}</span></div></div>
+      <div class="stats">
+        <div class="stat ok"><b>${ok}</b><span>Correct (+${PAPER.plus} each)</span></div>
+        <div class="stat bad"><b>${bad}</b><span>Wrong (${PAPER.minus} each)</span></div>
+        <div class="stat un"><b>${un}</b><span>Unattempted</span></div>
+        <div class="stat"><b>${acc}%</b><span>Accuracy</span></div>
+        <div class="stat"><b>${fmt(tm)}</b><span>Time taken</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="tablewrap"><table>
+      <thead><tr><th>Section</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Unattempted</th><th>Marks</th></tr></thead><tbody>${secRows}</tbody></table></div></div>
+    <div class="card">
+      <div class="filters" id="filters">
+        <button class="f" data-f="all">All (${N})</button><button class="f" data-f="ok">Correct (${ok})</button>
+        <button class="f" data-f="bad">Wrong (${bad})</button><button class="f" data-f="un">Unattempted (${un})</button>
+        <span class="hint">Click any question to open its solution.</span>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Q</th><th class="hide-sm">Topic</th><th>Your answer</th><th>Correct answer</th><th>Marks</th><th></th></tr></thead>
+        <tbody id="qrows"></tbody></table></div>
+    </div>
+    <div class="resbar"><button class="btn primary" id="retake">Retake test</button><a class="btn" href="../../index.html#all-subject" style="text-decoration:none;display:inline-block">All papers</a></div>
+  </div></div>`;
+  show(vRes);
+  $('#filters').querySelectorAll('.f').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;drawRows(ev);}));
+  $('#retake').addEventListener('click',()=>{
+    S={started:false,startAt:0,deadline:0,cur:0,answers:{},marked:{},visited:{},submitted:false,submitAt:0,auto:false};
+    warned={};wipe();filter='all';vTest.innerHTML='';renderIntro();
+  });
+  drawRows(ev);
+  vRes.querySelector('.scroll').scrollTop=0;
+}
+function ansLabel(q,v){return v===undefined||v===''?'\u2014':(q.opts?v:v);}
+function drawRows(ev){
+  $('#filters').querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
+  const rows=ev.filter(x=>filter==='all'||x.e.st===filter);
+  const tb=$('#qrows');
+  tb.innerHTML=rows.length?rows.map(({q,e})=>{
+    const y=S.answers[q.n];
+    const mcls=e.m>0?'mk-pos':e.m<0?'mk-neg':'mk-zero';
+    return `<tr class="qrow" tabindex="0" role="button" aria-expanded="false" data-n="${q.n}">
+      <td><b>${q.n}</b></td><td class="hide-sm topic">${esc(q.topic)}</td>
+      <td><span class="ans ${e.st}">${esc(ansLabel(q,y))}</span></td>
+      <td><span class="ans key">${q.ans}</span></td>
+      <td class="${mcls}">${e.m>0?'+':e.m<0?'\u2212':''}${Math.abs(e.m)}</td>
+      <td class="open-ind">Solution &#9662;</td></tr>`;}).join(''):`<tr><td colspan="6" class="topic" style="padding:18px">No questions in this category.</td></tr>`;
+  tb.querySelectorAll('.qrow').forEach(tr=>{
+    const tog=()=>toggleSol(tr);
+    tr.addEventListener('click',tog);
+    tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+  });
+}
+function toggleSol(tr){
+  const nxt=tr.nextElementSibling;
+  if(nxt&&nxt.classList.contains('solrow')){nxt.remove();tr.setAttribute('aria-expanded','false');tr.querySelector('.open-ind').innerHTML='Solution &#9662;';return;}
+  const q=Q[+tr.dataset.n-1], y=S.answers[q.n], e=evalQ(q);
+  let opts='';
+  if(q.opts){
+    opts=`<div class="mini-opts">`+q.opts.map((o,i)=>{
+      const L=LET[i];const c=L===q.ans,w=L===y&&!c;
+      return `<div class="${c?'c':w?'w':''}"><b>${L}</b><span>\\(${o}\\)</span>${c?'<span class="tag" style="color:var(--ok)">Correct</span>':w?'<span class="tag" style="color:var(--bad)">Your answer</span>':''}</div>`;}).join('')+`</div>`;
+  }
+  const verdict=e.st==='ok'?'You answered correctly.':e.st==='bad'?`You answered ${q.opts?'('+y+')':y}. The correct answer is ${q.opts?'('+q.ans+')':q.ans}.`:'You did not attempt this question.';
+  const tr2=document.createElement('tr');tr2.className='solrow';
+  tr2.innerHTML=`<td colspan="6"><div class="solbox sol">
+    <h5>Question ${q.n}</h5><div class="qtext">${q.q}</div>${opts}
+    <h5>Solution</h5>${q.sol}
+    <span class="finalans">Correct answer: ${q.opts?'('+q.ans+')':q.ans}</span>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:13px">${verdict}</p></div></td>`;
+  tr.after(tr2);
+  tr.setAttribute('aria-expanded','true');tr.querySelector('.open-ind').innerHTML='Hide &#9652;';
+  typeset(tr2);
+}
+
+/* ---------- boot ---------- */
+window.addEventListener('beforeunload',e=>{if(S.started&&!S.submitted&&!vTest.hidden){e.preventDefault();e.returnValue='';}});
+load();
+if(S.started&&S.submitted){renderResult();}
+else if(S.started&&!S.submitted){
+  if(Date.now()>=S.deadline){S.submitted=true;S.auto=true;S.submitAt=S.deadline;save();renderResult();}
+  else{renderIntro();}
+}else{renderIntro();}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JEE Full Syllabus Test 4</title>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: NTA-style exam console. Top bar with timer, question pane on the left, question palette on the right. Intro and analysis are single scrolling pages. */
+:root{
+  --bg:#eef2f7; --panel:#ffffff; --fg:#17212e; --muted:#5b6878; --line:#d5dce6;
+  --brand:#1b4f8f; --brand-fg:#ffffff; --brand-soft:#e4edf8;
+  --nv-bg:#f1f3f6; --nv-fg:#3d4856;
+  --na:#d8412f; --an:#2a9448; --mk:#6a3fb5;
+  --ok:#1f8a3d; --ok-soft:#e1f3e6; --bad:#c7352b; --bad-soft:#fbe6e3; --warn:#9a6700; --warn-soft:#fff3d6;
+  --sel:#e4edf8; --focus:#1b4f8f;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10161f; --panel:#18212d; --fg:#e6ebf2; --muted:#9aa7b8; --line:#2c394a;
+  --brand:#5b9ae6; --brand-fg:#0b1523; --brand-soft:#1d2f47;
+  --nv-bg:#243142; --nv-fg:#c4cfdd;
+  --na:#e5594a; --an:#35ad57; --mk:#9269dc;
+  --ok:#4cc26d; --ok-soft:#183626; --bad:#f0766a; --bad-soft:#3b1f1d; --warn:#e8b84a; --warn-soft:#3a2f13;
+  --sel:#1d2f47; --focus:#7db1f2; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#10161f; --panel:#18212d; --fg:#e6ebf2; --muted:#9aa7b8; --line:#2c394a;
+  --brand:#5b9ae6; --brand-fg:#0b1523; --brand-soft:#1d2f47;
+  --nv-bg:#243142; --nv-fg:#c4cfdd;
+  --na:#e5594a; --an:#35ad57; --mk:#9269dc;
+  --ok:#4cc26d; --ok-soft:#183626; --bad:#f0766a; --bad-soft:#3b1f1d; --warn:#e8b84a; --warn-soft:#3a2f13;
+  --sel:#1d2f47; --focus:#7db1f2; color-scheme:dark;}
+
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.num,.timer,table,.pal-btn{font-variant-numeric:tabular-nums}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:.7em 0 !important}
+
+#app{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:12px}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.credit{flex:none;text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
+
+/* top bar */
+.topbar{flex:none;display:flex;align-items:center;gap:12px;background:var(--brand);color:var(--brand-fg);border-radius:8px;padding:10px 16px;margin-bottom:12px;flex-wrap:wrap}
+.topbar .ttl{min-width:0;flex:1}
+.topbar .ttl b{display:block;font-size:15px;font-weight:700;letter-spacing:.01em}
+.topbar .ttl span{font-size:12px;opacity:.85}
+.timer-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:6px;padding:6px 12px;font-size:13px}
+.timer{font-size:20px;font-weight:700;letter-spacing:.03em}
+.timer-box.low{background:#b7791f;color:#fff}
+.timer-box.crit{background:#c7352b;color:#fff}
+.palbtn{display:none;background:rgba(255,255,255,.16);border:0;border-radius:6px;color:inherit;padding:8px 12px;font-weight:600;font-size:13px}
+
+/* generic cards, buttons */
+.back{display:inline-block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--brand);text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:10px 16px;font-weight:600;font-size:14px;line-height:1.2}
+.btn:hover:not(:disabled){border-color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn.review{background:var(--mk);border-color:var(--mk);color:#fff}
+.btn.danger{background:var(--na);border-color:var(--na);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- intro ---------- */
+.scroll{flex:1;min-height:0;overflow:auto;padding-bottom:8px}
+.page{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hero{padding:20px 22px}
+.hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:26px;line-height:1.2;margin:4px 0 12px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta div{background:var(--brand-soft);border-radius:6px;padding:8px 14px;font-size:13px;color:var(--muted)}
+.meta b{display:block;color:var(--fg);font-size:16px}
+.sec{padding:18px 22px}
+.sec h2{font-size:16px;margin:0 0 10px}
+.sec ol,.sec ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px}
+.legend-list{list-style:none !important;padding:0 !important}
+.legend-list li{display:flex;align-items:center;gap:12px}
+.start-row{padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.agree input{margin-top:4px;width:18px;height:18px;flex:none}
+
+/* palette status symbols */
+.pal-btn{width:40px;height:40px;border:0;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.s-nv{background:var(--nv-bg);color:var(--nv-fg);border:1px solid var(--line);border-radius:6px}
+.s-na{background:var(--na);color:#fff;border-radius:6px 6px 18px 18px}
+.s-an{background:var(--an);color:#fff;border-radius:18px 18px 6px 6px}
+.s-mk{background:var(--mk);color:#fff;border-radius:50%}
+.s-am{background:var(--mk);color:#fff;border-radius:50%}
+.s-am::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--an);border:2px solid var(--panel)}
+.pal-btn.cur{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--brand)}
+.sym{width:32px;height:32px;font-size:13px;flex:none;cursor:default}
+.sym.s-am::after{width:11px;height:11px}
+
+/* ---------- test ---------- */
+.testgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:14px}
+.qpane{min-height:0;display:flex;flex-direction:column;min-width:0}
+.sectabs{flex:none;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sectab{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:7px 14px;font-weight:600;font-size:13px;color:var(--muted)}
+.sectab.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.qcard{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.qhead{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line)}
+.qhead .qn{font-weight:700;font-size:16px}
+.chip{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--brand-soft);color:var(--brand)}
+.chip.plus{background:var(--ok-soft);color:var(--ok)}
+.chip.minus{background:var(--bad-soft);color:var(--bad)}
+.qhead .sp{flex:1}
+.qbody{flex:1;min-height:0;overflow:auto;padding:16px 18px 20px}
+.qhint{font-size:13px;color:var(--muted);margin:0 0 12px}
+.qtext{font-size:17px;line-height:1.65;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--panel);min-width:0}
+.opt:hover{border-color:var(--brand)}
+.opt:has(input:checked){background:var(--sel);border-color:var(--brand)}
+.opt input{width:18px;height:18px;flex:none;accent-color:var(--brand)}
+.ol{font-weight:700;color:var(--muted);width:20px;flex:none}
+.ot{font-size:16.5px;min-width:0;overflow-x:auto}
+.numwrap{max-width:320px;display:flex;flex-direction:column;gap:10px}
+.numwrap label{font-weight:600;font-size:14px}
+.numin{font:inherit;font-size:22px;font-weight:600;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);width:100%;letter-spacing:.06em}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{padding:12px 0;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:18px;font-weight:600}
+.key:hover{border-color:var(--brand)}
+.key.w2{grid-column:span 2;font-size:14px}
+.actions{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.actions .grp{display:flex;gap:8px;flex-wrap:wrap}
+.savehint{flex:none;font-size:12px;color:var(--muted);margin:6px 2px 0;min-height:18px}
+
+/* palette */
+.pal{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.pal h3{flex:none;margin:0;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--line)}
+.pal-scroll{flex:1;min-height:0;overflow:auto;padding:12px 16px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend div{display:flex;align-items:center;gap:8px;line-height:1.25}
+.pgroup{margin-bottom:14px}
+.pgroup h4{margin:0 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(5,40px);gap:10px;justify-content:space-between}
+.pal-foot{flex:none;padding:12px 16px;border-top:1px solid var(--line)}
+.pal-foot .btn{width:100%}
+.backdrop{display:none}
+
+/* modal and toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{max-width:460px;width:100%;padding:22px;max-height:90%;overflow:auto}
+.modal h2{margin:0 0 6px;font-size:18px}
+.modal p{margin:0 0 12px;color:var(--muted)}
+.sumtab{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px}
+.sumtab td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.sumtab td:last-child{text-align:right;font-weight:700}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(48px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#17212e;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:60;max-width:90%;text-align:center}
+
+/* ---------- result ---------- */
+.score{padding:22px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.bigscore{min-width:170px}
+.bigscore small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.bigscore .v{font-size:46px;font-weight:700;line-height:1.1}
+.bigscore .v span{font-size:20px;color:var(--muted);font-weight:500}
+.stats{flex:1;min-width:260px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat{border-radius:8px;padding:10px 12px;background:var(--bg)}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)} .stat.un b{color:var(--muted)}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:600}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.qrow{cursor:pointer}
+tr.qrow:hover td{background:var(--bg)}
+tr.qrow:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.ans{display:inline-block;min-width:44px;text-align:center;font-weight:700;border-radius:6px;padding:3px 10px}
+.ans.ok{background:var(--ok-soft);color:var(--ok)}
+.ans.bad{background:var(--bad-soft);color:var(--bad)}
+.ans.un{background:var(--nv-bg);color:var(--muted)}
+.ans.key{background:var(--ok-soft);color:var(--ok);padding:3px 10px;border:0;font-size:inherit}
+.mk-pos{color:var(--ok);font-weight:700}.mk-neg{color:var(--bad);font-weight:700}.mk-zero{color:var(--muted);font-weight:700}
+.topic{color:var(--muted);font-size:13px}
+.open-ind{color:var(--brand);font-weight:600;white-space:nowrap;font-size:13px}
+tr.solrow td{background:var(--bg);padding:16px 18px}
+.solbox{max-width:820px}
+.solbox h5{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.solbox .qtext{font-size:15.5px;margin-bottom:10px}
+.mini-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-bottom:6px}
+.mini-opts div{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--panel);min-width:0;font-size:15px}
+.mini-opts div.c{border-color:var(--ok);background:var(--ok-soft)}
+.mini-opts div.w{border-color:var(--bad);background:var(--bad-soft)}
+.mini-opts .tag{margin-left:auto;font-size:11px;font-weight:700;white-space:nowrap}
+.idea{background:var(--brand-soft);border-radius:6px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.trap{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:14px;margin:10px 0 0}
+.finalans{display:inline-block;margin-top:8px;background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:6px;padding:5px 12px}
+.sol p{margin:0 0 8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.filters .f{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.filters .f.on{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.filters .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.resbar{display:flex;gap:10px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .testgrid{grid-template-columns:minmax(0,1fr)}
+  .palbtn{display:inline-block}
+  .pal{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;right:0;width:min(340px,92vw);z-index:40;transform:translateX(105%);transition:transform .2s;border-radius:8px 0 0 8px;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .pal.open{transform:none}
+  .backdrop.show{display:block;position:fixed;inset:0;background:rgba(10,20,35,.5);z-index:35}
+  .hide-sm{display:none}
+  .qtext{font-size:16px}
+  .hero h1{font-size:22px}
+}
+@media (max-width:520px){
+  .actions .btn{padding:10px 12px;font-size:13px}
+  .actions .grp{width:100%}
+  .actions .grp .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.pal{transition:none}}
+.qt{width:auto;margin:10px 0}.qt td{border:1px solid #c9cfdd;padding:4px 12px;vertical-align:top}</style>
+
+<link rel="icon" type="image/png" href="../favicon.png?v=2"></head>
+<body>
+<div id="app">
+  <section id="v-intro" class="view" hidden></section>
+  <section id="v-test" class="view" hidden></section>
+  <section id="v-result" class="view" hidden></section>
+</div>
+<footer class="credit">Created by Dhairya Chandak.</footer>
+<div id="overlay"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+/* Math rendering. SVG output needs no external stylesheet or fonts. */
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+
+<!-- ===================== PAPER DATA (replace this block for a new paper) ===================== -->
+<script id="paper-data">
+const r=String.raw;
+const PAPER={
+  id:'jee-main-fst-04',
+  series:'JEE Main Revision Series',
+  title:'Full Syllabus Test 4',
+  subject:'Mathematics',
+  durationMin:60,
+  plus:4, minus:-1,
+  optLabels:['1','2','3','4'],
+  notation:r`Options are numbered (1), (2), (3) and (4). \([\,\cdot\,]\) denotes the greatest integer function and \(\mathbb Z,\ \mathbb N,\ \mathbb R\) the sets of integers, natural numbers and real numbers.`,
+  sections:[
+    {name:'Section I',label:'Single-Correct MCQ',type:'mcq',from:1,to:20,
+      rule:'Each question has four options (1), (2), (3) and (4), out of which ONLY ONE is correct. +4 for a correct answer, \u22121 for an incorrect answer, 0 if unattempted.'},
+    {name:'Section II',label:'Numerical Value',type:'num',from:21,to:25,
+      rule:'The answer to each question is an integer from 0 to 9999. If the answer is a decimal, round it off to the nearest integer. Enter it using the on-screen keypad or your keyboard. +4 for a correct answer, \u22121 for an incorrect answer, 0 if unattempted.'}
+  ],
+  questions:[
+  {n:1,topic:'Primitive of an algebraic function',
+   q:r`The primitive of \(\dfrac1{(x-4)^{3/2}(3-x)^{1/2}}\) is (where \(C\) is the constant of integration)`,
+   opts:[r`\left(\dfrac{3-x}{x-4}\right)^{1/2}+C`,r`\dfrac34\left(\dfrac{3-x}{x-4}\right)^{1/2}+C`,r`\left(\dfrac{x-4}{3-x}\right)^{1/2}+C`,r`2\sqrt{\dfrac{3-x}{x-4}}+C`],ans:'4',
+   sol:r`<p>Let \(u=\frac{3-x}{x-4}\). Then \(\frac{du}{dx}=\frac{-(x-4)-(3-x)}{(x-4)^2}=\frac1{(x-4)^2}\).</p><p>\(\frac d{dx}\left(2\sqrt u\right)=\frac1{\sqrt u}\cdot\frac1{(x-4)^2}=\frac{(x-4)^{1/2}}{(3-x)^{1/2}(x-4)^2}=\frac1{(x-4)^{3/2}(3-x)^{1/2}}\). So the primitive is \(2\sqrt{\frac{3-x}{x-4}}+C\).</p>`},
+  {n:2,topic:'Determinant of adjoint',
+   q:r`If \(A=\begin{bmatrix}1&-1&1\\0&2&-3\\2&1&0\end{bmatrix}\), \(B=\operatorname{adj}A\) and \(C=5A\), then the value of \(\dfrac{|\operatorname{adj}B|}{|C|}\) is`,
+   opts:[r`25`,r`2`,r`1`,r`5`],ans:'3',
+   sol:r`<p>\(|A|=1(3)+1(6)+1(-4)=5\). \(|B|=|A|^2=25\) and \(|\operatorname{adj}B|=|B|^2=625\). \(|C|=5^3|A|=625\). Ratio \(=1\).</p>`},
+  {n:3,topic:'First-order differential equation',
+   q:r`The solution of \((x+y+1)\dfrac{dy}{dx}=1\) is`,
+   opts:[r`x+y+2=ce^y`,r`x-y+2=ce^y`,r`x+y-2=ce^y`,r`x+y+2=ce^{2y}`],ans:'1',
+   sol:r`<p>\(\frac{dx}{dy}-x=y+1\). I.F. \(=e^{-y}\): \(xe^{-y}=\int(y+1)e^{-y}dy=-(y+2)e^{-y}+c\). So \(x+y+2=ce^y\).</p>`},
+  {n:4,topic:'Rank of a word',
+   q:r`The letters of the word COCHIN are permuted and all the permutations are arranged in alphabetical order as in an English dictionary. The number of words that appear before the word COCHIN is`,
+   opts:[r`96`,r`48`,r`183`,r`267`],ans:'1',
+   sol:r`<p>Letters in order: C, C, H, I, N, O. Words starting with C followed by C, H, I or N: \(4\times4!=96\). Next come words starting with CO, and the first of these is COCHIN. So 96 words come before it.</p>`},
+  {n:5,topic:'Homogeneous system with non-trivial solution',
+   q:r`The system of homogeneous equations \(\lambda x+(\lambda+1)y+(\lambda-1)z=0,\ (\lambda+1)x+\lambda y+(\lambda+2)z=0,\ (\lambda-1)x+(\lambda+2)y+\lambda z=0\) has a non-trivial solution for`,
+   opts:[r`\text{exactly 3 real values of }\lambda`,r`\text{exactly 2 real values of }\lambda`,r`\text{exactly 1 real value of }\lambda`,r`\text{infinitely many real values of }\lambda`],ans:'3',
+   sol:r`<p>Using \(R_1\to R_1+R_3-2R_2\) and expanding, the determinant simplifies to \(-8\lambda-4\). It vanishes only for \(\lambda=-\frac12\): exactly one real value.</p>`},
+  {n:6,topic:'Functional equation with a bracket function',
+   q:r`If \(2f(x)+xf\left(\dfrac1x\right)-2f\left(\left[\left|\sqrt2\sin\pi\left(x+\dfrac14\right)\right|\right]\right)=4\cos^2\left(\dfrac{\pi x}2\right)+x\cos\dfrac\pi x\) for all \(x\in\mathbb R-\{0\}\) (where \([\,\cdot\,]\) denotes the greatest integer function), then which of the following is false?`,
+   opts:[r`f(2)+f\left(\dfrac12\right)=1`,r`f(2)+f(1)=f\left(\dfrac12\right)`,r`f(2)+f(1)=0`,r`f(1)\,f\left(\dfrac12\right)f(2)=1`],ans:'4',
+   sol:r`<p>For \(x=2,1,\frac12\): \(\left|\sqrt2\sin\pi\left(x+\frac14\right)\right|=1\), so the bracket term is \(f(1)\) in each case.</p><ul><li>\(x=1\): \(2f(1)+f(1)-2f(1)=0+\cos\pi\Rightarrow f(1)=-1\).</li><li>\(x=2\): \(2f(2)+2f\left(\frac12\right)+2=4\Rightarrow f(2)+f\left(\frac12\right)=1\).</li><li>\(x=\frac12\): \(2f\left(\frac12\right)+\frac12f(2)+2=2+\frac12\Rightarrow4f\left(\frac12\right)+f(2)=1\).</li></ul><p>Hence \(f\left(\frac12\right)=0\) and \(f(2)=1\). Options (1), (2), (3) hold, but \(f(1)f\left(\frac12\right)f(2)=0\ne1\).</p>`},
+  {n:7,topic:'Foot of the perpendicular to a line',
+   q:r`Let \(P(\alpha,\beta,\gamma)\) be the foot of the perpendicular from the point \(A(3,-1,4)\) on the line \(L:\dfrac{x-2}2=\dfrac{y-3}{-3}=\dfrac{z+1}1\). Then \(\alpha+\beta+\gamma\) equals`,
+   opts:[r`2`,r`4`,r`6`,r`8`],ans:'2',
+   sol:r`<p>\(P=(2+2t,\,3-3t,\,-1+t)\). \(\overrightarrow{AP}\cdot(2,-3,1)=2(2t-1)-3(4-3t)+(t-5)=14t-19=0\).</p><p>\(\alpha+\beta+\gamma=4+(2-3+1)t=4\) (independent of \(t\)).</p>`},
+  {n:8,topic:'Sum of numbers coprime to 24',
+   q:r`The sum of all the elements of the set \(X=\{x\in\{1,2,\ldots,100\}:\operatorname{HCF}(x,24)=1\}\) is`,
+   opts:[r`1440`,r`1536`,r`1537`,r`1633`],ans:'4',
+   sol:r`<p>Numbers coprime to 24 are those coprime to 6, i.e. of the form \(6k\pm1\). \[\sum_{x\le100}x-\sum(\text{multiples of }2)-\sum(\text{multiples of }3)+\sum(\text{multiples of }6)=5050-2550-1683+816=1633.\]</p>`},
+  {n:9,topic:'Perpendicular lengths and the centroid',
+   q:r`<b>Statement I:</b> If the algebraic sum of the lengths of the perpendiculars drawn from the points \(A(4,2)\), \(B(2,4)\) and \(C(0,0)\) to a variable line is zero, then this line passes through \((2,2)\).<br><b>Statement II:</b> If the algebraic sum of the lengths of the perpendiculars drawn from three non-collinear points \(A(x_1,y_1)\), \(B(x_2,y_2)\), \(C(x_3,y_3)\) to a variable line is zero, then this line passes through the centroid of \(\triangle ABC\).`,
+   opts:[r`\text{Both Statement I and Statement II are true}`,r`\text{Both Statement I and Statement II are false}`,r`\text{Statement I is true but Statement II is false}`,r`\text{Statement I is false but Statement II is true}`],ans:'1',
+   sol:r`<p>For the line \(ax+by+c=0\): \(\sum\frac{ax_i+by_i+c}{\sqrt{a^2+b^2}}=0\Rightarrow a\bar x+b\bar y+c=0\), so the line passes through the centroid. Statement II is true. Here the centroid is \(\left(\frac63,\frac63\right)=(2,2)\), so Statement I is also true.</p>`},
+  {n:10,topic:'Area between two parabolas inside a square',
+   q:r`The area enclosed between the curves \(y^2=4x\) and \(x^2=4y\) inside the square formed by the lines \(x=1,\ y=1,\ x=4,\ y=4\) is`,
+   opts:[r`\dfrac83`,r`\dfrac{16}3`,r`\dfrac{13}3`,r`\dfrac{11}3`],ans:'4',
+   sol:r`<p>Inside the square, the region lies between \(y=\frac{x^2}4\) (or \(y=1\)) below and \(y=2\sqrt x\) (or \(y=4\)) above: \[\int_1^2\left(2\sqrt x-1\right)dx+\int_2^4\left(2\sqrt x-\frac{x^2}4\right)dx=\frac{11}3.\]</p><p>\(=\frac43(8-1)-1-\frac{64-8}{12}=\frac{28}3-1-\frac{14}3=\frac{11}3\).</p>`},
+  {n:11,topic:'Triangle area and dot product of vectors',
+   q:r`For a triangle \(ABC\), let \(\overrightarrow{AB}=-2\hat i+\hat j+3\hat k\), \(\overrightarrow{CB}=\alpha\hat i+\beta\hat j+\gamma\hat k\) and \(\overrightarrow{CA}=4\hat i+3\hat j+\delta\hat k\). If \(\delta\gt0\) and the area of \(\triangle ABC\) is \(5\sqrt6\), then \(\overrightarrow{CB}\cdot\overrightarrow{CA}\) is equal to`,
+   opts:[r`60`,r`120`,r`108`,r`54`],ans:'1',
+   sol:r`<p>\(\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CA}=0\) with \(\overrightarrow{BC}=(-\alpha,-\beta,-\gamma)\): \(\alpha=2,\ \beta=4,\ \gamma=3+\delta\).</p><p>\(\overrightarrow{AB}\times\overrightarrow{CA}=(\delta-9,\,2\delta+12,\,-10)\), and its magnitude is \(2\cdot5\sqrt6=10\sqrt6\): \((\delta-9)^2+(2\delta+12)^2+100=600\Rightarrow\delta^2+6\delta-55=0\Rightarrow\delta=5,\ \gamma=8\).</p><p>\(\overrightarrow{CB}\cdot\overrightarrow{CA}=8+12+40=60\).</p>`},
+  {n:12,topic:'Properties of a relation on integers',
+   q:r`If \(\mathbb Z\) is the set of integers, then the relation \(R=\{(a,b):1+ab\gt0\}\) on \(\mathbb Z\) is`,
+   opts:[r`\text{reflexive and transitive but not symmetric}`,r`\text{symmetric and transitive but not reflexive}`,r`\text{reflexive and symmetric but not transitive}`,r`\text{an equivalence relation}`],ans:'3',
+   sol:r`<p>\(1+a^2\gt0\): reflexive. \(1+ab=1+ba\): symmetric. \((-1,0)\in R\) and \((0,1)\in R\) but \(1+(-1)(1)=0\), so \((-1,1)\notin R\): not transitive.</p>`},
+  {n:13,topic:'Product of 4cos\u00b2\u03b8 \u2212 1 terms',
+   q:r`The value of \(36\left(4\cos^29^\circ-1\right)\left(4\cos^227^\circ-1\right)\left(4\cos^281^\circ-1\right)\left(4\cos^2243^\circ-1\right)\) is`,
+   opts:[r`36`,r`27`,r`18`,r`54`],ans:'1',
+   sol:r`<p>\(4\cos^2\theta-1=\frac{\sin3\theta}{\sin\theta}\). The product telescopes to \(\frac{\sin729^\circ}{\sin9^\circ}=\frac{\sin9^\circ}{\sin9^\circ}=1\). Value \(=36\).</p>`},
+  {n:14,topic:'Recurrence for powers of roots',
+   q:r`Let \(\alpha,\beta\) (\(\alpha\gt\beta\)) be the roots of the quadratic equation \(x^2-x-7=0\). If \(P_n=\alpha^n-\beta^n\), \(n\in\mathbb N\), then \(\dfrac{P_{20}P_{21}-P_{19}P_{21}-P_{20}^2+P_{19}P_{20}}{P_{18}P_{19}}\) is equal to`,
+   opts:[r`16`,r`25`,r`14`,r`49`],ans:'4',
+   sol:r`<p>\(\alpha^2=\alpha+7\Rightarrow P_{n+1}=P_n+7P_{n-1}\). Numerator \(=(P_{20}-P_{19})(P_{21}-P_{20})=7P_{18}\cdot7P_{19}\). So the value is 49.</p>`},
+  {n:15,topic:'Corrected variance',
+   q:r`For a statistical data \(x_1,x_2,\ldots,x_{10}\) of 10 values, a student obtained the mean as 5.5 and \(\displaystyle\sum_{i=1}^{10}x_i^2=371\). He later found that he had noted two values in the data incorrectly as 4 and 5, instead of the correct values 6 and 8 respectively. The variance of the corrected data is`,
+   opts:[r`9`,r`5`,r`7`,r`4`],ans:'3',
+   sol:r`<p>Corrected \(\sum x=55-9+14=60\), mean 6. Corrected \(\sum x^2=371-16-25+36+64=430\). Variance \(=43-36=7\).</p>`},
+  {n:16,topic:'Line and ellipse: circle on chord',
+   q:r`The line \(y=x+1\) meets the ellipse \(\dfrac{x^2}4+\dfrac{y^2}2=1\) at two points \(P\) and \(Q\). If \(r\) is the radius of the circle with \(PQ\) as diameter, then \((3r)^2=\)`,
+   opts:[r`20`,r`12`,r`11`,r`8`],ans:'1',
+   sol:r`<p>\(x^2+2(x+1)^2=4\Rightarrow3x^2+4x-2=0\). \((x_1-x_2)^2=\frac{16}9+\frac83=\frac{40}9\).</p><p>\(PQ^2=2\cdot\frac{40}9=\frac{80}9\), \(r^2=\frac{20}9\), \((3r)^2=20\).</p>`},
+  {n:17,topic:'Continuity of a piecewise function',
+   q:r`The function \[f(x)=\begin{cases}\left(\dfrac43\right)^{\frac{\tan4x}{\tan3x}},&0\lt x\lt\frac\pi2\\[2mm]b+2,&x=\frac\pi2\\[2mm](1+|\cos x|)^{\frac ab|\tan x|},&\frac\pi2\lt x\lt\pi\end{cases}\] is continuous at \(x=\dfrac\pi2\). Then the sum \((a+b)\) is`,
+   opts:[r`-1`,r`1`,r`2`,r`-2`],ans:'1',
+   sol:r`<p>LHL: \(\frac{\tan4x}{\tan3x}\to\frac0\infty=0\), so LHL \(=\left(\frac43\right)^0=1\Rightarrow b+2=1,\ b=-1\).</p><p>RHL: \(1^\infty\) form, \(=e^{\frac ab\lim|\cos x||\tan x|}=e^{a/b}=1\Rightarrow a=0\). \(a+b=-1\).</p>`},
+  {n:18,topic:'Trailing zeros of a factorial',
+   q:r`The number of zeros at the end of \(100!\) is`,
+   opts:[r`22`,r`23`,r`24`,r`25`],ans:'3',
+   sol:r`<p>\(\left[\frac{100}5\right]+\left[\frac{100}{25}\right]=20+4=24\).</p>`},
+  {n:19,topic:'A.P.: sum of terms',
+   q:r`Let \(T_n\) be the \(n\)th term of an A.P. If \(T_6+T_{10}+T_{19}+T_{12}+T_{13}+T_{15}=600\), then the sum of the first 24 terms of the A.P. is`,
+   opts:[r`1200`,r`1800`,r`2400`,r`3600`],ans:'3',
+   sol:r`<p>\(6+19=10+15=12+13=25\), so each pair equals \(T_1+T_{24}\). Hence \(3(T_1+T_{24})=600\) and \(S_{24}=12(T_1+T_{24})=2400\).</p>`},
+  {n:20,topic:'Limit with a differentiable function',
+   q:r`If \(f\) is a differentiable function defined over \(\mathbb R\) with \(f(5)=7\) and \(f'(5)=7\), then \(\displaystyle\lim_{x\to5}\frac{xf(5)-5f(x)}{x-5}\) is`,
+   opts:[r`35`,r`-35`,r`28`,r`-28`],ans:'4',
+   sol:r`<p>By L\u2019H\u00f4pital: limit \(=f(5)-5f'(5)=7-35=-28\).</p>`},
+  {n:21,topic:'Numerical: ellipse with a right angle at the minor axis end',
+   q:r`An ellipse has \(OB\) as semi-minor axis, \(F\) and \(F'\) are its foci and the angle \(FBF'\) is a right angle. If the eccentricity of the ellipse is \(\dfrac\alpha{\sqrt\beta}\) (where \(\alpha,\beta\) are co-prime), then the value of \(\left|\alpha+\beta^2\right|\) is ____.`,
+   ans:5,
+   sol:r`<p>\(\angle FBF'=90^\circ\Rightarrow OB=OF\), i.e. \(b=ae\Rightarrow1-e^2=e^2\), \(e=\frac1{\sqrt2}\). \(\alpha=1,\ \beta=2\), so \(|\alpha+\beta^2|=5\).</p>`},
+  {n:22,topic:'Numerical: definite integral and tan',
+   q:r`If \(\alpha=\displaystyle\int_{1/2}^2\frac{\tan^{-1}x}{2x^2-3x+2}dx\), then the value of \(\sqrt7\tan\left(\dfrac{2\alpha\sqrt7}\pi\right)\) is (here \(\tan^{-1}x\) takes values in \(\left(-\frac\pi2,\frac\pi2\right)\)) ____.`,
+   ans:21,
+   sol:r`<p>Substituting \(x\to\frac1x\) leaves \(\frac{dx}{2x^2-3x+2}\) unchanged and turns \(\tan^{-1}x\) into \(\frac\pi2-\tan^{-1}x\). Adding: \[2\alpha=\frac\pi2\int_{1/2}^2\frac{dx}{2x^2-3x+2}=\frac\pi2\cdot\frac2{\sqrt7}\left[\tan^{-1}\frac{4x-3}{\sqrt7}\right]_{1/2}^2=\frac\pi{\sqrt7}\left(\tan^{-1}\frac5{\sqrt7}+\tan^{-1}\frac1{\sqrt7}\right)=\frac\pi{\sqrt7}\tan^{-1}\left(3\sqrt7\right).\]</p><p>So \(\frac{2\alpha\sqrt7}\pi=\tan^{-1}\left(3\sqrt7\right)\) and \(\sqrt7\tan\left(\frac{2\alpha\sqrt7}\pi\right)=\sqrt7\cdot3\sqrt7=21\).</p>`},
+  {n:23,topic:'Numerical: Bayes\u2019 theorem with coins',
+   q:r`A bag contains 8 unbiased coins and 2 biased coins for which the probability of tail is \(\dfrac13\). One coin is drawn from the bag and tossed, and it shows head. If the probability that the drawn coin is biased is \(P\), then \(100P\) is equal to ____.`,
+   ans:25,
+   sol:r`<p>\(P(H)=\frac8{10}\cdot\frac12+\frac2{10}\cdot\frac23=\frac25+\frac2{15}=\frac8{15}\). \(P=\frac{2/15}{8/15}=\frac14\), so \(100P=25\).</p>`},
+  {n:24,topic:'Numerical: prime factors of the independent term',
+   q:r`If \(N\) is the numerical value of the term independent of \(x\) in the expansion of \(\left(2x^2-\dfrac3x\right)^{15}\), then the number of prime factors of \(N\) is ____.`,
+   ans:5,
+   sol:r`<p>\(T_{r+1}={}^{15}C_r\,2^{15-r}(-3)^rx^{30-3r}\); independent term at \(r=10\): \(N={}^{15}C_{10}\cdot2^5\cdot3^{10}=3003\cdot2^5\cdot3^{10}\). \(3003=3\cdot7\cdot11\cdot13\), so the prime factors of \(N\) are 2, 3, 7, 11, 13: 5.</p>`},
+  {n:25,topic:'Numerical: number of real solutions',
+   q:r`The number of real solutions of the equation \(\sqrt{1+\cos2x}=\sqrt2\sin^{-1}(\sin x)\) in \(-\pi\le x\le\pi\) is ____.`,
+   ans:2,
+   sol:r`<p>The equation is \(|\cos x|=\sin^{-1}(\sin x)\). The right side is \(x\) on \(\left[-\frac\pi2,\frac\pi2\right]\) and \(\pi-x\) on \(\left[\frac\pi2,\pi\right]\) (negative values elsewhere), so solutions need it \(\ge0\).</p><p>On \(\left[0,\frac\pi2\right]\): \(\cos x=x\) has one root (\(x\approx0.739\)). On \(\left[\frac\pi2,\pi\right]\): \(-\cos x=\pi-x\) has one root (\(x\approx2.40\)). Total: 2.</p>`}
+  ]
+};
+
+</script>
+
+<!-- ===================== TEST ENGINE (same for every paper) ===================== -->
+<script>
+(function(){
+'use strict';
+const Q=PAPER.questions, N=Q.length, TOTAL=N*PAPER.plus, DUR=PAPER.durationMin*60*1000;
+const KEY='mocktest:'+PAPER.id;
+const $=s=>document.querySelector(s);
+const vIntro=$('#v-intro'), vTest=$('#v-test'), vRes=$('#v-result');
+const secOf=q=>PAPER.sections.findIndex(s=>q.n>=s.from&&q.n<=s.to);
+const LET=PAPER.optLabels||['A','B','C','D'];
+let S={started:false,startAt:0,deadline:0,cur:0,answers:{},marked:{},visited:{},submitted:false,submitAt:0,auto:false};
+let tick=null, warned={};
+
+/* ---------- storage (best-effort) ---------- */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&typeof o==='object')S=Object.assign(S,o);}}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+/* ---------- helpers ---------- */
+let mjQueue=[];
+function typeset(el){
+  if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{});}
+  else{mjQueue.push(el);}
+}
+const mjWait=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(mjWait);MathJax.startup.promise.then(()=>{mjQueue.forEach(e=>typeset(e));mjQueue=[];});}},120);
+function show(v){[vIntro,vTest,vRes].forEach(x=>x.hidden=true);v.hidden=false;}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600);}
+function fmt(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+  const p=n=>String(n).padStart(2,'0');return h?`${h}:${p(m)}:${p(sec)}`:`${p(m)}:${p(sec)}`;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const hasAns=n=>S.answers[n]!==undefined&&S.answers[n]!=='';
+function status(q){
+  if(!S.visited[q.n])return 'nv';
+  const a=hasAns(q.n),m=!!S.marked[q.n];
+  if(m&&a)return 'am'; if(m)return 'mk'; if(a)return 'an'; return 'na';
+}
+const STATUS_NAME={nv:'Not visited',na:'Not answered',an:'Answered',mk:'Marked for review',am:'Answered and marked for review'};
+function counts(){const c={nv:0,na:0,an:0,mk:0,am:0};Q.forEach(q=>c[status(q)]++);return c;}
+function evalQ(q){
+  if(!hasAns(q.n))return {st:'un',m:0};
+  const a=S.answers[q.n];
+  const ok=q.opts?a===q.ans:Number(a)===q.ans;
+  return ok?{st:'ok',m:PAPER.plus}:{st:'bad',m:PAPER.minus};
+}
+
+/* ---------- intro ---------- */
+function renderIntro(){
+  const secs=PAPER.sections.map(s=>`<li><b>${esc(s.name)} (${esc(s.label)}), Q.${s.from} to Q.${s.to}:</b> ${esc(s.rule)}</li>`).join('');
+  const resumed=S.started&&!S.submitted;
+  vIntro.innerHTML=`<div class="scroll"><div class="page">
+  <div class="card hero"><a class="back" href="../index.html#maths">&larr; All papers</a>
+    <div class="eyebrow">${esc(PAPER.series)} &middot; ${esc(PAPER.subject)}</div>
+    <h1>${esc(PAPER.title)}: Online Mock Test</h1>
+    <div class="meta">
+      <div>Questions<b>${N}</b></div><div>Total marks<b>${TOTAL}</b></div>
+      <div>Duration<b>${PAPER.durationMin} minutes</b></div>
+      <div>Marking<b>+${PAPER.plus} / ${PAPER.minus<0?'\u2212'+Math.abs(PAPER.minus):PAPER.minus}</b></div>
+    </div>
+  </div>
+  <div class="card sec"><h2>General instructions</h2><ol>
+    <li>The countdown timer is shown at the top right. It counts down from ${PAPER.durationMin}:00. When it reaches zero, the test <b>submits automatically</b> and your responses are evaluated.</li>
+    <li>The Question Palette on the right shows the status of each question using the symbols below. Click any number to jump straight to that question.</li>
+    <li>To answer a multiple-choice question, click the circle next to your chosen option. To change your answer, click another option. To deselect, press <b>Clear Response</b>.</li>
+    <li>To answer a numerical question, type the integer with your keyboard or use the on-screen keypad.</li>
+    <li>Click <b>Save &amp; Next</b> to save your answer and move to the next question. This button is enabled only after you give an answer.</li>
+    <li>Click <b>Mark for Review &amp; Next</b> to flag a question for later and move on. If you had already given an answer, it is still counted.</li>
+    <li>Use <b>Previous</b> and <b>Next</b> to move without changing the status of a question. An answer you have selected is never lost when you move around.</li>
+    <li>You can revisit and change any answer until you press <b>Submit</b> or the time runs out.</li>
+    <li>Do not refresh or close the page. If you do, the test resumes from where you left off with the correct time remaining.</li>
+    <li>After submission you will see your score, a question-wise analysis, and a full solution for every question.</li></ol></div>
+  <div class="card sec"><h2>Question palette symbols</h2><ul class="legend-list">
+    <li><span class="pal-btn sym s-nv">1</span> You have not visited the question yet.</li>
+    <li><span class="pal-btn sym s-na">3</span> You have visited the question but not answered it.</li>
+    <li><span class="pal-btn sym s-an">5</span> You have answered the question.</li>
+    <li><span class="pal-btn sym s-mk">7</span> You have not answered the question but marked it for review.</li>
+    <li><span class="pal-btn sym s-am">9</span> You have answered the question and marked it for review. It will be evaluated.</li></ul></div>
+  <div class="card sec"><h2>Marking scheme and sections</h2><ul>${secs}</ul>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:14px"><b>Notation.</b> <span id="notation">${PAPER.notation}</span></p></div>
+  <div class="card start-row">
+    ${resumed?`<div class="notice">You have a test in progress. Press the button below to continue. Your timer has kept running.</div>`:`
+    <label class="agree"><input type="checkbox" id="agree"><span>I have read and understood the instructions. I am ready to begin the test.</span></label>`}
+    <div><button class="btn primary" id="startBtn" ${resumed?'':'disabled'}>${resumed?'Resume Test':'Start Test'}</button></div>
+  </div></div></div>`;
+  show(vIntro);
+  typeset($('#notation'));
+  const ag=$('#agree'),sb=$('#startBtn');
+  if(ag)ag.addEventListener('change',()=>sb.disabled=!ag.checked);
+  sb.addEventListener('click',()=>{
+    if(!S.started){S.started=true;S.startAt=Date.now();S.deadline=S.startAt+DUR;S.cur=0;S.answers={};S.marked={};S.visited={};save();}
+    startTest();
+  });
+}
+
+/* ---------- test ---------- */
+function buildTestShell(){
+  vTest.innerHTML=`
+  <div class="topbar">
+    <div class="ttl"><b>${esc(PAPER.series)} &middot; ${esc(PAPER.title)}</b><span>${esc(PAPER.subject)}</span></div>
+    <div class="timer-box" id="tbox"><span>Time left</span><span class="timer" id="timer" role="timer" aria-live="off">--:--</span></div>
+    <button class="palbtn" id="palbtn" aria-controls="pal">Palette</button>
+  </div>
+  <div class="testgrid">
+    <div class="qpane">
+      <div class="sectabs" id="sectabs"></div>
+      <div class="card qcard">
+        <div class="qhead" id="qhead"></div>
+        <div class="qbody" id="qbody"></div>
+      </div>
+      <div class="savehint" id="savehint"></div>
+      <div class="actions">
+        <div class="grp">
+          <button class="btn review" id="bReview">Mark for Review &amp; Next</button>
+          <button class="btn" id="bClear">Clear Response</button>
+        </div>
+        <div class="grp">
+          <button class="btn" id="bPrev">&larr; Previous</button>
+          <button class="btn" id="bNext">Next &rarr;</button>
+          <button class="btn primary" id="bSave">Save &amp; Next</button>
+        </div>
+      </div>
+    </div>
+    <aside class="card pal" id="pal" aria-label="Question palette">
+      <h3>Question Palette</h3>
+      <div class="pal-scroll">
+        <div class="legend" id="legend"></div>
+        <div id="pgroups"></div>
+      </div>
+      <div class="pal-foot"><button class="btn danger" id="bSubmit">Submit Test</button></div>
+    </aside>
+  </div>
+  <div class="backdrop" id="backdrop"></div>`;
+  $('#bSave').addEventListener('click',onSave);
+  $('#bReview').addEventListener('click',onReview);
+  $('#bClear').addEventListener('click',onClear);
+  $('#bPrev').addEventListener('click',()=>go(S.cur-1));
+  $('#bNext').addEventListener('click',()=>{if(S.cur>=N-1)toast('This is the last question.');else go(S.cur+1);});
+  $('#bSubmit').addEventListener('click',()=>{closePal();confirmSubmit();});
+  $('#palbtn').addEventListener('click',()=>{$('#pal').classList.add('open');$('#backdrop').classList.add('show');});
+  $('#backdrop').addEventListener('click',closePal);
+  $('#legend').innerHTML=['an','na','nv','mk','am'].map(k=>`<div><span class="pal-btn sym s-${k}" data-c="${k}">0</span>${STATUS_NAME[k]}</div>`).join('');
+}
+function closePal(){const p=$('#pal'),b=$('#backdrop');if(p)p.classList.remove('open');if(b)b.classList.remove('show');}
+
+function startTest(){
+  if(!vTest.firstChild)buildTestShell();
+  show(vTest);
+  if(S.cur<0||S.cur>=N)S.cur=0;
+  renderQ();
+  clearInterval(tick);
+  tickFn();tick=setInterval(tickFn,500);
+}
+function tickFn(){
+  const left=S.deadline-Date.now();
+  const t=$('#timer');if(t)t.textContent=fmt(left);
+  const box=$('#tbox');
+  if(box){box.classList.toggle('low',left<=10*60e3&&left>5*60e3);box.classList.toggle('crit',left<=5*60e3);}
+  if(left<=10*60e3&&left>5*60e3&&!warned[10]){warned[10]=1;toast('10 minutes remaining.');}
+  if(left<=5*60e3&&left>60e3&&!warned[5]){warned[5]=1;toast('5 minutes remaining.');}
+  if(left<=60e3&&left>0&&!warned[1]){warned[1]=1;toast('Only 1 minute remaining.');}
+  if(left<=0){clearInterval(tick);doSubmit(true);}
+}
+
+function renderQ(){
+  const q=Q[S.cur], si=secOf(q), sec=PAPER.sections[si];
+  S.visited[q.n]=true; save();
+  $('#sectabs').innerHTML=PAPER.sections.map((s,i)=>`<button class="sectab ${i===si?'on':''}" data-s="${i}">${esc(s.name)}: ${esc(s.label)}</button>`).join('');
+  $('#sectabs').querySelectorAll('.sectab').forEach(b=>b.addEventListener('click',()=>go(PAPER.sections[+b.dataset.s].from-1)));
+  $('#qhead').innerHTML=`<span class="qn">Question ${q.n} of ${N}</span><span class="sp"></span><span class="chip plus">+${PAPER.plus}</span><span class="chip minus">\u2212${Math.abs(PAPER.minus)}</span>`;
+  let body=`<p class="qhint">${q.opts?'Select one option.':'Enter your answer as a non-negative integer.'}</p><div class="qtext">${q.q}</div>`;
+  if(q.opts){
+    body+=`<div class="opts" role="radiogroup" aria-label="Options">`+q.opts.map((o,i)=>{
+      const L=LET[i];
+      return `<label class="opt"><input type="radio" name="opt" value="${L}" ${S.answers[q.n]===L?'checked':''}><span class="ol">${L}</span><span class="ot">\\(${o}\\)</span></label>`;}).join('')+`</div>`;
+  }else{
+    const v=hasAns(q.n)?S.answers[q.n]:'';
+    body+=`<div class="numwrap"><label for="numin">Your answer</label>
+      <input class="numin" id="numin" type="text" inputmode="none" autocomplete="off" maxlength="6" value="${esc(v)}" placeholder="Type or use keypad">
+      <div class="keys">${[7,8,9,4,5,6,1,2,3].map(d=>`<button class="key" data-k="${d}">${d}</button>`).join('')}
+        <button class="key" data-k="0">0</button><button class="key w2" data-k="bs">Backspace</button>
+        <button class="key w2" data-k="clr" style="grid-column:span 3">Clear</button></div></div>`;
+  }
+  const qb=$('#qbody');qb.innerHTML=body;qb.scrollTop=0;
+  if(q.opts){
+    qb.querySelectorAll('input[name=opt]').forEach(i=>i.addEventListener('change',()=>{S.answers[q.n]=i.value;save();refresh();}));
+  }else{
+    const inp=$('#numin');
+    const setV=v=>{v=v.replace(/\D/g,'').slice(0,6);inp.value=v;if(v==='')delete S.answers[q.n];else S.answers[q.n]=v;save();refresh();};
+    inp.addEventListener('keydown',e=>{
+      if(e.key.length===1&&!/\d/.test(e.key)&&!e.ctrlKey&&!e.metaKey)e.preventDefault();
+      if(e.key==='Enter'){e.preventDefault();if(!$('#bSave').disabled)onSave();}
+    });
+    inp.addEventListener('input',()=>setV(inp.value));
+    qb.querySelectorAll('.key').forEach(k=>k.addEventListener('click',()=>{
+      const c=k.dataset.k;
+      if(c==='bs')setV(inp.value.slice(0,-1));else if(c==='clr')setV('');else setV(inp.value+c);
+    }));
+  }
+  typeset(qb);
+  refresh();
+}
+function refresh(){
+  const q=Q[S.cur];
+  const ans=hasAns(q.n);
+  $('#bSave').disabled=!ans;
+  $('#bPrev').disabled=S.cur===0;
+  $('#bClear').disabled=!ans;
+  $('#savehint').textContent=ans?(S.marked[q.n]?'Answer selected. This question is also marked for review.':'Answer selected. Press Save & Next to save and continue.'):'No answer selected. Press Mark for Review & Next or Next to skip this question.';
+  const c=counts();
+  document.querySelectorAll('#legend .sym').forEach(el=>el.textContent=c[el.dataset.c]);
+  $('#pgroups').innerHTML=PAPER.sections.map(s=>{
+    const btns=Q.filter(x=>x.n>=s.from&&x.n<=s.to).map(x=>{
+      const st=status(x);
+      return `<button class="pal-btn s-${st} ${x===q?'cur':''}" data-i="${x.n-1}" aria-label="Question ${x.n}, ${STATUS_NAME[st]}"${x===q?' aria-current="true"':''}>${x.n}</button>`;}).join('');
+    return `<div class="pgroup"><h4>${esc(s.name)}: ${esc(s.label)}</h4><div class="pgrid">${btns}</div></div>`;}).join('');
+  $('#pgroups').querySelectorAll('.pal-btn').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.i);closePal();}));
+}
+function go(i){
+  if(i<0||i>=N)return;
+  S.cur=i;renderQ();
+}
+function onSave(){
+  const q=Q[S.cur];
+  if(!hasAns(q.n))return;
+  delete S.marked[q.n];save();
+  if(S.cur<N-1)go(S.cur+1);else{refresh();toast('Answer saved. This was the last question.');}
+}
+function onReview(){
+  const q=Q[S.cur];
+  S.marked[q.n]=true;save();
+  if(S.cur<N-1)go(S.cur+1);else{refresh();toast('Marked for review. This was the last question.');}
+}
+function onClear(){
+  const q=Q[S.cur];
+  delete S.answers[q.n];save();
+  renderQ();
+}
+
+/* ---------- submit ---------- */
+function confirmSubmit(){
+  const c=counts();
+  const answered=c.an+c.am, notAns=c.na+c.mk+c.nv;
+  const ov=$('#overlay');
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card box">
+    <h2 id="mt">Submit the test?</h2>
+    <p>You still have <b>${fmt(S.deadline-Date.now())}</b> left. You cannot change answers after submitting.</p>
+    <table class="sumtab">
+      <tr><td>Total questions</td><td>${N}</td></tr>
+      <tr><td>Answered</td><td>${answered}</td></tr>
+      <tr><td>Not answered</td><td>${notAns}</td></tr>
+      <tr><td>Marked for review (will be evaluated if answered)</td><td>${c.mk+c.am}</td></tr>
+      <tr><td>Not visited</td><td>${c.nv}</td></tr>
+    </table>
+    <div class="row"><button class="btn" id="mNo">Go back to test</button><button class="btn danger" id="mYes">Yes, submit</button></div>
+  </div></div>`;
+  $('#mNo').addEventListener('click',()=>ov.innerHTML='');
+  $('#mYes').addEventListener('click',()=>{ov.innerHTML='';doSubmit(false);});
+  $('#mNo').focus();
+}
+function doSubmit(auto){
+  if(S.submitted&&!auto)return;
+  clearInterval(tick);
+  $('#overlay').innerHTML='';
+  S.submitted=true;S.auto=!!auto;S.submitAt=Math.min(Date.now(),S.deadline);save();
+  renderResult();
+}
+
+/* ---------- results ---------- */
+let filter='all';
+function renderResult(){
+  const ev=Q.map(q=>({q,e:evalQ(q)}));
+  const ok=ev.filter(x=>x.e.st==='ok').length, bad=ev.filter(x=>x.e.st==='bad').length, un=N-ok-bad;
+  const score=ok*PAPER.plus+bad*PAPER.minus;S.score=score;save();
+  const attempted=ok+bad, acc=attempted?Math.round(ok/attempted*100):0;
+  const tm=Math.max(0,S.submitAt-S.startAt);
+  const secRows=PAPER.sections.map((s,i)=>{
+    const part=ev.filter(x=>secOf(x.q)===i);
+    const a=part.filter(x=>x.e.st==='ok').length,b=part.filter(x=>x.e.st==='bad').length;
+    return `<tr><td><b>${esc(s.name)}</b> <span class="topic">${esc(s.label)}</span></td><td>${part.length}</td><td>${a}</td><td>${b}</td><td>${part.length-a-b}</td><td><b>${a*PAPER.plus+b*PAPER.minus}</b> / ${part.length*PAPER.plus}</td></tr>`;}).join('');
+  vRes.innerHTML=`<div class="scroll"><div class="page">
+    <div class="topbar"><div class="ttl"><b>Test Analysis</b><span>${esc(PAPER.series)} &middot; ${esc(PAPER.title)}</span></div></div>
+    ${S.auto?`<div class="notice">Time is up. Your test was submitted automatically.</div>`:''}
+    <div class="card score">
+      <div class="bigscore"><small>Your score</small><div class="v">${score}<span> / ${TOTAL}</span></div></div>
+      <div class="stats">
+        <div class="stat ok"><b>${ok}</b><span>Correct (+${PAPER.plus} each)</span></div>
+        <div class="stat bad"><b>${bad}</b><span>Wrong (${PAPER.minus} each)</span></div>
+        <div class="stat un"><b>${un}</b><span>Unattempted</span></div>
+        <div class="stat"><b>${acc}%</b><span>Accuracy</span></div>
+        <div class="stat"><b>${fmt(tm)}</b><span>Time taken</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="tablewrap"><table>
+      <thead><tr><th>Section</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Unattempted</th><th>Marks</th></tr></thead><tbody>${secRows}</tbody></table></div></div>
+    <div class="card">
+      <div class="filters" id="filters">
+        <button class="f" data-f="all">All (${N})</button><button class="f" data-f="ok">Correct (${ok})</button>
+        <button class="f" data-f="bad">Wrong (${bad})</button><button class="f" data-f="un">Unattempted (${un})</button>
+        <span class="hint">Click any question to open its solution.</span>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Q</th><th class="hide-sm">Topic</th><th>Your answer</th><th>Correct answer</th><th>Marks</th><th></th></tr></thead>
+        <tbody id="qrows"></tbody></table></div>
+    </div>
+    <div class="resbar"><button class="btn primary" id="retake">Retake test</button><a class="btn" href="../index.html#maths" style="text-decoration:none;display:inline-block">All papers</a></div>
+  </div></div>`;
+  show(vRes);
+  $('#filters').querySelectorAll('.f').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;drawRows(ev);}));
+  $('#retake').addEventListener('click',()=>{
+    S={started:false,startAt:0,deadline:0,cur:0,answers:{},marked:{},visited:{},submitted:false,submitAt:0,auto:false};
+    warned={};wipe();filter='all';vTest.innerHTML='';renderIntro();
+  });
+  drawRows(ev);
+  vRes.querySelector('.scroll').scrollTop=0;
+}
+function ansLabel(q,v){return v===undefined||v===''?'\u2014':(q.opts?v:v);}
+function drawRows(ev){
+  $('#filters').querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
+  const rows=ev.filter(x=>filter==='all'||x.e.st===filter);
+  const tb=$('#qrows');
+  tb.innerHTML=rows.length?rows.map(({q,e})=>{
+    const y=S.answers[q.n];
+    const mcls=e.m>0?'mk-pos':e.m<0?'mk-neg':'mk-zero';
+    return `<tr class="qrow" tabindex="0" role="button" aria-expanded="false" data-n="${q.n}">
+      <td><b>${q.n}</b></td><td class="hide-sm topic">${esc(q.topic)}</td>
+      <td><span class="ans ${e.st}">${esc(ansLabel(q,y))}</span></td>
+      <td><span class="ans key">${q.ans}</span></td>
+      <td class="${mcls}">${e.m>0?'+':e.m<0?'\u2212':''}${Math.abs(e.m)}</td>
+      <td class="open-ind">Solution &#9662;</td></tr>`;}).join(''):`<tr><td colspan="6" class="topic" style="padding:18px">No questions in this category.</td></tr>`;
+  tb.querySelectorAll('.qrow').forEach(tr=>{
+    const tog=()=>toggleSol(tr);
+    tr.addEventListener('click',tog);
+    tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+  });
+}
+function toggleSol(tr){
+  const nxt=tr.nextElementSibling;
+  if(nxt&&nxt.classList.contains('solrow')){nxt.remove();tr.setAttribute('aria-expanded','false');tr.querySelector('.open-ind').innerHTML='Solution &#9662;';return;}
+  const q=Q[+tr.dataset.n-1], y=S.answers[q.n], e=evalQ(q);
+  let opts='';
+  if(q.opts){
+    opts=`<div class="mini-opts">`+q.opts.map((o,i)=>{
+      const L=LET[i];const c=L===q.ans,w=L===y&&!c;
+      return `<div class="${c?'c':w?'w':''}"><b>${L}</b><span>\\(${o}\\)</span>${c?'<span class="tag" style="color:var(--ok)">Correct</span>':w?'<span class="tag" style="color:var(--bad)">Your answer</span>':''}</div>`;}).join('')+`</div>`;
+  }
+  const verdict=e.st==='ok'?'You answered correctly.':e.st==='bad'?`You answered ${q.opts?'('+y+')':y}. The correct answer is ${q.opts?'('+q.ans+')':q.ans}.`:'You did not attempt this question.';
+  const tr2=document.createElement('tr');tr2.className='solrow';
+  tr2.innerHTML=`<td colspan="6"><div class="solbox sol">
+    <h5>Question ${q.n}</h5><div class="qtext">${q.q}</div>${opts}
+    <h5>Solution</h5>${q.sol}
+    <span class="finalans">Correct answer: ${q.opts?'('+q.ans+')':q.ans}</span>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:13px">${verdict}</p></div></td>`;
+  tr.after(tr2);
+  tr.setAttribute('aria-expanded','true');tr.querySelector('.open-ind').innerHTML='Hide &#9652;';
+  typeset(tr2);
+}
+
+/* ---------- boot ---------- */
+window.addEventListener('beforeunload',e=>{if(S.started&&!S.submitted&&!vTest.hidden){e.preventDefault();e.returnValue='';}});
+load();
+if(S.started&&S.submitted){renderResult();}
+else if(S.started&&!S.submitted){
+  if(Date.now()>=S.deadline){S.submitted=true;S.auto=true;S.submitAt=S.deadline;save();renderResult();}
+  else{renderIntro();}
+}else{renderIntro();}
+})();
+</script>
+</body>
+</html>

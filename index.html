@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEE Mock Tests</title>
+
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--fg:#17212e;--muted:#5b6878;--line:#d5dce6;--brand:#1b4f8f;--brand-fg:#fff;--brand-soft:#e4edf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--panel:#18212d;--fg:#e6ebf2;--muted:#9aa7b8;--line:#2c394a;--brand:#5b9ae6;--brand-fg:#0b1523;--brand-soft:#1d2f47;color-scheme:dark}}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:920px;margin:0 auto;padding-block:28px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.crumb{display:inline-block;margin-bottom:14px;color:var(--brand);text-decoration:none;font-weight:600}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit;min-width:0}
+.card:hover{border-color:var(--brand)}
+.card h3{margin:0 0 4px;font-size:1.02rem}
+.meta{color:var(--muted);font-size:.85rem}
+.folder{background:var(--brand-soft);border-color:var(--brand)}
+.folder h3:before{content:"\1F4C1  "}
+.badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--brand-soft);color:var(--brand)}
+.badge.done{background:#e1f3e6;color:#1f8a3d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.done{background:#183626;color:#4cc26d}}
+.empty{color:var(--muted);padding:20px 0}
+footer{color:var(--muted);text-align:center;padding:24px 0;font-size:.85rem}
+</style><link rel="icon" type="image/png" href="favicon.png?v=2"></head><body><main>
+<a class="crumb" id="crumb" href="#" hidden>&larr; Back</a>
+<h1 id="h"></h1><p class="sub" id="s"></p>
+<div class="grid" id="g"></div>
+<footer>Created by Dhairya Chandak.</footer>
+</main>
+<script>
+(function(){
+var papers=[],g=document.getElementById('g'),h=document.getElementById('h'),s=document.getElementById('s'),crumb=document.getElementById('crumb');
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function count(f){return papers.filter(function(p){return f(p)}).length}
+var isMaths=function(p){return p.group===''||p.group==='must-do'};
+function st(p){try{var j=localStorage.getItem('mocktest:'+p.id);if(!j)return null;var o=JSON.parse(j);return o&&typeof o==='object'?o:null}catch(e){return null}}
+function badge(p){var o=st(p);if(!o)return '';if(o.submitted)return '<div class="badge done">\u2713 Submitted'+(typeof o.score==='number'?' &middot; '+o.score+' / '+p.marks:'')+'</div>';if(o.started)return '<div class="badge">In progress</div>';return ''}
+function card(p){return '<a class="card" href="'+esc(p.file)+'"><h3>'+esc(p.title)+'</h3><div class="meta">'+esc(p.series)+(p.series?' &middot; ':'')+esc(p.subject)+'</div><div class="meta">'+p.questions+' questions &middot; '+p.marks+' marks &middot; '+p.minutes+' min</div>'+badge(p)+'</a>'}
+function folder(href,name,list){var n=list.length,d=list.filter(function(p){var o=st(p);return o&&o.submitted}).length;return '<a class="card folder" href="'+href+'"><h3>'+name+'</h3><div class="meta">'+n+' test'+(n==1?'':'s')+(n?' &middot; '+d+' submitted':'')+'</div></a>'}
+function render(){
+ var v=(location.hash||'').replace('#',''),out='';
+ if(v==='maths'){h.textContent='Maths';s.textContent='Chapter tests and full syllabus tests';crumb.hidden=false;crumb.href='#';crumb.textContent='\u2190 All folders';
+  out=folder('#must-do','Must Do Test',papers.filter(function(p){return p.group==='must-do'}))+papers.filter(function(p){return p.group===''}).map(card).join('')}
+ else if(v==='must-do'){h.textContent='Must Do Test';s.textContent='Maths';crumb.hidden=false;crumb.href='#maths';crumb.textContent='\u2190 Maths';
+  out=papers.filter(function(p){return p.group==='must-do'}).map(card).join('')}
+ else if(v==='all-subject'){h.textContent='All Subject';s.textContent='Full JEE Main tests: Physics, Chemistry and Maths';crumb.hidden=false;crumb.href='#';crumb.textContent='\u2190 All folders';
+  out=papers.filter(function(p){return p.group==='all-subject'}).map(card).join('')}
+ else{h.textContent='JEE Mock Tests';s.textContent='Pick a folder';crumb.hidden=true;
+  out=folder('#maths','Maths',papers.filter(isMaths))+folder('#all-subject','All Subject',papers.filter(function(p){return p.group==='all-subject'}))}
+ g.innerHTML=out||'<div class="empty">No tests here yet.</div>';
+}
+fetch('papers.json').then(function(r){return r.json()}).then(function(d){papers=d;render()}).catch(function(){g.innerHTML='<div class="empty">Could not load the test list.</div>'});
+window.addEventListener('hashchange',render);window.addEventListener('pageshow',function(){if(papers.length)render()});
+})();
+</script></body></html>
